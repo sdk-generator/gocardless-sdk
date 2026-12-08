@@ -51,10 +51,16 @@ final class VerificationDetails extends \GoCardlessSDK\Client
      *
      * Returns a list of verification details belonging to a creditor.
      */
-    public function get(\GoCardlessSDK\GetParams\VerificationDetails $params): \GoCardlessSDK\DTOs\VerificationDetail\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\VerificationDetails\Get $query = null, ?\GoCardlessSDK\Headers\VerificationDetails\Get $headers = null): \GoCardlessSDK\DTOs\VerificationDetail\MultiResource\Response
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\VerificationDetail\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -100,7 +106,7 @@ final class VerificationDetails extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\VerificationDetail\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\VerificationDetails\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\VerificationDetails\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -115,10 +121,13 @@ final class VerificationDetails extends \GoCardlessSDK\Client
      * <p class="notice--warning"><strong>Warning</strong>: This endpoint only supports UK based limited companies. Therefore the
      * creditor's `creditor_type` must be `'company'` and `country_code` must be `'GB'`.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\VerificationDetails $params): \GoCardlessSDK\DTOs\VerificationDetail\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\VerificationDetails\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\VerificationDetails\Post $headers = null): \GoCardlessSDK\DTOs\VerificationDetail\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\VerificationDetail\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

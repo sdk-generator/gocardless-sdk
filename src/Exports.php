@@ -14,9 +14,9 @@ final class Exports extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product.</p>
      */
-    public static function get(\GoCardlessSDK\GetParams\Exports $params): \GoCardlessSDK\DTOs\Export\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\Exports\Get $query = null, ?\GoCardlessSDK\Headers\Exports\Get $headers = null): \GoCardlessSDK\DTOs\Export\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Exports::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Exports::class)->get($query, $headers);
     }
 
     /** GET /exports/{export_id} [operationId: get_exports] */
@@ -27,8 +27,8 @@ final class Exports extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product.</p>
      */
-    public static function getByExportId(string $export_id, \GoCardlessSDK\GetParams\Exports\ByExportId $params): \GoCardlessSDK\DTOs\Export\SingleResource\Response
+    public static function getByExportId(string $export_id, ?\GoCardlessSDK\Headers\Exports\ByExportId\Get $headers = null): \GoCardlessSDK\DTOs\Export\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Exports::class)->getByExportId($export_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Exports::class)->getByExportId($export_id, $headers);
     }
 }

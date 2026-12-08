@@ -45,7 +45,7 @@ final class Cancel extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\InstalmentSchedule\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\InstalmentSchedules\\ByInstalmentScheduleId\\Actions\\Cancel\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\InstalmentSchedules\\ByInstalmentScheduleId\\Actions\\Cancel\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -59,10 +59,13 @@ final class Cancel extends \GoCardlessSDK\Client
      *
      * This will fail with a `cancellation_failed` error if the instalment schedule is already cancelled or has completed.
      */
-    public function post(string $instalment_schedule_id, \GoCardlessSDK\PostParams\InstalmentSchedules\ByInstalmentScheduleId\Actions\Cancel $params): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
+    public function post(string $instalment_schedule_id, \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Actions\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\InstalmentSchedules\ByInstalmentScheduleId\Actions\Cancel\Post $headers = null): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['instalment_schedule_id' => $instalment_schedule_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['instalment_schedule_id' => $instalment_schedule_id], body: $body, headers: $headers);
         return $result;
     }
 }

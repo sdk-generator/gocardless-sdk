@@ -44,9 +44,6 @@ final class Blocks extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Block\\MultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -54,10 +51,13 @@ final class Blocks extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your blocks.
      */
-    public function get(\GoCardlessSDK\GetParams\Blocks $params): \GoCardlessSDK\DTOs\Block\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Blocks\Get $query = null, ?\GoCardlessSDK\Headers\Blocks\Get $headers = null): \GoCardlessSDK\DTOs\Block\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Block\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -103,7 +103,7 @@ final class Blocks extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Block\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Blocks\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Blocks\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -117,10 +117,13 @@ final class Blocks extends \GoCardlessSDK\Client
      *
      * <p class="notice"><strong>Note</strong>: Block will be enabled if you try to create a block that already exists and is disabled.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\Blocks $params): \GoCardlessSDK\DTOs\Block\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\Blocks\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Blocks\Post $headers = null): \GoCardlessSDK\DTOs\Block\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Block\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -169,10 +172,13 @@ final class Blocks extends \GoCardlessSDK\Client
      *
      * Retrieves the details of an existing block.
      */
-    public function getByBlockId(string $block_id, \GoCardlessSDK\GetParams\Blocks\ByBlockId $params): \GoCardlessSDK\DTOs\Block\SingleResource\Response
+    public function getByBlockId(string $block_id, ?\GoCardlessSDK\Headers\Blocks\ByBlockId\Get $headers = null): \GoCardlessSDK\DTOs\Block\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Block\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_BLOCK_ID), path: ['block_id' => $block_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_BLOCK_ID), path: ['block_id' => $block_id], headers: $headers);
         return $result;
     }
 }

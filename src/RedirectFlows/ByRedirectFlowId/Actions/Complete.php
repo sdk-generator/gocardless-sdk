@@ -19,8 +19,8 @@ final class Complete extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * @deprecated
      */
-    public static function post(string $redirect_flow_id, \GoCardlessSDK\PostParams\RedirectFlows\ByRedirectFlowId\Actions\Complete $params): \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response
+    public static function post(string $redirect_flow_id, \GoCardlessSDK\DTOs\RedirectFlows\ByRedirectFlowId\Actions\Complete\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\RedirectFlows\ByRedirectFlowId\Actions\Complete\Post $headers = null): \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\RedirectFlows\ByRedirectFlowId\Actions\Complete::class)->post($redirect_flow_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\RedirectFlows\ByRedirectFlowId\Actions\Complete::class)->post($redirect_flow_id, $body, $headers);
     }
 }

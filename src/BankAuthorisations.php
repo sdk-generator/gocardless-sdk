@@ -18,9 +18,9 @@ final class BankAuthorisations extends \GoCardlessSDK\GoCardlessAPISDK
      * If you would like to enable bank authorisations, you will need to go through a separate compliance process.
      * For more details please <a href="mailto:help&#64;gocardless.com">get in touch</a>.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\BankAuthorisations $params): \GoCardlessSDK\DTOs\Bank\AuthorisationSingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\BankAuthorisations\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BankAuthorisations\Post $headers = null): \GoCardlessSDK\DTOs\Bank\AuthorisationSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BankAuthorisations::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BankAuthorisations::class)->post($body, $headers);
     }
 
     /** GET /bank_authorisations/{bank_authorisation_id} [operationId: get_bank_authorisations] */
@@ -29,8 +29,8 @@ final class BankAuthorisations extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Get a single bank authorisation.
      */
-    public static function getByBankAuthorisationId(string $bank_authorisation_id, \GoCardlessSDK\GetParams\BankAuthorisations\ByBankAuthorisationId $params): \GoCardlessSDK\DTOs\Bank\AuthorisationSingleResource\Response
+    public static function getByBankAuthorisationId(string $bank_authorisation_id, ?\GoCardlessSDK\Headers\BankAuthorisations\ByBankAuthorisationId\Get $headers = null): \GoCardlessSDK\DTOs\Bank\AuthorisationSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BankAuthorisations::class)->getByBankAuthorisationId($bank_authorisation_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BankAuthorisations::class)->getByBankAuthorisationId($bank_authorisation_id, $headers);
     }
 }

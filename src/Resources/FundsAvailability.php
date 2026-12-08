@@ -54,10 +54,13 @@ final class FundsAvailability extends \GoCardlessSDK\Client
      *
      * <p class="notice--warning"><strong>Warning</strong>: Funds availability check is available for VRP mandates only.</p>
      */
-    public function getByMandateId(string $mandate_id, \GoCardlessSDK\GetParams\FundsAvailability\ByMandateId $params): \GoCardlessSDK\Responses\FundsAvailability\ByMandateId\Get
+    public function getByMandateId(string $mandate_id, ?\GoCardlessSDK\Params\Query\FundsAvailability\ByMandateId\Get $query = null, ?\GoCardlessSDK\Headers\FundsAvailability\ByMandateId\Get $headers = null): \GoCardlessSDK\Responses\FundsAvailability\ByMandateId\Get
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\Responses\FundsAvailability\ByMandateId\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_MANDATE_ID), path: ['mandate_id' => $mandate_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_MANDATE_ID), path: ['mandate_id' => $mandate_id], query: $query, headers: $headers);
         return $result;
     }
 }

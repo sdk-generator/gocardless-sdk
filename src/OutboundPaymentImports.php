@@ -12,18 +12,18 @@ final class OutboundPaymentImports extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your outbound payment imports.
      */
-    public static function get(\GoCardlessSDK\GetParams\OutboundPaymentImports $params): \GoCardlessSDK\DTOs\OutboundPayment\ImportMultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\OutboundPaymentImports\Get $query = null, ?\GoCardlessSDK\Headers\OutboundPaymentImports\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\ImportMultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPaymentImports::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPaymentImports::class)->get($query, $headers);
     }
 
     /** POST /outbound_payment_imports [operationId: create_outbound_payment_import] */
     /**
      * Create an outbound payment import
      */
-    public static function post(\GoCardlessSDK\PostParams\OutboundPaymentImports $params): \GoCardlessSDK\DTOs\OutboundPayment\ImportSingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\OutboundPaymentImports\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\OutboundPaymentImports\Post $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\ImportSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPaymentImports::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPaymentImports::class)->post($body, $headers);
     }
 
     /** GET /outbound_payment_imports/{outbound_payment_import_id} [operationId: get_outbound_payment_imports] */
@@ -32,8 +32,8 @@ final class OutboundPaymentImports extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a single outbound payment import.
      */
-    public static function getByOutboundPaymentImportId(string $outbound_payment_import_id, \GoCardlessSDK\GetParams\OutboundPaymentImports\ByOutboundPaymentImportId $params): \GoCardlessSDK\DTOs\OutboundPayment\ImportSingleResource\Response
+    public static function getByOutboundPaymentImportId(string $outbound_payment_import_id, ?\GoCardlessSDK\Headers\OutboundPaymentImports\ByOutboundPaymentImportId\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\ImportSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPaymentImports::class)->getByOutboundPaymentImportId($outbound_payment_import_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPaymentImports::class)->getByOutboundPaymentImportId($outbound_payment_import_id, $headers);
     }
 }

@@ -12,9 +12,9 @@ final class InstalmentSchedules extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your instalment schedules.
      */
-    public static function get(\GoCardlessSDK\GetParams\InstalmentSchedules $params): \GoCardlessSDK\DTOs\InstalmentSchedule\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\InstalmentSchedules\Get $query = null, ?\GoCardlessSDK\Headers\InstalmentSchedules\Get $headers = null): \GoCardlessSDK\DTOs\InstalmentSchedule\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules::class)->get($query, $headers);
     }
 
     /** GET /instalment_schedules/{instalment_schedule_id} [operationId: get_instalment_schedules] */
@@ -23,9 +23,9 @@ final class InstalmentSchedules extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of an existing instalment schedule.
      */
-    public static function getByInstalmentScheduleId(string $instalment_schedule_id, \GoCardlessSDK\GetParams\InstalmentSchedules\ByInstalmentScheduleId $params): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
+    public static function getByInstalmentScheduleId(string $instalment_schedule_id, ?\GoCardlessSDK\Headers\InstalmentSchedules\ByInstalmentScheduleId\Get $headers = null): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules::class)->getByInstalmentScheduleId($instalment_schedule_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules::class)->getByInstalmentScheduleId($instalment_schedule_id, $headers);
     }
 
     /** PUT /instalment_schedules/{instalment_schedule_id} [operationId: update_instalment_schedules] */
@@ -34,8 +34,8 @@ final class InstalmentSchedules extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Updates an instalment schedule. This accepts only the metadata parameter.
      */
-    public static function putByInstalmentScheduleId(string $instalment_schedule_id, \GoCardlessSDK\PutParams\InstalmentSchedules\ByInstalmentScheduleId $params): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
+    public static function putByInstalmentScheduleId(string $instalment_schedule_id, \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\InstalmentSchedules\ByInstalmentScheduleId\Put $headers = null): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules::class)->putByInstalmentScheduleId($instalment_schedule_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules::class)->putByInstalmentScheduleId($instalment_schedule_id, $body, $headers);
     }
 }

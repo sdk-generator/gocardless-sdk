@@ -30,8 +30,8 @@ final class DateOfBirth extends \GoCardlessSDK\GoCardlessAPISDK
      * - an `invalid_api_usage` error (400, invalid document structure) if the request contains any
      * field other than `date_of_birth`.
      */
-    public static function post(string $customer_id, \GoCardlessSDK\PostParams\Customers\ByCustomerId\DateOfBirth $params): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
+    public static function post(string $customer_id, \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Customers\ByCustomerId\DateOfBirth\Post $headers = null): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Customers\ByCustomerId\DateOfBirth::class)->post($customer_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Customers\ByCustomerId\DateOfBirth::class)->post($customer_id, $body, $headers);
     }
 }

@@ -53,10 +53,13 @@ final class Exports extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product.</p>
      */
-    public function get(\GoCardlessSDK\GetParams\Exports $params): \GoCardlessSDK\DTOs\Export\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Exports\Get $query = null, ?\GoCardlessSDK\Headers\Exports\Get $headers = null): \GoCardlessSDK\DTOs\Export\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Export\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -107,10 +110,13 @@ final class Exports extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product.</p>
      */
-    public function getByExportId(string $export_id, \GoCardlessSDK\GetParams\Exports\ByExportId $params): \GoCardlessSDK\DTOs\Export\SingleResource\Response
+    public function getByExportId(string $export_id, ?\GoCardlessSDK\Headers\Exports\ByExportId\Get $headers = null): \GoCardlessSDK\DTOs\Export\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Export\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_EXPORT_ID), path: ['export_id' => $export_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_EXPORT_ID), path: ['export_id' => $export_id], headers: $headers);
         return $result;
     }
 }

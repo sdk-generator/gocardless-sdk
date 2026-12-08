@@ -48,7 +48,7 @@ final class PayerThemes extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\PayerThemeSingleResourceResponse',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Branding\\PayerThemes\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Branding\\PayerThemes\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -62,10 +62,13 @@ final class PayerThemes extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\Branding\PayerThemes $params): \GoCardlessSDK\DTOs\PayerThemeSingleResourceResponse
+    public function post(\GoCardlessSDK\DTOs\Branding\PayerThemes\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Branding\PayerThemes\Post $headers = null): \GoCardlessSDK\DTOs\PayerThemeSingleResourceResponse
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\PayerThemeSingleResourceResponse $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

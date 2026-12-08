@@ -44,9 +44,6 @@ final class Customers extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Customer\\MultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -54,10 +51,13 @@ final class Customers extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your customers.
      */
-    public function get(\GoCardlessSDK\GetParams\Customers $params): \GoCardlessSDK\DTOs\Customer\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Customers\Get $query = null, ?\GoCardlessSDK\Headers\Customers\Get $headers = null): \GoCardlessSDK\DTOs\Customer\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Customer\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -103,7 +103,7 @@ final class Customers extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Customer\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Customers\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Customers\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -119,10 +119,13 @@ final class Customers extends \GoCardlessSDK\Client
      *
      * <p class="notice--warning"><strong>Warning</strong>: this endpoint is a legacy API endpoint and does not support GoCardless' newest features. We recommend using the [Billing Requests API](https://docs.gocardless.com/docs/collect-payments/setting-up-mandates) instead.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\Customers $params): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\Customers\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Customers\Post $headers = null): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Customer\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -167,7 +170,7 @@ final class Customers extends \GoCardlessSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Customers\\ByCustomerId\\Delete',
+            'type' => '\\GoCardlessSDK\\DTOs\\Customers\\ByCustomerId\\Delete',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -183,9 +186,12 @@ final class Customers extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>The action of removing a customer cannot be reversed, so please use with care.</strong></p>
      */
-    public function deleteByCustomerId(string $customer_id, \GoCardlessSDK\DeleteParams\Customers\ByCustomerId $params): void
+    public function deleteByCustomerId(string $customer_id, \GoCardlessSDK\DTOs\Customers\ByCustomerId\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Customers\ByCustomerId\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_CUSTOMER_ID), path: ['customer_id' => $customer_id], parameters: $params);
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
+        $this->executeInputs(self::operation(self::DELETE_BY_CUSTOMER_ID), path: ['customer_id' => $customer_id], body: $body, headers: $headers);
         return;
     }
 
@@ -234,10 +240,13 @@ final class Customers extends \GoCardlessSDK\Client
      *
      * Retrieves the details of an existing customer.
      */
-    public function getByCustomerId(string $customer_id, \GoCardlessSDK\GetParams\Customers\ByCustomerId $params): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
+    public function getByCustomerId(string $customer_id, ?\GoCardlessSDK\Headers\Customers\ByCustomerId\Get $headers = null): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Customer\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CUSTOMER_ID), path: ['customer_id' => $customer_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CUSTOMER_ID), path: ['customer_id' => $customer_id], headers: $headers);
         return $result;
     }
 
@@ -280,7 +289,7 @@ final class Customers extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Customer\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Customers\\ByCustomerId\\Put',
+            'type' => '\\GoCardlessSDK\\DTOs\\Customers\\ByCustomerId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -292,10 +301,13 @@ final class Customers extends \GoCardlessSDK\Client
      *
      * Updates a customer object. Supports all of the fields supported when creating a customer.
      */
-    public function putByCustomerId(string $customer_id, \GoCardlessSDK\PutParams\Customers\ByCustomerId $params): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
+    public function putByCustomerId(string $customer_id, \GoCardlessSDK\DTOs\Customers\ByCustomerId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Customers\ByCustomerId\Put $headers = null): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Customer\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_CUSTOMER_ID), path: ['customer_id' => $customer_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_CUSTOMER_ID), path: ['customer_id' => $customer_id], body: $body, headers: $headers);
         return $result;
     }
 }

@@ -51,10 +51,13 @@ final class Institutions extends \GoCardlessSDK\Client
      *
      * Returns a list of supported institutions.
      */
-    public function get(\GoCardlessSDK\GetParams\Institutions $params): \GoCardlessSDK\DTOs\Institution\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Institutions\Get $query = null, ?\GoCardlessSDK\Headers\Institutions\Get $headers = null): \GoCardlessSDK\DTOs\Institution\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Institution\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

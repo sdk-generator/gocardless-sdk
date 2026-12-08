@@ -12,9 +12,9 @@ final class PaymentAccounts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your payment accounts.
      */
-    public static function get(\GoCardlessSDK\GetParams\PaymentAccounts $params): \GoCardlessSDK\DTOs\Payment\AccountMultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\PaymentAccounts\Get $query = null, ?\GoCardlessSDK\Headers\PaymentAccounts\Get $headers = null): \GoCardlessSDK\DTOs\Payment\AccountMultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\PaymentAccounts::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\PaymentAccounts::class)->get($query, $headers);
     }
 
     /** GET /payment_accounts/{payment_account_id} [operationId: get_payment_accounts] */
@@ -23,8 +23,8 @@ final class PaymentAccounts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of an existing payment account.
      */
-    public static function getByPaymentAccountId(string $payment_account_id, \GoCardlessSDK\GetParams\PaymentAccounts\ByPaymentAccountId $params): \GoCardlessSDK\DTOs\Payment\AccountSingleResource\Response
+    public static function getByPaymentAccountId(string $payment_account_id, ?\GoCardlessSDK\Headers\PaymentAccounts\ByPaymentAccountId\Get $headers = null): \GoCardlessSDK\DTOs\Payment\AccountSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\PaymentAccounts::class)->getByPaymentAccountId($payment_account_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\PaymentAccounts::class)->getByPaymentAccountId($payment_account_id, $headers);
     }
 }

@@ -44,9 +44,6 @@ final class Webhooks extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Webhook\\MultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -54,10 +51,13 @@ final class Webhooks extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your webhooks.
      */
-    public function get(\GoCardlessSDK\GetParams\Webhooks $params): \GoCardlessSDK\DTOs\Webhook\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Webhooks\Get $query = null, ?\GoCardlessSDK\Headers\Webhooks\Get $headers = null): \GoCardlessSDK\DTOs\Webhook\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Webhook\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -106,10 +106,13 @@ final class Webhooks extends \GoCardlessSDK\Client
      *
      * Retrieves the details of an existing webhook.
      */
-    public function getByWebhookId(string $webhook_id, \GoCardlessSDK\GetParams\Webhooks\ByWebhookId $params): \GoCardlessSDK\DTOs\Webhook\SingleResource\Response
+    public function getByWebhookId(string $webhook_id, ?\GoCardlessSDK\Headers\Webhooks\ByWebhookId\Get $headers = null): \GoCardlessSDK\DTOs\Webhook\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Webhook\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_WEBHOOK_ID), path: ['webhook_id' => $webhook_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_WEBHOOK_ID), path: ['webhook_id' => $webhook_id], headers: $headers);
         return $result;
     }
 }

@@ -26,8 +26,8 @@ final class Resume extends \GoCardlessSDK\GoCardlessAPISDK
      * <p class="notice--warning"><strong>Warning</strong>: There is a mandatory minimum 14 business day wait between resuming an `AUD` subscription and its next charge date.
      * There is a mandatory minimum 10 calendar day wait between resuming an `NZD` subscription and its next charge date.</p>
      */
-    public static function post(string $subscription_id, \GoCardlessSDK\PostParams\Subscriptions\BySubscriptionId\Actions\Resume $params): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
+    public static function post(string $subscription_id, \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Actions\Resume\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Subscriptions\BySubscriptionId\Actions\Resume\Post $headers = null): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions\BySubscriptionId\Actions\Resume::class)->post($subscription_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions\BySubscriptionId\Actions\Resume::class)->post($subscription_id, $body, $headers);
     }
 }

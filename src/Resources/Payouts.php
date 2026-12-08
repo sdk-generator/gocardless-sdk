@@ -44,10 +44,6 @@ final class Payouts extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Payout\\MultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -55,10 +51,13 @@ final class Payouts extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your payouts.
      */
-    public function get(\GoCardlessSDK\GetParams\Payouts $params): \GoCardlessSDK\DTOs\Payout\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Payouts\Get $query = null, ?\GoCardlessSDK\Headers\Payouts\Get $headers = null): \GoCardlessSDK\DTOs\Payout\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Payout\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -107,10 +106,13 @@ final class Payouts extends \GoCardlessSDK\Client
      *
      * Retrieves the details of a single payout. For an example of how to reconcile the transactions in a payout, see [this guide](https://docs.gocardless.com/docs/collect-payments/managing-payments/reconciling-payouts).
      */
-    public function getByPayoutId(string $payout_id, \GoCardlessSDK\GetParams\Payouts\ByPayoutId $params): \GoCardlessSDK\DTOs\Payout\SingleResource\Response
+    public function getByPayoutId(string $payout_id, ?\GoCardlessSDK\Headers\Payouts\ByPayoutId\Get $headers = null): \GoCardlessSDK\DTOs\Payout\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Payout\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PAYOUT_ID), path: ['payout_id' => $payout_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PAYOUT_ID), path: ['payout_id' => $payout_id], headers: $headers);
         return $result;
     }
 
@@ -153,7 +155,7 @@ final class Payouts extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Payout\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Payouts\\ByPayoutId\\Put',
+            'type' => '\\GoCardlessSDK\\DTOs\\Payouts\\ByPayoutId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -165,10 +167,13 @@ final class Payouts extends \GoCardlessSDK\Client
      *
      * Updates a payout object. This accepts only the metadata parameter.
      */
-    public function putByPayoutId(string $payout_id, \GoCardlessSDK\PutParams\Payouts\ByPayoutId $params): \GoCardlessSDK\DTOs\Payout\SingleResource\Response
+    public function putByPayoutId(string $payout_id, \GoCardlessSDK\DTOs\Payouts\ByPayoutId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Payouts\ByPayoutId\Put $headers = null): \GoCardlessSDK\DTOs\Payout\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Payout\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_PAYOUT_ID), path: ['payout_id' => $payout_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_PAYOUT_ID), path: ['payout_id' => $payout_id], body: $body, headers: $headers);
         return $result;
     }
 }

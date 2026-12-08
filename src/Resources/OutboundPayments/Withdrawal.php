@@ -48,7 +48,7 @@ final class Withdrawal extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\OutboundPayment\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\OutboundPayments\\Withdrawal\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\OutboundPayments\\Withdrawal\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -60,10 +60,13 @@ final class Withdrawal extends \GoCardlessSDK\Client
      *
      * Creates an outbound payment to your verified business bank account as the recipient.
      */
-    public function post(\GoCardlessSDK\PostParams\OutboundPayments\Withdrawal $params): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\OutboundPayments\Withdrawal\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\OutboundPayments\Withdrawal\Post $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

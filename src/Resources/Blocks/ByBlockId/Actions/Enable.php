@@ -51,10 +51,13 @@ final class Enable extends \GoCardlessSDK\Client
      *
      * Enables a previously disabled block so that it will prevent mandate creation
      */
-    public function post(string $block_id, \GoCardlessSDK\PostParams\Blocks\ByBlockId\Actions\Enable $params): \GoCardlessSDK\DTOs\Block\SingleResource\Response
+    public function post(string $block_id, ?\GoCardlessSDK\Headers\Blocks\ByBlockId\Actions\Enable\Post $headers = null): \GoCardlessSDK\DTOs\Block\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Block\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['block_id' => $block_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['block_id' => $block_id], headers: $headers);
         return $result;
     }
 }

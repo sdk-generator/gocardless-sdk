@@ -48,7 +48,7 @@ final class RedirectFlows extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\RedirectFlow\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\RedirectFlows\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\RedirectFlows\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -65,10 +65,13 @@ final class RedirectFlows extends \GoCardlessSDK\Client
      *
      * @deprecated
      */
-    public function post(\GoCardlessSDK\PostParams\RedirectFlows $params): \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\RedirectFlows\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\RedirectFlows\Post $headers = null): \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -122,10 +125,13 @@ final class RedirectFlows extends \GoCardlessSDK\Client
      *
      * @deprecated
      */
-    public function getByRedirectFlowId(string $redirect_flow_id, \GoCardlessSDK\GetParams\RedirectFlows\ByRedirectFlowId $params): \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response
+    public function getByRedirectFlowId(string $redirect_flow_id, ?\GoCardlessSDK\Headers\RedirectFlows\ByRedirectFlowId\Get $headers = null): \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_REDIRECT_FLOW_ID), path: ['redirect_flow_id' => $redirect_flow_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_REDIRECT_FLOW_ID), path: ['redirect_flow_id' => $redirect_flow_id], headers: $headers);
         return $result;
     }
 }

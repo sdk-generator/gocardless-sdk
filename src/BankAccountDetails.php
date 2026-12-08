@@ -18,8 +18,8 @@ final class BankAccountDetails extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="notice"><strong>Note</strong>: See our [Security Requirements](https://docs.gocardless.com/docs/api-reference/security-requirements) before using this feature</p>
      */
-    public static function getByCustomerBankAccountId(string $customer_bank_account_id, \GoCardlessSDK\GetParams\BankAccountDetails\ByCustomerBankAccountId $params): \GoCardlessSDK\DTOs\Bank\AccountDetailSingleResource\Response
+    public static function getByCustomerBankAccountId(string $customer_bank_account_id, ?\GoCardlessSDK\Headers\BankAccountDetails\ByCustomerBankAccountId\Get $headers = null): \GoCardlessSDK\DTOs\Bank\AccountDetailSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BankAccountDetails::class)->getByCustomerBankAccountId($customer_bank_account_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BankAccountDetails::class)->getByCustomerBankAccountId($customer_bank_account_id, $headers);
     }
 }

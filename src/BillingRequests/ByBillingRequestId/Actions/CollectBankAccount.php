@@ -40,8 +40,8 @@ final class CollectBankAccount extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * _Sandbox:_ Payer Name Verification is simulated in sandbox rather than run against the bank. To trigger each result, use the test bank details from the [testing instructions](https://docs.gocardless.com/docs/developer-resources/scenario-simulators#payer-name-verification) and set `account_holder_name` to `full match`, `close match`, `no match` or `cannot perform verification` (not case sensitive). With any other name, no check is performed.
      */
-    public static function post(string $billing_request_id, \GoCardlessSDK\PostParams\BillingRequests\ByBillingRequestId\Actions\CollectBankAccount $params): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
+    public static function post(string $billing_request_id, \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\CollectBankAccount\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Actions\CollectBankAccount\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\ByBillingRequestId\Actions\CollectBankAccount::class)->post($billing_request_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\ByBillingRequestId\Actions\CollectBankAccount::class)->post($billing_request_id, $body, $headers);
     }
 }

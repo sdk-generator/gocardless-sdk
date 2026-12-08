@@ -17,8 +17,8 @@ final class Submit extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * @deprecated
      */
-    public static function post(string $payer_authorisation_id, \GoCardlessSDK\PostParams\PayerAuthorisations\ByPayerAuthorisationId\Actions\Submit $params): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
+    public static function post(string $payer_authorisation_id, ?\GoCardlessSDK\Headers\PayerAuthorisations\ByPayerAuthorisationId\Actions\Submit\Post $headers = null): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\PayerAuthorisations\ByPayerAuthorisationId\Actions\Submit::class)->post($payer_authorisation_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\PayerAuthorisations\ByPayerAuthorisationId\Actions\Submit::class)->post($payer_authorisation_id, $headers);
     }
 }

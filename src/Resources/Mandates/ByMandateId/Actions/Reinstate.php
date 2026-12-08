@@ -45,7 +45,7 @@ final class Reinstate extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Mandate\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Mandates\\ByMandateId\\Actions\\Reinstate\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Mandates\\ByMandateId\\Actions\\Reinstate\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -69,10 +69,13 @@ final class Reinstate extends \GoCardlessSDK\Client
      * dashboard or the API. Any mandate that has been cancelled by the bank
      * cannot be reinstated.</p>
      */
-    public function post(string $mandate_id, \GoCardlessSDK\PostParams\Mandates\ByMandateId\Actions\Reinstate $params): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
+    public function post(string $mandate_id, \GoCardlessSDK\DTOs\Mandates\ByMandateId\Actions\Reinstate\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Mandates\ByMandateId\Actions\Reinstate\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['mandate_id' => $mandate_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['mandate_id' => $mandate_id], body: $body, headers: $headers);
         return $result;
     }
 }

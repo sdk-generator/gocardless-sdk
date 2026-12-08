@@ -13,8 +13,8 @@ final class Cancel extends \GoCardlessSDK\GoCardlessAPISDK
      * Immediately cancels a billing request, causing all billing request flows
      * to expire.
      */
-    public static function post(string $billing_request_id, \GoCardlessSDK\PostParams\BillingRequests\ByBillingRequestId\Actions\Cancel $params): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
+    public static function post(string $billing_request_id, \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Actions\Cancel\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\ByBillingRequestId\Actions\Cancel::class)->post($billing_request_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\ByBillingRequestId\Actions\Cancel::class)->post($billing_request_id, $body, $headers);
     }
 }

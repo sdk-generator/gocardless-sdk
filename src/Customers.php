@@ -12,9 +12,9 @@ final class Customers extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your customers.
      */
-    public static function get(\GoCardlessSDK\GetParams\Customers $params): \GoCardlessSDK\DTOs\Customer\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\Customers\Get $query = null, ?\GoCardlessSDK\Headers\Customers\Get $headers = null): \GoCardlessSDK\DTOs\Customer\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Customers::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Customers::class)->get($query, $headers);
     }
 
     /** POST /customers [operationId: create_customer] */
@@ -27,9 +27,9 @@ final class Customers extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="notice--warning"><strong>Warning</strong>: this endpoint is a legacy API endpoint and does not support GoCardless' newest features. We recommend using the [Billing Requests API](https://docs.gocardless.com/docs/collect-payments/setting-up-mandates) instead.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\Customers $params): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\Customers\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Customers\Post $headers = null): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Customers::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Customers::class)->post($body, $headers);
     }
 
     /** DELETE /customers/{customer_id} [operationId: delete_customers] */
@@ -42,9 +42,9 @@ final class Customers extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="restricted-notice"><strong>The action of removing a customer cannot be reversed, so please use with care.</strong></p>
      */
-    public static function deleteByCustomerId(string $customer_id, \GoCardlessSDK\DeleteParams\Customers\ByCustomerId $params): void
+    public static function deleteByCustomerId(string $customer_id, \GoCardlessSDK\DTOs\Customers\ByCustomerId\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Customers\ByCustomerId\Delete $headers = null): void
     {
-        self::client()->resource(\GoCardlessSDK\Resources\Customers::class)->deleteByCustomerId($customer_id, $params);
+        self::client()->resource(\GoCardlessSDK\Resources\Customers::class)->deleteByCustomerId($customer_id, $body, $headers);
     }
 
     /** GET /customers/{customer_id} [operationId: get_customers] */
@@ -53,9 +53,9 @@ final class Customers extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of an existing customer.
      */
-    public static function getByCustomerId(string $customer_id, \GoCardlessSDK\GetParams\Customers\ByCustomerId $params): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
+    public static function getByCustomerId(string $customer_id, ?\GoCardlessSDK\Headers\Customers\ByCustomerId\Get $headers = null): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Customers::class)->getByCustomerId($customer_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Customers::class)->getByCustomerId($customer_id, $headers);
     }
 
     /** PUT /customers/{customer_id} [operationId: update_customers] */
@@ -64,8 +64,8 @@ final class Customers extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Updates a customer object. Supports all of the fields supported when creating a customer.
      */
-    public static function putByCustomerId(string $customer_id, \GoCardlessSDK\PutParams\Customers\ByCustomerId $params): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
+    public static function putByCustomerId(string $customer_id, \GoCardlessSDK\DTOs\Customers\ByCustomerId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Customers\ByCustomerId\Put $headers = null): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Customers::class)->putByCustomerId($customer_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Customers::class)->putByCustomerId($customer_id, $body, $headers);
     }
 }

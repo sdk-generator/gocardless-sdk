@@ -51,10 +51,13 @@ final class SchemeIdentifiers extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your scheme identifiers.
      */
-    public function get(\GoCardlessSDK\GetParams\SchemeIdentifiers $params): \GoCardlessSDK\DTOs\SchemeIdentifier\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\SchemeIdentifiers\Get $query = null, ?\GoCardlessSDK\Headers\SchemeIdentifiers\Get $headers = null): \GoCardlessSDK\DTOs\SchemeIdentifier\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\SchemeIdentifier\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -100,7 +103,7 @@ final class SchemeIdentifiers extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\SchemeIdentifier\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\SchemeIdentifiers\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\SchemeIdentifiers\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -139,10 +142,13 @@ final class SchemeIdentifiers extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\SchemeIdentifiers $params): \GoCardlessSDK\DTOs\SchemeIdentifier\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\SchemeIdentifiers\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\SchemeIdentifiers\Post $headers = null): \GoCardlessSDK\DTOs\SchemeIdentifier\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\SchemeIdentifier\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -191,10 +197,13 @@ final class SchemeIdentifiers extends \GoCardlessSDK\Client
      *
      * Retrieves the details of an existing scheme identifier.
      */
-    public function getBySchemeIdentifierId(string $scheme_identifier_id, \GoCardlessSDK\GetParams\SchemeIdentifiers\BySchemeIdentifierId $params): \GoCardlessSDK\DTOs\SchemeIdentifier\SingleResource\Response
+    public function getBySchemeIdentifierId(string $scheme_identifier_id, ?\GoCardlessSDK\Headers\SchemeIdentifiers\BySchemeIdentifierId\Get $headers = null): \GoCardlessSDK\DTOs\SchemeIdentifier\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\SchemeIdentifier\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SCHEME_IDENTIFIER_ID), path: ['scheme_identifier_id' => $scheme_identifier_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SCHEME_IDENTIFIER_ID), path: ['scheme_identifier_id' => $scheme_identifier_id], headers: $headers);
         return $result;
     }
 }

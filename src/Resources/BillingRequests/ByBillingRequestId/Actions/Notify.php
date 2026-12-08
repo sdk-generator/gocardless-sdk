@@ -45,7 +45,7 @@ final class Notify extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\BillingRequest\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\BillingRequests\\ByBillingRequestId\\Actions\\Notify\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\BillingRequests\\ByBillingRequestId\\Actions\\Notify\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -60,10 +60,13 @@ final class Notify extends \GoCardlessSDK\Client
      *
      * This endpoint is currently supported only for Pay by Bank Billing Requests.
      */
-    public function post(string $billing_request_id, \GoCardlessSDK\PostParams\BillingRequests\ByBillingRequestId\Actions\Notify $params): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
+    public function post(string $billing_request_id, \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\Notify\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Actions\Notify\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['billing_request_id' => $billing_request_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['billing_request_id' => $billing_request_id], body: $body, headers: $headers);
         return $result;
     }
 }

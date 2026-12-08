@@ -48,7 +48,7 @@ final class PayerAuthorisations extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\PayerAuthorisation\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\PayerAuthorisations\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\PayerAuthorisations\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -65,10 +65,13 @@ final class PayerAuthorisations extends \GoCardlessSDK\Client
      *
      * @deprecated
      */
-    public function post(\GoCardlessSDK\PostParams\PayerAuthorisations $params): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\PayerAuthorisations\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\PayerAuthorisations\Post $headers = null): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -122,10 +125,13 @@ final class PayerAuthorisations extends \GoCardlessSDK\Client
      *
      * @deprecated
      */
-    public function getByPayerAuthorisationId(string $payer_authorisation_id, \GoCardlessSDK\GetParams\PayerAuthorisations\ByPayerAuthorisationId $params): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
+    public function getByPayerAuthorisationId(string $payer_authorisation_id, ?\GoCardlessSDK\Headers\PayerAuthorisations\ByPayerAuthorisationId\Get $headers = null): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PAYER_AUTHORISATION_ID), path: ['payer_authorisation_id' => $payer_authorisation_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PAYER_AUTHORISATION_ID), path: ['payer_authorisation_id' => $payer_authorisation_id], headers: $headers);
         return $result;
     }
 
@@ -168,7 +174,7 @@ final class PayerAuthorisations extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\PayerAuthorisation\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\PayerAuthorisations\\ByPayerAuthorisationId\\Put',
+            'type' => '\\GoCardlessSDK\\DTOs\\PayerAuthorisations\\ByPayerAuthorisationId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -185,10 +191,13 @@ final class PayerAuthorisations extends \GoCardlessSDK\Client
      *
      * @deprecated
      */
-    public function putByPayerAuthorisationId(string $payer_authorisation_id, \GoCardlessSDK\PutParams\PayerAuthorisations\ByPayerAuthorisationId $params): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
+    public function putByPayerAuthorisationId(string $payer_authorisation_id, \GoCardlessSDK\DTOs\PayerAuthorisations\ByPayerAuthorisationId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\PayerAuthorisations\ByPayerAuthorisationId\Put $headers = null): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_PAYER_AUTHORISATION_ID), path: ['payer_authorisation_id' => $payer_authorisation_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_PAYER_AUTHORISATION_ID), path: ['payer_authorisation_id' => $payer_authorisation_id], body: $body, headers: $headers);
         return $result;
     }
 }

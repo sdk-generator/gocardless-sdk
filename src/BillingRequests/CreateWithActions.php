@@ -20,8 +20,8 @@ final class CreateWithActions extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="notice--warning"><strong>Warning</strong>: ACH/PAD is not supported on this endpoint.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\BillingRequests\CreateWithActions $params): \GoCardlessSDK\DTOs\BillingRequest\WithActionSingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\BillingRequests\CreateWithActions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequests\CreateWithActions\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\WithActionSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\CreateWithActions::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\CreateWithActions::class)->post($body, $headers);
     }
 }

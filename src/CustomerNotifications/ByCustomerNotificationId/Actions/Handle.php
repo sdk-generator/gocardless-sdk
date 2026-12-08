@@ -17,8 +17,8 @@ final class Handle extends \GoCardlessSDK\GoCardlessAPISDK
      * further action. This endpoint takes no additional parameters.
      *
      */
-    public static function post(string $customer_notification_id, \GoCardlessSDK\PostParams\CustomerNotifications\ByCustomerNotificationId\Actions\Handle $params): \GoCardlessSDK\DTOs\Customer\NotificationSingleResource\Response
+    public static function post(string $customer_notification_id, \GoCardlessSDK\DTOs\CustomerNotifications\ByCustomerNotificationId\Actions\Handle\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\CustomerNotifications\ByCustomerNotificationId\Actions\Handle\Post $headers = null): \GoCardlessSDK\DTOs\Customer\NotificationSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\CustomerNotifications\ByCustomerNotificationId\Actions\Handle::class)->post($customer_notification_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\CustomerNotifications\ByCustomerNotificationId\Actions\Handle::class)->post($customer_notification_id, $body, $headers);
     }
 }

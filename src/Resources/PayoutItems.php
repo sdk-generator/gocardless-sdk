@@ -54,10 +54,16 @@ final class PayoutItems extends \GoCardlessSDK\Client
      * <strong>This endpoint only serves requests for payouts created in the last 6 months. Requests for older payouts will return an HTTP status <code>410 Gone</code>.</strong>
      *
      */
-    public function get(\GoCardlessSDK\GetParams\PayoutItems $params): \GoCardlessSDK\DTOs\Payout\ItemMultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\PayoutItems\Get $query = null, ?\GoCardlessSDK\Headers\PayoutItems\Get $headers = null): \GoCardlessSDK\DTOs\Payout\ItemMultiResource\Response
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Payout\ItemMultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

@@ -23,8 +23,8 @@ final class Confirm extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * @deprecated
      */
-    public static function post(string $payer_authorisation_id, \GoCardlessSDK\PostParams\PayerAuthorisations\ByPayerAuthorisationId\Actions\Confirm $params): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
+    public static function post(string $payer_authorisation_id, ?\GoCardlessSDK\Headers\PayerAuthorisations\ByPayerAuthorisationId\Actions\Confirm\Post $headers = null): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\PayerAuthorisations\ByPayerAuthorisationId\Actions\Confirm::class)->post($payer_authorisation_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\PayerAuthorisations\ByPayerAuthorisationId\Actions\Confirm::class)->post($payer_authorisation_id, $headers);
     }
 }

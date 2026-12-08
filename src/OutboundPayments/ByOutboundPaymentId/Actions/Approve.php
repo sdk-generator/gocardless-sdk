@@ -12,8 +12,8 @@ final class Approve extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Approves an outbound payment. Only outbound payments with the "pending_approval" status can be approved.
      */
-    public static function post(string $outbound_payment_id, \GoCardlessSDK\PostParams\OutboundPayments\ByOutboundPaymentId\Actions\Approve $params): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
+    public static function post(string $outbound_payment_id, \GoCardlessSDK\DTOs\OutboundPayments\ByOutboundPaymentId\Actions\Approve\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\OutboundPayments\ByOutboundPaymentId\Actions\Approve\Post $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments\ByOutboundPaymentId\Actions\Approve::class)->post($outbound_payment_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments\ByOutboundPaymentId\Actions\Approve::class)->post($outbound_payment_id, $body, $headers);
     }
 }

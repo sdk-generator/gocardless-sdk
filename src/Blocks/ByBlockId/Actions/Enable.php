@@ -12,8 +12,8 @@ final class Enable extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Enables a previously disabled block so that it will prevent mandate creation
      */
-    public static function post(string $block_id, \GoCardlessSDK\PostParams\Blocks\ByBlockId\Actions\Enable $params): \GoCardlessSDK\DTOs\Block\SingleResource\Response
+    public static function post(string $block_id, ?\GoCardlessSDK\Headers\Blocks\ByBlockId\Actions\Enable\Post $headers = null): \GoCardlessSDK\DTOs\Block\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Blocks\ByBlockId\Actions\Enable::class)->post($block_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Blocks\ByBlockId\Actions\Enable::class)->post($block_id, $headers);
     }
 }

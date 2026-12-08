@@ -51,10 +51,13 @@ final class OutboundPayments extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of outbound payments.
      */
-    public function get(\GoCardlessSDK\GetParams\OutboundPayments $params): \GoCardlessSDK\DTOs\OutboundPayment\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\OutboundPayments\Get $query = null, ?\GoCardlessSDK\Headers\OutboundPayments\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\OutboundPayment\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -100,7 +103,7 @@ final class OutboundPayments extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\OutboundPayment\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\OutboundPayments\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\OutboundPayments\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -110,10 +113,13 @@ final class OutboundPayments extends \GoCardlessSDK\Client
     /**
      * Create an outbound payment
      */
-    public function post(\GoCardlessSDK\PostParams\OutboundPayments $params): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\OutboundPayments\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\OutboundPayments\Post $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -162,10 +168,13 @@ final class OutboundPayments extends \GoCardlessSDK\Client
      *
      * Fetches an outbound_payment by ID
      */
-    public function getByOutboundPaymentId(string $outbound_payment_id, \GoCardlessSDK\GetParams\OutboundPayments\ByOutboundPaymentId $params): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
+    public function getByOutboundPaymentId(string $outbound_payment_id, ?\GoCardlessSDK\Headers\OutboundPayments\ByOutboundPaymentId\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_OUTBOUND_PAYMENT_ID), path: ['outbound_payment_id' => $outbound_payment_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_OUTBOUND_PAYMENT_ID), path: ['outbound_payment_id' => $outbound_payment_id], headers: $headers);
         return $result;
     }
 
@@ -208,7 +217,7 @@ final class OutboundPayments extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\OutboundPayment\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\OutboundPayments\\ByOutboundPaymentId\\Put',
+            'type' => '\\GoCardlessSDK\\DTOs\\OutboundPayments\\ByOutboundPaymentId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -220,10 +229,13 @@ final class OutboundPayments extends \GoCardlessSDK\Client
      *
      * Updates an outbound payment object. This accepts only the metadata parameter.
      */
-    public function putByOutboundPaymentId(string $outbound_payment_id, \GoCardlessSDK\PutParams\OutboundPayments\ByOutboundPaymentId $params): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
+    public function putByOutboundPaymentId(string $outbound_payment_id, \GoCardlessSDK\DTOs\OutboundPayments\ByOutboundPaymentId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\OutboundPayments\ByOutboundPaymentId\Put $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_OUTBOUND_PAYMENT_ID), path: ['outbound_payment_id' => $outbound_payment_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_OUTBOUND_PAYMENT_ID), path: ['outbound_payment_id' => $outbound_payment_id], body: $body, headers: $headers);
         return $result;
     }
 }

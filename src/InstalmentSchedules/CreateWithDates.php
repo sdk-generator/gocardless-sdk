@@ -23,8 +23,8 @@ final class CreateWithDates extends \GoCardlessSDK\GoCardlessAPISDK
      * to the created payments, or the status `error` and detailed information about the
      * failures.
      */
-    public static function post(\GoCardlessSDK\PostParams\InstalmentSchedules\CreateWithDates $params): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\InstalmentSchedules\CreateWithDates\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\InstalmentSchedules\CreateWithDates\Post $headers = null): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules\CreateWithDates::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules\CreateWithDates::class)->post($body, $headers);
     }
 }

@@ -51,10 +51,13 @@ final class PaymentAccountTransactions extends \GoCardlessSDK\Client
      *
      * Retrieves the details of an existing payment account transaction.
      */
-    public function getByPaymentAccountTransactionId(string $payment_account_transaction_id, \GoCardlessSDK\GetParams\PaymentAccountTransactions\ByPaymentAccountTransactionId $params): \GoCardlessSDK\DTOs\Payment\AccountTransactionSingleResource\Response
+    public function getByPaymentAccountTransactionId(string $payment_account_transaction_id, ?\GoCardlessSDK\Headers\PaymentAccountTransactions\ByPaymentAccountTransactionId\Get $headers = null): \GoCardlessSDK\DTOs\Payment\AccountTransactionSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Payment\AccountTransactionSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PAYMENT_ACCOUNT_TRANSACTION_ID), path: ['payment_account_transaction_id' => $payment_account_transaction_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PAYMENT_ACCOUNT_TRANSACTION_ID), path: ['payment_account_transaction_id' => $payment_account_transaction_id], headers: $headers);
         return $result;
     }
 }

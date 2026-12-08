@@ -12,9 +12,9 @@ final class SchemeIdentifiers extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your scheme identifiers.
      */
-    public static function get(\GoCardlessSDK\GetParams\SchemeIdentifiers $params): \GoCardlessSDK\DTOs\SchemeIdentifier\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\SchemeIdentifiers\Get $query = null, ?\GoCardlessSDK\Headers\SchemeIdentifiers\Get $headers = null): \GoCardlessSDK\DTOs\SchemeIdentifier\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\SchemeIdentifiers::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\SchemeIdentifiers::class)->get($query, $headers);
     }
 
     /** POST /scheme_identifiers [operationId: create_scheme_identifier] */
@@ -50,9 +50,9 @@ final class SchemeIdentifiers extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\SchemeIdentifiers $params): \GoCardlessSDK\DTOs\SchemeIdentifier\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\SchemeIdentifiers\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\SchemeIdentifiers\Post $headers = null): \GoCardlessSDK\DTOs\SchemeIdentifier\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\SchemeIdentifiers::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\SchemeIdentifiers::class)->post($body, $headers);
     }
 
     /** GET /scheme_identifiers/{scheme_identifier_id} [operationId: get_scheme_identifiers] */
@@ -61,8 +61,8 @@ final class SchemeIdentifiers extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of an existing scheme identifier.
      */
-    public static function getBySchemeIdentifierId(string $scheme_identifier_id, \GoCardlessSDK\GetParams\SchemeIdentifiers\BySchemeIdentifierId $params): \GoCardlessSDK\DTOs\SchemeIdentifier\SingleResource\Response
+    public static function getBySchemeIdentifierId(string $scheme_identifier_id, ?\GoCardlessSDK\Headers\SchemeIdentifiers\BySchemeIdentifierId\Get $headers = null): \GoCardlessSDK\DTOs\SchemeIdentifier\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\SchemeIdentifiers::class)->getBySchemeIdentifierId($scheme_identifier_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\SchemeIdentifiers::class)->getBySchemeIdentifierId($scheme_identifier_id, $headers);
     }
 }

@@ -48,7 +48,7 @@ final class CreateWithActions extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\BillingRequest\\WithActionSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\BillingRequests\\CreateWithActions\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\BillingRequests\\CreateWithActions\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -68,10 +68,13 @@ final class CreateWithActions extends \GoCardlessSDK\Client
      *
      * <p class="notice--warning"><strong>Warning</strong>: ACH/PAD is not supported on this endpoint.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\BillingRequests\CreateWithActions $params): \GoCardlessSDK\DTOs\BillingRequest\WithActionSingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\BillingRequests\CreateWithActions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequests\CreateWithActions\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\WithActionSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\WithActionSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

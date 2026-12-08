@@ -48,7 +48,7 @@ final class BankDetailsLookups extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Bank\\DetailsLookupSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\BankDetailsLookups\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\BankDetailsLookups\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -92,10 +92,13 @@ final class BankDetailsLookups extends \GoCardlessSDK\Client
      * _Note:_ Usage of this endpoint is monitored. If your organisation relies on GoCardless for
      * modulus or reachability checking but not for payment collection, please get in touch.
      */
-    public function post(\GoCardlessSDK\PostParams\BankDetailsLookups $params): \GoCardlessSDK\DTOs\Bank\DetailsLookupSingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\BankDetailsLookups\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BankDetailsLookups\Post $headers = null): \GoCardlessSDK\DTOs\Bank\DetailsLookupSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Bank\DetailsLookupSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

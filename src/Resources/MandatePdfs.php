@@ -48,7 +48,7 @@ final class MandatePdfs extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Mandate\\PdfSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\MandatePdfs\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\MandatePdfs\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -77,10 +77,13 @@ final class MandatePdfs extends \GoCardlessSDK\Client
      * | PAD              | English (`en`)                                                                                                                               |
      * | SEPA Core        | Danish (`da`), Dutch (`nl`), English (`en`), French (`fr`), German (`de`), Italian (`it`), Portuguese (`pt`), Spanish (`es`), Swedish (`sv`) |
      */
-    public function post(\GoCardlessSDK\PostParams\MandatePdfs $params): \GoCardlessSDK\DTOs\Mandate\PdfSingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\MandatePdfs\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\MandatePdfs\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\PdfSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\PdfSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

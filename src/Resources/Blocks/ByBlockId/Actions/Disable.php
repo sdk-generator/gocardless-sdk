@@ -51,10 +51,13 @@ final class Disable extends \GoCardlessSDK\Client
      *
      * Disables a block so that it no longer will prevent mandate creation.
      */
-    public function post(string $block_id, \GoCardlessSDK\PostParams\Blocks\ByBlockId\Actions\Disable $params): \GoCardlessSDK\DTOs\Block\SingleResource\Response
+    public function post(string $block_id, ?\GoCardlessSDK\Headers\Blocks\ByBlockId\Actions\Disable\Post $headers = null): \GoCardlessSDK\DTOs\Block\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Block\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['block_id' => $block_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['block_id' => $block_id], headers: $headers);
         return $result;
     }
 }

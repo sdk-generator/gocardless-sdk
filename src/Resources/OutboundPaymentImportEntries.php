@@ -51,10 +51,16 @@ final class OutboundPaymentImportEntries extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of the entries for a given outbound payment import.
      */
-    public function get(\GoCardlessSDK\GetParams\OutboundPaymentImportEntries $params): \GoCardlessSDK\DTOs\OutboundPayment\ImportEntryMultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\OutboundPaymentImportEntries\Get $query = null, ?\GoCardlessSDK\Headers\OutboundPaymentImportEntries\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\ImportEntryMultiResource\Response
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\OutboundPayment\ImportEntryMultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

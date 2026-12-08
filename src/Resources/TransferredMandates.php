@@ -55,10 +55,13 @@ final class TransferredMandates extends \GoCardlessSDK\Client
      *
      * <p class="notice"><strong>Note</strong>: See our [Security Requirements](https://docs.gocardless.com/docs/api-reference/security-requirements) before using this feature</p>
      */
-    public function getByMandateId(string $mandate_id, \GoCardlessSDK\GetParams\TransferredMandates\ByMandateId $params): \GoCardlessSDK\DTOs\TransferredMandate\SingleResource\Response
+    public function getByMandateId(string $mandate_id, ?\GoCardlessSDK\Headers\TransferredMandates\ByMandateId\Get $headers = null): \GoCardlessSDK\DTOs\TransferredMandate\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\TransferredMandate\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_MANDATE_ID), path: ['mandate_id' => $mandate_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_MANDATE_ID), path: ['mandate_id' => $mandate_id], headers: $headers);
         return $result;
     }
 }

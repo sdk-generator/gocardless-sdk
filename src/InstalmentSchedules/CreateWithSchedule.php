@@ -21,8 +21,8 @@ final class CreateWithSchedule extends \GoCardlessSDK\GoCardlessAPISDK
      * the created payments, or the status `error` and detailed information about the
      * failures.
      */
-    public static function post(\GoCardlessSDK\PostParams\InstalmentSchedules\CreateWithSchedule $params): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\InstalmentSchedules\CreateWithSchedule\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\InstalmentSchedules\CreateWithSchedule\Post $headers = null): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules\CreateWithSchedule::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules\CreateWithSchedule::class)->post($body, $headers);
     }
 }

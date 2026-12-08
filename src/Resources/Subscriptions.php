@@ -44,9 +44,6 @@ final class Subscriptions extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Subscription\\MultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -54,10 +51,13 @@ final class Subscriptions extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your subscriptions. Please note if the subscriptions are related to customers who have been removed, they will not be shown in the response.
      */
-    public function get(\GoCardlessSDK\GetParams\Subscriptions $params): \GoCardlessSDK\DTOs\Subscription\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Subscriptions\Get $query = null, ?\GoCardlessSDK\Headers\Subscriptions\Get $headers = null): \GoCardlessSDK\DTOs\Subscription\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Subscription\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -103,7 +103,7 @@ final class Subscriptions extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Subscription\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Subscriptions\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Subscriptions\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -115,10 +115,13 @@ final class Subscriptions extends \GoCardlessSDK\Client
      *
      * Creates a new subscription object
      */
-    public function post(\GoCardlessSDK\PostParams\Subscriptions $params): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\Subscriptions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Subscriptions\Post $headers = null): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Subscription\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -167,10 +170,13 @@ final class Subscriptions extends \GoCardlessSDK\Client
      *
      * Retrieves the details of a single subscription.
      */
-    public function getBySubscriptionId(string $subscription_id, \GoCardlessSDK\GetParams\Subscriptions\BySubscriptionId $params): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
+    public function getBySubscriptionId(string $subscription_id, ?\GoCardlessSDK\Headers\Subscriptions\BySubscriptionId\Get $headers = null): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Subscription\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SUBSCRIPTION_ID), path: ['subscription_id' => $subscription_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SUBSCRIPTION_ID), path: ['subscription_id' => $subscription_id], headers: $headers);
         return $result;
     }
 
@@ -213,7 +219,7 @@ final class Subscriptions extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Subscription\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Subscriptions\\BySubscriptionId\\Put',
+            'type' => '\\GoCardlessSDK\\DTOs\\Subscriptions\\BySubscriptionId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -242,10 +248,13 @@ final class Subscriptions extends \GoCardlessSDK\Client
      * - `resource_created_by_another_app` if the app fee is being changed, and the subscription was created by an app other than the app you are authenticated as
      *
      */
-    public function putBySubscriptionId(string $subscription_id, \GoCardlessSDK\PutParams\Subscriptions\BySubscriptionId $params): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
+    public function putBySubscriptionId(string $subscription_id, \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Subscriptions\BySubscriptionId\Put $headers = null): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Subscription\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_SUBSCRIPTION_ID), path: ['subscription_id' => $subscription_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_SUBSCRIPTION_ID), path: ['subscription_id' => $subscription_id], body: $body, headers: $headers);
         return $result;
     }
 }

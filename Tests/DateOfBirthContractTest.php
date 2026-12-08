@@ -6,7 +6,8 @@ namespace SdkTests;
 use GoCardlessSDK\Configuration;
 use GoCardlessSDK\Customers\ByCustomerId\DateOfBirth;
 use GoCardlessSDK\GoCardlessAPISDK;
-use GoCardlessSDK\PostParams\Customers\ByCustomerId\DateOfBirth as DateOfBirthParams;
+use GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post as DateOfBirthBody;
+use GoCardlessSDK\Headers\Customers\ByCustomerId\DateOfBirth\Post as DateOfBirthHeaders;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use SDKGenerator\Runtime\ApiException;
@@ -26,19 +27,19 @@ final class DateOfBirthContractTest extends TestCase
     #[DataProvider('successStatuses')]
     public function testDecodesCustomerOnEachDocumentedSuccess(int $status): void
     {
-        $params = $this->configureOffline($status);
-        self::assertSame('CU_TEST', DateOfBirth::post('CU_TEST', $params)->customers->id);
+        $body = $this->configureOffline($status);
+        self::assertSame('CU_TEST', DateOfBirth::post('CU_TEST', $body, headers: new DateOfBirthHeaders(GoCardlessVersion: '2015-07-06'))->customers->id);
     }
 
     public function testDoesNotAcceptAnUndocumentedSuccessCode(): void
     {
-        $params = $this->configureOffline(202);
+        $body = $this->configureOffline(202);
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(202);
-        DateOfBirth::post('CU_TEST', $params);
+        DateOfBirth::post('CU_TEST', $body, headers: new DateOfBirthHeaders(GoCardlessVersion: '2015-07-06'));
     }
 
-    private function configureOffline(int $status): DateOfBirthParams
+    private function configureOffline(int $status): DateOfBirthBody
     {
         $configuration = new Configuration();
         $configuration->baseUrl = 'https://gocardless-sdk.invalid';
@@ -65,9 +66,6 @@ final class DateOfBirthContractTest extends TestCase
         };
         GoCardlessAPISDK::configure($configuration);
 
-        return new DateOfBirthParams((object) [
-            'GoCardless-Version' => '2015-07-06',
-            'body' => (object) ['customers' => (object) ['date_of_birth' => '1990-01-01']],
-        ]);
+        return new DateOfBirthBody((object) ['customers' => (object) ['date_of_birth' => '1990-01-01']]);
     }
 }

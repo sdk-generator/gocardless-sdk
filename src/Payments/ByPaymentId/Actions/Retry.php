@@ -16,8 +16,8 @@ final class Retry extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Payments can be retried up to 3 times.
      */
-    public static function post(string $payment_id, \GoCardlessSDK\PostParams\Payments\ByPaymentId\Actions\Retry $params): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
+    public static function post(string $payment_id, \GoCardlessSDK\DTOs\Payments\ByPaymentId\Actions\Retry\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Payments\ByPaymentId\Actions\Retry\Post $headers = null): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Payments\ByPaymentId\Actions\Retry::class)->post($payment_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Payments\ByPaymentId\Actions\Retry::class)->post($payment_id, $body, $headers);
     }
 }

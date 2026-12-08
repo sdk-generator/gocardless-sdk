@@ -51,10 +51,16 @@ final class Transactions extends \GoCardlessSDK\Client
      *
      * List transactions for a given payment account.
      */
-    public function get(string $payment_account_transaction_id, \GoCardlessSDK\GetParams\PaymentAccounts\ByPaymentAccountTransactionId\Transactions $params): \GoCardlessSDK\DTOs\Payment\AccountTransactionMultiResource\Response
+    public function get(string $payment_account_transaction_id, ?\GoCardlessSDK\Params\Query\PaymentAccounts\ByPaymentAccountTransactionId\Transactions\Get $query = null, ?\GoCardlessSDK\Headers\PaymentAccounts\ByPaymentAccountTransactionId\Transactions\Get $headers = null): \GoCardlessSDK\DTOs\Payment\AccountTransactionMultiResource\Response
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Payment\AccountTransactionMultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['payment_account_transaction_id' => $payment_account_transaction_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['payment_account_transaction_id' => $payment_account_transaction_id], query: $query, headers: $headers);
         return $result;
     }
 }

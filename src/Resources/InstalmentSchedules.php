@@ -44,9 +44,6 @@ final class InstalmentSchedules extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\InstalmentSchedule\\MultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -54,10 +51,13 @@ final class InstalmentSchedules extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your instalment schedules.
      */
-    public function get(\GoCardlessSDK\GetParams\InstalmentSchedules $params): \GoCardlessSDK\DTOs\InstalmentSchedule\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\InstalmentSchedules\Get $query = null, ?\GoCardlessSDK\Headers\InstalmentSchedules\Get $headers = null): \GoCardlessSDK\DTOs\InstalmentSchedule\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\InstalmentSchedule\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -106,10 +106,13 @@ final class InstalmentSchedules extends \GoCardlessSDK\Client
      *
      * Retrieves the details of an existing instalment schedule.
      */
-    public function getByInstalmentScheduleId(string $instalment_schedule_id, \GoCardlessSDK\GetParams\InstalmentSchedules\ByInstalmentScheduleId $params): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
+    public function getByInstalmentScheduleId(string $instalment_schedule_id, ?\GoCardlessSDK\Headers\InstalmentSchedules\ByInstalmentScheduleId\Get $headers = null): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_INSTALMENT_SCHEDULE_ID), path: ['instalment_schedule_id' => $instalment_schedule_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_INSTALMENT_SCHEDULE_ID), path: ['instalment_schedule_id' => $instalment_schedule_id], headers: $headers);
         return $result;
     }
 
@@ -152,7 +155,7 @@ final class InstalmentSchedules extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\InstalmentSchedule\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\InstalmentSchedules\\ByInstalmentScheduleId\\Put',
+            'type' => '\\GoCardlessSDK\\DTOs\\InstalmentSchedules\\ByInstalmentScheduleId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -164,10 +167,13 @@ final class InstalmentSchedules extends \GoCardlessSDK\Client
      *
      * Updates an instalment schedule. This accepts only the metadata parameter.
      */
-    public function putByInstalmentScheduleId(string $instalment_schedule_id, \GoCardlessSDK\PutParams\InstalmentSchedules\ByInstalmentScheduleId $params): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
+    public function putByInstalmentScheduleId(string $instalment_schedule_id, \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\InstalmentSchedules\ByInstalmentScheduleId\Put $headers = null): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_INSTALMENT_SCHEDULE_ID), path: ['instalment_schedule_id' => $instalment_schedule_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_INSTALMENT_SCHEDULE_ID), path: ['instalment_schedule_id' => $instalment_schedule_id], body: $body, headers: $headers);
         return $result;
     }
 }

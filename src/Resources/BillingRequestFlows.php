@@ -48,7 +48,7 @@ final class BillingRequestFlows extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\BillingRequest\\FlowSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\BillingRequestFlows\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\BillingRequestFlows\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -60,10 +60,13 @@ final class BillingRequestFlows extends \GoCardlessSDK\Client
      *
      * Creates a new billing request flow.
      */
-    public function post(\GoCardlessSDK\PostParams\BillingRequestFlows $params): \GoCardlessSDK\DTOs\BillingRequest\FlowSingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\BillingRequestFlows\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequestFlows\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\FlowSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\FlowSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

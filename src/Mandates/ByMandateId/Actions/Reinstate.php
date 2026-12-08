@@ -24,8 +24,8 @@ final class Reinstate extends \GoCardlessSDK\GoCardlessAPISDK
      * dashboard or the API. Any mandate that has been cancelled by the bank
      * cannot be reinstated.</p>
      */
-    public static function post(string $mandate_id, \GoCardlessSDK\PostParams\Mandates\ByMandateId\Actions\Reinstate $params): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
+    public static function post(string $mandate_id, \GoCardlessSDK\DTOs\Mandates\ByMandateId\Actions\Reinstate\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Mandates\ByMandateId\Actions\Reinstate\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Mandates\ByMandateId\Actions\Reinstate::class)->post($mandate_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Mandates\ByMandateId\Actions\Reinstate::class)->post($mandate_id, $body, $headers);
     }
 }

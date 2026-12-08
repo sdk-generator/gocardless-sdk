@@ -45,7 +45,7 @@ final class Resume extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Subscription\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Subscriptions\\BySubscriptionId\\Actions\\Resume\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Subscriptions\\BySubscriptionId\\Actions\\Resume\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -71,10 +71,13 @@ final class Resume extends \GoCardlessSDK\Client
      * <p class="notice--warning"><strong>Warning</strong>: There is a mandatory minimum 14 business day wait between resuming an `AUD` subscription and its next charge date.
      * There is a mandatory minimum 10 calendar day wait between resuming an `NZD` subscription and its next charge date.</p>
      */
-    public function post(string $subscription_id, \GoCardlessSDK\PostParams\Subscriptions\BySubscriptionId\Actions\Resume $params): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
+    public function post(string $subscription_id, \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Actions\Resume\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Subscriptions\BySubscriptionId\Actions\Resume\Post $headers = null): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Subscription\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['subscription_id' => $subscription_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['subscription_id' => $subscription_id], body: $body, headers: $headers);
         return $result;
     }
 }

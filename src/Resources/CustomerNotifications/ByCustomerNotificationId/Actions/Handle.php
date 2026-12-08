@@ -45,7 +45,7 @@ final class Handle extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Customer\\NotificationSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\CustomerNotifications\\ByCustomerNotificationId\\Actions\\Handle\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\CustomerNotifications\\ByCustomerNotificationId\\Actions\\Handle\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -62,10 +62,13 @@ final class Handle extends \GoCardlessSDK\Client
      * further action. This endpoint takes no additional parameters.
      *
      */
-    public function post(string $customer_notification_id, \GoCardlessSDK\PostParams\CustomerNotifications\ByCustomerNotificationId\Actions\Handle $params): \GoCardlessSDK\DTOs\Customer\NotificationSingleResource\Response
+    public function post(string $customer_notification_id, \GoCardlessSDK\DTOs\CustomerNotifications\ByCustomerNotificationId\Actions\Handle\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\CustomerNotifications\ByCustomerNotificationId\Actions\Handle\Post $headers = null): \GoCardlessSDK\DTOs\Customer\NotificationSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Customer\NotificationSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['customer_notification_id' => $customer_notification_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['customer_notification_id' => $customer_notification_id], body: $body, headers: $headers);
         return $result;
     }
 }

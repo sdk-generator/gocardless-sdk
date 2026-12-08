@@ -53,10 +53,13 @@ final class Fallback extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: this endpoint is restricted to [GoCardless Pro](https://gocardless.com/pricing) and [GoCardless Enterprise](https://gocardless.com/pricing) accounts with the [custom payment pages upgrade](https://hub.gocardless.com/s/article/Custom-payment-pages).</p>
      */
-    public function post(string $billing_request_id, \GoCardlessSDK\PostParams\BillingRequests\ByBillingRequestId\Actions\Fallback $params): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
+    public function post(string $billing_request_id, ?\GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Actions\Fallback\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['billing_request_id' => $billing_request_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['billing_request_id' => $billing_request_id], headers: $headers);
         return $result;
     }
 }

@@ -17,9 +17,9 @@ final class PayerAuthorisations extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * @deprecated
      */
-    public static function post(\GoCardlessSDK\PostParams\PayerAuthorisations $params): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\PayerAuthorisations\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\PayerAuthorisations\Post $headers = null): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\PayerAuthorisations::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\PayerAuthorisations::class)->post($body, $headers);
     }
 
     /** GET /payer_authorisations/{payer_authorisation_id} [operationId: get_payer_authorisations] */
@@ -33,9 +33,9 @@ final class PayerAuthorisations extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * @deprecated
      */
-    public static function getByPayerAuthorisationId(string $payer_authorisation_id, \GoCardlessSDK\GetParams\PayerAuthorisations\ByPayerAuthorisationId $params): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
+    public static function getByPayerAuthorisationId(string $payer_authorisation_id, ?\GoCardlessSDK\Headers\PayerAuthorisations\ByPayerAuthorisationId\Get $headers = null): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\PayerAuthorisations::class)->getByPayerAuthorisationId($payer_authorisation_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\PayerAuthorisations::class)->getByPayerAuthorisationId($payer_authorisation_id, $headers);
     }
 
     /** PUT /payer_authorisations/{payer_authorisation_id} [operationId: update_payer_authorisations] */
@@ -49,8 +49,8 @@ final class PayerAuthorisations extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * @deprecated
      */
-    public static function putByPayerAuthorisationId(string $payer_authorisation_id, \GoCardlessSDK\PutParams\PayerAuthorisations\ByPayerAuthorisationId $params): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
+    public static function putByPayerAuthorisationId(string $payer_authorisation_id, \GoCardlessSDK\DTOs\PayerAuthorisations\ByPayerAuthorisationId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\PayerAuthorisations\ByPayerAuthorisationId\Put $headers = null): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\PayerAuthorisations::class)->putByPayerAuthorisationId($payer_authorisation_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\PayerAuthorisations::class)->putByPayerAuthorisationId($payer_authorisation_id, $body, $headers);
     }
 }

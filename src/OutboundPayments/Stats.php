@@ -12,8 +12,8 @@ final class Stats extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieve aggregate statistics on outbound payments.
      */
-    public static function get(\GoCardlessSDK\GetParams\OutboundPayments\Stats $params): \GoCardlessSDK\DTOs\OutboundPayment\Stats\Response
+    public static function get(?\GoCardlessSDK\Headers\OutboundPayments\Stats\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\Stats\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments\Stats::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments\Stats::class)->get($headers);
     }
 }

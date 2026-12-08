@@ -14,8 +14,8 @@ final class Cancel extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * This will fail with a `cancellation_failed` error unless the payment's status is `pending_submission`.
      */
-    public static function post(string $payment_id, \GoCardlessSDK\PostParams\Payments\ByPaymentId\Actions\Cancel $params): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
+    public static function post(string $payment_id, \GoCardlessSDK\DTOs\Payments\ByPaymentId\Actions\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Payments\ByPaymentId\Actions\Cancel\Post $headers = null): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Payments\ByPaymentId\Actions\Cancel::class)->post($payment_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Payments\ByPaymentId\Actions\Cancel::class)->post($payment_id, $body, $headers);
     }
 }

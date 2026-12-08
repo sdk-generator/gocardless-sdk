@@ -44,9 +44,6 @@ final class CreditorBankAccounts extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Creditor\\BankAccountMultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -54,10 +51,13 @@ final class CreditorBankAccounts extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your creditor bank accounts.
      */
-    public function get(\GoCardlessSDK\GetParams\CreditorBankAccounts $params): \GoCardlessSDK\DTOs\Creditor\BankAccountMultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\CreditorBankAccounts\Get $query = null, ?\GoCardlessSDK\Headers\CreditorBankAccounts\Get $headers = null): \GoCardlessSDK\DTOs\Creditor\BankAccountMultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Creditor\BankAccountMultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -103,7 +103,7 @@ final class CreditorBankAccounts extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Creditor\\BankAccountSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\CreditorBankAccounts\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\CreditorBankAccounts\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -115,10 +115,13 @@ final class CreditorBankAccounts extends \GoCardlessSDK\Client
      *
      * Creates a new creditor bank account object.
      */
-    public function post(\GoCardlessSDK\PostParams\CreditorBankAccounts $params): \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\CreditorBankAccounts\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\CreditorBankAccounts\Post $headers = null): \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -167,10 +170,13 @@ final class CreditorBankAccounts extends \GoCardlessSDK\Client
      *
      * Retrieves the details of an existing creditor bank account.
      */
-    public function getByCreditorBankAccountId(string $creditor_bank_account_id, \GoCardlessSDK\GetParams\CreditorBankAccounts\ByCreditorBankAccountId $params): \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response
+    public function getByCreditorBankAccountId(string $creditor_bank_account_id, ?\GoCardlessSDK\Headers\CreditorBankAccounts\ByCreditorBankAccountId\Get $headers = null): \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CREDITOR_BANK_ACCOUNT_ID), path: ['creditor_bank_account_id' => $creditor_bank_account_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CREDITOR_BANK_ACCOUNT_ID), path: ['creditor_bank_account_id' => $creditor_bank_account_id], headers: $headers);
         return $result;
     }
 }

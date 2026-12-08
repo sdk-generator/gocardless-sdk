@@ -53,10 +53,13 @@ final class NegativeBalanceLimits extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product.</p>
      */
-    public function get(\GoCardlessSDK\GetParams\NegativeBalanceLimits $params): \GoCardlessSDK\DTOs\NegativeBalanceLimit\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\NegativeBalanceLimits\Get $query = null, ?\GoCardlessSDK\Headers\NegativeBalanceLimits\Get $headers = null): \GoCardlessSDK\DTOs\NegativeBalanceLimit\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\NegativeBalanceLimit\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

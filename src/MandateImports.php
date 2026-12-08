@@ -15,9 +15,9 @@ final class MandateImports extends \GoCardlessSDK\GoCardlessAPISDK
      * adding entries to an import, you should
      * [submit](https://docs.gocardless.com/docs/api-reference/mandate-import#submit-a-mandate-import) it.
      */
-    public static function post(\GoCardlessSDK\PostParams\MandateImports $params): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\MandateImports\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\MandateImports\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\MandateImports::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\MandateImports::class)->post($body, $headers);
     }
 
     /** GET /mandate_imports/{mandate_import_id} [operationId: get_mandate_imports] */
@@ -26,8 +26,8 @@ final class MandateImports extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a single mandate import.
      */
-    public static function getByMandateImportId(string $mandate_import_id, \GoCardlessSDK\GetParams\MandateImports\ByMandateImportId $params): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
+    public static function getByMandateImportId(string $mandate_import_id, ?\GoCardlessSDK\Headers\MandateImports\ByMandateImportId\Get $headers = null): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\MandateImports::class)->getByMandateImportId($mandate_import_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\MandateImports::class)->getByMandateImportId($mandate_import_id, $headers);
     }
 }
