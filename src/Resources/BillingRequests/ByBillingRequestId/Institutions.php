@@ -55,10 +55,16 @@ final class Institutions extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: this endpoint is restricted to [GoCardless Pro](https://gocardless.com/pricing) and [GoCardless Enterprise](https://gocardless.com/pricing) accounts with the [custom payment pages upgrade](https://hub.gocardless.com/s/article/Custom-payment-pages).</p>
      */
-    public function get(string $billing_request_id, \GoCardlessSDK\GetParams\BillingRequests\ByBillingRequestId\Institutions $params): \GoCardlessSDK\Responses\BillingRequests\ByBillingRequestId\Institutions\Get
+    public function get(string $billing_request_id, ?\GoCardlessSDK\Params\Query\BillingRequests\ByBillingRequestId\Institutions\Get $query = null, ?\GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Institutions\Get $headers = null): \GoCardlessSDK\Responses\BillingRequests\ByBillingRequestId\Institutions\Get
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\Responses\BillingRequests\ByBillingRequestId\Institutions\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['billing_request_id' => $billing_request_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['billing_request_id' => $billing_request_id], query: $query, headers: $headers);
         return $result;
     }
 }

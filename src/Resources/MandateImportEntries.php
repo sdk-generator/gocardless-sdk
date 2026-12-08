@@ -56,10 +56,16 @@ final class MandateImportEntries extends \GoCardlessSDK\Client
      * mandate import).
      *
      */
-    public function get(\GoCardlessSDK\GetParams\MandateImportEntries $params): \GoCardlessSDK\DTOs\Mandate\ImportEntryMultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\MandateImportEntries\Get $query = null, ?\GoCardlessSDK\Headers\MandateImportEntries\Get $headers = null): \GoCardlessSDK\DTOs\Mandate\ImportEntryMultiResource\Response
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\ImportEntryMultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -105,7 +111,7 @@ final class MandateImportEntries extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Mandate\\ImportEntrySingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\MandateImportEntries\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\MandateImportEntries\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -121,10 +127,13 @@ final class MandateImportEntries extends \GoCardlessSDK\Client
      * You can add no more than 30,000 rows to a single mandate import.
      * If you attempt to go over this limit, the API will return a `record_limit_exceeded` error.
      */
-    public function post(\GoCardlessSDK\PostParams\MandateImportEntries $params): \GoCardlessSDK\DTOs\Mandate\ImportEntrySingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\MandateImportEntries\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\MandateImportEntries\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\ImportEntrySingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\ImportEntrySingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

@@ -48,7 +48,7 @@ final class BankAuthorisations extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Bank\\AuthorisationSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\BankAuthorisations\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\BankAuthorisations\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -66,10 +66,13 @@ final class BankAuthorisations extends \GoCardlessSDK\Client
      * If you would like to enable bank authorisations, you will need to go through a separate compliance process.
      * For more details please <a href="mailto:help&#64;gocardless.com">get in touch</a>.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\BankAuthorisations $params): \GoCardlessSDK\DTOs\Bank\AuthorisationSingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\BankAuthorisations\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BankAuthorisations\Post $headers = null): \GoCardlessSDK\DTOs\Bank\AuthorisationSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Bank\AuthorisationSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -118,10 +121,13 @@ final class BankAuthorisations extends \GoCardlessSDK\Client
      *
      * Get a single bank authorisation.
      */
-    public function getByBankAuthorisationId(string $bank_authorisation_id, \GoCardlessSDK\GetParams\BankAuthorisations\ByBankAuthorisationId $params): \GoCardlessSDK\DTOs\Bank\AuthorisationSingleResource\Response
+    public function getByBankAuthorisationId(string $bank_authorisation_id, ?\GoCardlessSDK\Headers\BankAuthorisations\ByBankAuthorisationId\Get $headers = null): \GoCardlessSDK\DTOs\Bank\AuthorisationSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Bank\AuthorisationSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_BANK_AUTHORISATION_ID), path: ['bank_authorisation_id' => $bank_authorisation_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_BANK_AUTHORISATION_ID), path: ['bank_authorisation_id' => $bank_authorisation_id], headers: $headers);
         return $result;
     }
 }

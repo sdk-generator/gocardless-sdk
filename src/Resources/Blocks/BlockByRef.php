@@ -48,7 +48,7 @@ final class BlockByRef extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Block\\MultiResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Blocks\\BlockByRef\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Blocks\\BlockByRef\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -62,10 +62,13 @@ final class BlockByRef extends \GoCardlessSDK\Client
      * Returns 201 if at least one block was created. Returns 200 if there were no new
      * blocks created.
      */
-    public function post(\GoCardlessSDK\PostParams\Blocks\BlockByRef $params): \GoCardlessSDK\DTOs\Block\MultiResource\Response
+    public function post(\GoCardlessSDK\DTOs\Blocks\BlockByRef\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Blocks\BlockByRef\Post $headers = null): \GoCardlessSDK\DTOs\Block\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Block\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

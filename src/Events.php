@@ -13,9 +13,9 @@ final class Events extends \GoCardlessSDK\GoCardlessAPISDK
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your events.
      * <p class="notice"><strong>Important</strong>: This endpoint will no longer return events older than 18 months, including when filtering by resource. This takes effect no sooner than 1 August 2026 in sandbox environments, and no sooner than 1 October 2026 in live environments.</p>
      */
-    public static function get(\GoCardlessSDK\GetParams\Events $params): \GoCardlessSDK\DTOs\Event\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\Events\Get $query = null, ?\GoCardlessSDK\Headers\Events\Get $headers = null): \GoCardlessSDK\DTOs\Event\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Events::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Events::class)->get($query, $headers);
     }
 
     /** GET /events/{event_id} [operationId: get_events] */
@@ -24,8 +24,8 @@ final class Events extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of a single event.
      */
-    public static function getByEventId(string $event_id, \GoCardlessSDK\GetParams\Events\ByEventId $params): \GoCardlessSDK\DTOs\Event\SingleResource\Response
+    public static function getByEventId(string $event_id, ?\GoCardlessSDK\Headers\Events\ByEventId\Get $headers = null): \GoCardlessSDK\DTOs\Event\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Events::class)->getByEventId($event_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Events::class)->getByEventId($event_id, $headers);
     }
 }

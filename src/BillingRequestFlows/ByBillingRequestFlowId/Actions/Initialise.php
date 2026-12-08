@@ -13,8 +13,8 @@ final class Initialise extends \GoCardlessSDK\GoCardlessAPISDK
      * Returns the flow having generated a fresh session token which can be used to power
      * integrations that manipulate the flow.
      */
-    public static function post(string $billing_request_flow_id, \GoCardlessSDK\PostParams\BillingRequestFlows\ByBillingRequestFlowId\Actions\Initialise $params): \GoCardlessSDK\DTOs\BillingRequest\FlowSingleResource\Response
+    public static function post(string $billing_request_flow_id, ?\GoCardlessSDK\Headers\BillingRequestFlows\ByBillingRequestFlowId\Actions\Initialise\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\FlowSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestFlows\ByBillingRequestFlowId\Actions\Initialise::class)->post($billing_request_flow_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestFlows\ByBillingRequestFlowId\Actions\Initialise::class)->post($billing_request_flow_id, $headers);
     }
 }

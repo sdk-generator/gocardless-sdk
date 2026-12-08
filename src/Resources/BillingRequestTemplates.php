@@ -51,10 +51,13 @@ final class BillingRequestTemplates extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your Billing Request Templates.
      */
-    public function get(\GoCardlessSDK\GetParams\BillingRequestTemplates $params): \GoCardlessSDK\DTOs\BillingRequest\TemplateMultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\BillingRequestTemplates\Get $query = null, ?\GoCardlessSDK\Headers\BillingRequestTemplates\Get $headers = null): \GoCardlessSDK\DTOs\BillingRequest\TemplateMultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\TemplateMultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -100,7 +103,7 @@ final class BillingRequestTemplates extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\BillingRequest\\TemplateSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\BillingRequestTemplates\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\BillingRequestTemplates\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -110,10 +113,13 @@ final class BillingRequestTemplates extends \GoCardlessSDK\Client
     /**
      * Create a Billing Request Template
      */
-    public function post(\GoCardlessSDK\PostParams\BillingRequestTemplates $params): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\BillingRequestTemplates\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequestTemplates\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -162,10 +168,13 @@ final class BillingRequestTemplates extends \GoCardlessSDK\Client
      *
      * Fetches a Billing Request Template
      */
-    public function getByBillingRequestTemplateId(string $billing_request_template_id, \GoCardlessSDK\GetParams\BillingRequestTemplates\ByBillingRequestTemplateId $params): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
+    public function getByBillingRequestTemplateId(string $billing_request_template_id, ?\GoCardlessSDK\Headers\BillingRequestTemplates\ByBillingRequestTemplateId\Get $headers = null): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_BILLING_REQUEST_TEMPLATE_ID), path: ['billing_request_template_id' => $billing_request_template_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_BILLING_REQUEST_TEMPLATE_ID), path: ['billing_request_template_id' => $billing_request_template_id], headers: $headers);
         return $result;
     }
 
@@ -208,7 +217,7 @@ final class BillingRequestTemplates extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\BillingRequest\\TemplateSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\BillingRequestTemplates\\ByBillingRequestTemplateId\\Put',
+            'type' => '\\GoCardlessSDK\\DTOs\\BillingRequestTemplates\\ByBillingRequestTemplateId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -220,10 +229,13 @@ final class BillingRequestTemplates extends \GoCardlessSDK\Client
      *
      * Updates a Billing Request Template, which will affect all future Billing Requests created by this template.
      */
-    public function putByBillingRequestTemplateId(string $billing_request_template_id, \GoCardlessSDK\PutParams\BillingRequestTemplates\ByBillingRequestTemplateId $params): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
+    public function putByBillingRequestTemplateId(string $billing_request_template_id, \GoCardlessSDK\DTOs\BillingRequestTemplates\ByBillingRequestTemplateId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequestTemplates\ByBillingRequestTemplateId\Put $headers = null): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_BILLING_REQUEST_TEMPLATE_ID), path: ['billing_request_template_id' => $billing_request_template_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_BILLING_REQUEST_TEMPLATE_ID), path: ['billing_request_template_id' => $billing_request_template_id], body: $body, headers: $headers);
         return $result;
     }
 }

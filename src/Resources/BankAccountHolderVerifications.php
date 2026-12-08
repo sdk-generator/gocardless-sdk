@@ -48,7 +48,7 @@ final class BankAccountHolderVerifications extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Bank\\AccountHolderVerificationSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\BankAccountHolderVerifications\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\BankAccountHolderVerifications\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -63,10 +63,13 @@ final class BankAccountHolderVerifications extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to organisations with Outbound Payments enabled</p>
      */
-    public function post(\GoCardlessSDK\PostParams\BankAccountHolderVerifications $params): \GoCardlessSDK\DTOs\Bank\AccountHolderVerificationSingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\BankAccountHolderVerifications\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BankAccountHolderVerifications\Post $headers = null): \GoCardlessSDK\DTOs\Bank\AccountHolderVerificationSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Bank\AccountHolderVerificationSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -115,10 +118,13 @@ final class BankAccountHolderVerifications extends \GoCardlessSDK\Client
      *
      * Fetches a bank account holder verification by ID.
      */
-    public function getByBankAccountHolderVerificationId(string $bank_account_holder_verification_id, \GoCardlessSDK\GetParams\BankAccountHolderVerifications\ByBankAccountHolderVerificationId $params): \GoCardlessSDK\DTOs\Bank\AccountHolderVerificationSingleResource\Response
+    public function getByBankAccountHolderVerificationId(string $bank_account_holder_verification_id, ?\GoCardlessSDK\Headers\BankAccountHolderVerifications\ByBankAccountHolderVerificationId\Get $headers = null): \GoCardlessSDK\DTOs\Bank\AccountHolderVerificationSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Bank\AccountHolderVerificationSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_BANK_ACCOUNT_HOLDER_VERIFICATION_ID), path: ['bank_account_holder_verification_id' => $bank_account_holder_verification_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_BANK_ACCOUNT_HOLDER_VERIFICATION_ID), path: ['bank_account_holder_verification_id' => $bank_account_holder_verification_id], headers: $headers);
         return $result;
     }
 }

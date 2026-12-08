@@ -45,7 +45,7 @@ final class Approve extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\OutboundPayment\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\OutboundPayments\\ByOutboundPaymentId\\Actions\\Approve\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\OutboundPayments\\ByOutboundPaymentId\\Actions\\Approve\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -57,10 +57,13 @@ final class Approve extends \GoCardlessSDK\Client
      *
      * Approves an outbound payment. Only outbound payments with the "pending_approval" status can be approved.
      */
-    public function post(string $outbound_payment_id, \GoCardlessSDK\PostParams\OutboundPayments\ByOutboundPaymentId\Actions\Approve $params): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
+    public function post(string $outbound_payment_id, \GoCardlessSDK\DTOs\OutboundPayments\ByOutboundPaymentId\Actions\Approve\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\OutboundPayments\ByOutboundPaymentId\Actions\Approve\Post $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['outbound_payment_id' => $outbound_payment_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['outbound_payment_id' => $outbound_payment_id], body: $body, headers: $headers);
         return $result;
     }
 }

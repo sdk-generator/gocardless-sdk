@@ -12,9 +12,9 @@ final class VerificationDetails extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a list of verification details belonging to a creditor.
      */
-    public static function get(\GoCardlessSDK\GetParams\VerificationDetails $params): \GoCardlessSDK\DTOs\VerificationDetail\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\VerificationDetails\Get $query = null, ?\GoCardlessSDK\Headers\VerificationDetails\Get $headers = null): \GoCardlessSDK\DTOs\VerificationDetail\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\VerificationDetails::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\VerificationDetails::class)->get($query, $headers);
     }
 
     /** POST /verification_details [operationId: create_verification_detail] */
@@ -26,8 +26,8 @@ final class VerificationDetails extends \GoCardlessSDK\GoCardlessAPISDK
      * <p class="notice--warning"><strong>Warning</strong>: This endpoint only supports UK based limited companies. Therefore the
      * creditor's `creditor_type` must be `'company'` and `country_code` must be `'GB'`.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\VerificationDetails $params): \GoCardlessSDK\DTOs\VerificationDetail\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\VerificationDetails\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\VerificationDetails\Post $headers = null): \GoCardlessSDK\DTOs\VerificationDetail\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\VerificationDetails::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\VerificationDetails::class)->post($body, $headers);
     }
 }

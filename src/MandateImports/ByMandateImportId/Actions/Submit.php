@@ -19,8 +19,8 @@ final class Submit extends \GoCardlessSDK\GoCardlessAPISDK
      * test both the "submitted" response and wait for the webhook to confirm the
      * processing has begun.
      */
-    public static function post(string $mandate_import_id, \GoCardlessSDK\PostParams\MandateImports\ByMandateImportId\Actions\Submit $params): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
+    public static function post(string $mandate_import_id, \GoCardlessSDK\DTOs\MandateImports\ByMandateImportId\Actions\Submit\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\MandateImports\ByMandateImportId\Actions\Submit\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\MandateImports\ByMandateImportId\Actions\Submit::class)->post($mandate_import_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\MandateImports\ByMandateImportId\Actions\Submit::class)->post($mandate_import_id, $body, $headers);
     }
 }

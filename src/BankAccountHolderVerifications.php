@@ -15,9 +15,9 @@ final class BankAccountHolderVerifications extends \GoCardlessSDK\GoCardlessAPIS
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to organisations with Outbound Payments enabled</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\BankAccountHolderVerifications $params): \GoCardlessSDK\DTOs\Bank\AccountHolderVerificationSingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\BankAccountHolderVerifications\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BankAccountHolderVerifications\Post $headers = null): \GoCardlessSDK\DTOs\Bank\AccountHolderVerificationSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BankAccountHolderVerifications::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BankAccountHolderVerifications::class)->post($body, $headers);
     }
 
     /** GET /bank_account_holder_verifications/{bank_account_holder_verification_id} [operationId: get_bank_account_holder_verifications] */
@@ -26,8 +26,8 @@ final class BankAccountHolderVerifications extends \GoCardlessSDK\GoCardlessAPIS
      *
      * Fetches a bank account holder verification by ID.
      */
-    public static function getByBankAccountHolderVerificationId(string $bank_account_holder_verification_id, \GoCardlessSDK\GetParams\BankAccountHolderVerifications\ByBankAccountHolderVerificationId $params): \GoCardlessSDK\DTOs\Bank\AccountHolderVerificationSingleResource\Response
+    public static function getByBankAccountHolderVerificationId(string $bank_account_holder_verification_id, ?\GoCardlessSDK\Headers\BankAccountHolderVerifications\ByBankAccountHolderVerificationId\Get $headers = null): \GoCardlessSDK\DTOs\Bank\AccountHolderVerificationSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BankAccountHolderVerifications::class)->getByBankAccountHolderVerificationId($bank_account_holder_verification_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BankAccountHolderVerifications::class)->getByBankAccountHolderVerificationId($bank_account_holder_verification_id, $headers);
     }
 }

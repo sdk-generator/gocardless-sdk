@@ -14,8 +14,8 @@ final class NegativeBalanceLimits extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product.</p>
      */
-    public static function get(\GoCardlessSDK\GetParams\NegativeBalanceLimits $params): \GoCardlessSDK\DTOs\NegativeBalanceLimit\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\NegativeBalanceLimits\Get $query = null, ?\GoCardlessSDK\Headers\NegativeBalanceLimits\Get $headers = null): \GoCardlessSDK\DTOs\NegativeBalanceLimit\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\NegativeBalanceLimits::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\NegativeBalanceLimits::class)->get($query, $headers);
     }
 }

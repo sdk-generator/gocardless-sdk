@@ -12,8 +12,8 @@ final class CurrencyExchangeRates extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of all exchange rates.
      */
-    public static function get(\GoCardlessSDK\GetParams\CurrencyExchangeRates $params): \GoCardlessSDK\DTOs\CurrencyExchangeRate\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\CurrencyExchangeRates\Get $query = null, ?\GoCardlessSDK\Headers\CurrencyExchangeRates\Get $headers = null): \GoCardlessSDK\DTOs\CurrencyExchangeRate\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\CurrencyExchangeRates::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\CurrencyExchangeRates::class)->get($query, $headers);
     }
 }

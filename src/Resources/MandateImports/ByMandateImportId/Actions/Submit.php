@@ -45,7 +45,7 @@ final class Submit extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Mandate\\ImportSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\MandateImports\\ByMandateImportId\\Actions\\Submit\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\MandateImports\\ByMandateImportId\\Actions\\Submit\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -64,10 +64,13 @@ final class Submit extends \GoCardlessSDK\Client
      * test both the "submitted" response and wait for the webhook to confirm the
      * processing has begun.
      */
-    public function post(string $mandate_import_id, \GoCardlessSDK\PostParams\MandateImports\ByMandateImportId\Actions\Submit $params): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
+    public function post(string $mandate_import_id, \GoCardlessSDK\DTOs\MandateImports\ByMandateImportId\Actions\Submit\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\MandateImports\ByMandateImportId\Actions\Submit\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['mandate_import_id' => $mandate_import_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['mandate_import_id' => $mandate_import_id], body: $body, headers: $headers);
         return $result;
     }
 }

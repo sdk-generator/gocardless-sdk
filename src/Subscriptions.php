@@ -12,9 +12,9 @@ final class Subscriptions extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your subscriptions. Please note if the subscriptions are related to customers who have been removed, they will not be shown in the response.
      */
-    public static function get(\GoCardlessSDK\GetParams\Subscriptions $params): \GoCardlessSDK\DTOs\Subscription\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\Subscriptions\Get $query = null, ?\GoCardlessSDK\Headers\Subscriptions\Get $headers = null): \GoCardlessSDK\DTOs\Subscription\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions::class)->get($query, $headers);
     }
 
     /** POST /subscriptions [operationId: create_subscription] */
@@ -23,9 +23,9 @@ final class Subscriptions extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Creates a new subscription object
      */
-    public static function post(\GoCardlessSDK\PostParams\Subscriptions $params): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\Subscriptions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Subscriptions\Post $headers = null): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions::class)->post($body, $headers);
     }
 
     /** GET /subscriptions/{subscription_id} [operationId: get_subscriptions] */
@@ -34,9 +34,9 @@ final class Subscriptions extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of a single subscription.
      */
-    public static function getBySubscriptionId(string $subscription_id, \GoCardlessSDK\GetParams\Subscriptions\BySubscriptionId $params): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
+    public static function getBySubscriptionId(string $subscription_id, ?\GoCardlessSDK\Headers\Subscriptions\BySubscriptionId\Get $headers = null): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions::class)->getBySubscriptionId($subscription_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions::class)->getBySubscriptionId($subscription_id, $headers);
     }
 
     /** PUT /subscriptions/{subscription_id} [operationId: update_subscriptions] */
@@ -62,8 +62,8 @@ final class Subscriptions extends \GoCardlessSDK\GoCardlessAPISDK
      * - `resource_created_by_another_app` if the app fee is being changed, and the subscription was created by an app other than the app you are authenticated as
      *
      */
-    public static function putBySubscriptionId(string $subscription_id, \GoCardlessSDK\PutParams\Subscriptions\BySubscriptionId $params): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
+    public static function putBySubscriptionId(string $subscription_id, \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Subscriptions\BySubscriptionId\Put $headers = null): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions::class)->putBySubscriptionId($subscription_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions::class)->putBySubscriptionId($subscription_id, $body, $headers);
     }
 }

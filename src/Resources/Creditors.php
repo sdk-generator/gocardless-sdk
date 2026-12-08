@@ -44,9 +44,6 @@ final class Creditors extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Creditor\\MultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -54,10 +51,13 @@ final class Creditors extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your creditors.
      */
-    public function get(\GoCardlessSDK\GetParams\Creditors $params): \GoCardlessSDK\DTOs\Creditor\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Creditors\Get $query = null, ?\GoCardlessSDK\Headers\Creditors\Get $headers = null): \GoCardlessSDK\DTOs\Creditor\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Creditor\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -103,7 +103,7 @@ final class Creditors extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Creditor\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Creditors\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Creditors\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -117,10 +117,13 @@ final class Creditors extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product. Partners should instead manage multiple merchant accounts by building a [partner integration](https://docs.gocardless.com/docs/partner-integrations/how-partner-integrations-work).</p>
      */
-    public function post(\GoCardlessSDK\PostParams\Creditors $params): \GoCardlessSDK\DTOs\Creditor\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\Creditors\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Creditors\Post $headers = null): \GoCardlessSDK\DTOs\Creditor\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Creditor\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -169,10 +172,13 @@ final class Creditors extends \GoCardlessSDK\Client
      *
      * Retrieves the details of an existing creditor.
      */
-    public function getByCreditorId(string $creditor_id, \GoCardlessSDK\GetParams\Creditors\ByCreditorId $params): \GoCardlessSDK\DTOs\Creditor\SingleResource\Response
+    public function getByCreditorId(string $creditor_id, ?\GoCardlessSDK\Headers\Creditors\ByCreditorId\Get $headers = null): \GoCardlessSDK\DTOs\Creditor\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Creditor\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CREDITOR_ID), path: ['creditor_id' => $creditor_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CREDITOR_ID), path: ['creditor_id' => $creditor_id], headers: $headers);
         return $result;
     }
 
@@ -215,7 +221,7 @@ final class Creditors extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Creditor\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Creditors\\ByCreditorId\\Put',
+            'type' => '\\GoCardlessSDK\\DTOs\\Creditors\\ByCreditorId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -227,10 +233,13 @@ final class Creditors extends \GoCardlessSDK\Client
      *
      * Updates a creditor object. Supports all of the fields supported when creating a creditor.
      */
-    public function putByCreditorId(string $creditor_id, \GoCardlessSDK\PutParams\Creditors\ByCreditorId $params): \GoCardlessSDK\DTOs\Creditor\SingleResource\Response
+    public function putByCreditorId(string $creditor_id, \GoCardlessSDK\DTOs\Creditors\ByCreditorId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Creditors\ByCreditorId\Put $headers = null): \GoCardlessSDK\DTOs\Creditor\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Creditor\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_CREDITOR_ID), path: ['creditor_id' => $creditor_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_CREDITOR_ID), path: ['creditor_id' => $creditor_id], body: $body, headers: $headers);
         return $result;
     }
 }

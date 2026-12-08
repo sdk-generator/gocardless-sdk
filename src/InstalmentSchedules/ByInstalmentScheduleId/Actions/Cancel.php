@@ -14,8 +14,8 @@ final class Cancel extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * This will fail with a `cancellation_failed` error if the instalment schedule is already cancelled or has completed.
      */
-    public static function post(string $instalment_schedule_id, \GoCardlessSDK\PostParams\InstalmentSchedules\ByInstalmentScheduleId\Actions\Cancel $params): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
+    public static function post(string $instalment_schedule_id, \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Actions\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\InstalmentSchedules\ByInstalmentScheduleId\Actions\Cancel\Post $headers = null): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules\ByInstalmentScheduleId\Actions\Cancel::class)->post($instalment_schedule_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\InstalmentSchedules\ByInstalmentScheduleId\Actions\Cancel::class)->post($instalment_schedule_id, $body, $headers);
     }
 }

@@ -51,10 +51,13 @@ final class BillingRequests extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your billing requests.
      */
-    public function get(\GoCardlessSDK\GetParams\BillingRequests $params): \GoCardlessSDK\DTOs\BillingRequest\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\BillingRequests\Get $query = null, ?\GoCardlessSDK\Headers\BillingRequests\Get $headers = null): \GoCardlessSDK\DTOs\BillingRequest\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -100,7 +103,7 @@ final class BillingRequests extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\BillingRequest\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\BillingRequests\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\BillingRequests\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -116,10 +119,13 @@ final class BillingRequests extends \GoCardlessSDK\Client
      *
      * <p class="notice--warning"><strong>Warning</strong>: by default, the ability to provide a custom mandate reference is switched off. The banking system rules for valid references are quite complex, and we recommend allowing GoCardless to generate it. If you would like to provide custom references, please contact support.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\BillingRequests $params): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\BillingRequests\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequests\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -168,10 +174,13 @@ final class BillingRequests extends \GoCardlessSDK\Client
      *
      * Fetches a billing request
      */
-    public function getByBillingRequestId(string $billing_request_id, \GoCardlessSDK\GetParams\BillingRequests\ByBillingRequestId $params): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
+    public function getByBillingRequestId(string $billing_request_id, ?\GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Get $headers = null): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_BILLING_REQUEST_ID), path: ['billing_request_id' => $billing_request_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_BILLING_REQUEST_ID), path: ['billing_request_id' => $billing_request_id], headers: $headers);
         return $result;
     }
 }

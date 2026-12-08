@@ -17,9 +17,9 @@ final class MandateImportEntries extends \GoCardlessSDK\GoCardlessAPISDK
      * mandate import).
      *
      */
-    public static function get(\GoCardlessSDK\GetParams\MandateImportEntries $params): \GoCardlessSDK\DTOs\Mandate\ImportEntryMultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\MandateImportEntries\Get $query = null, ?\GoCardlessSDK\Headers\MandateImportEntries\Get $headers = null): \GoCardlessSDK\DTOs\Mandate\ImportEntryMultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\MandateImportEntries::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\MandateImportEntries::class)->get($query, $headers);
     }
 
     /** POST /mandate_import_entries [operationId: create_mandate_import_entry] */
@@ -32,8 +32,8 @@ final class MandateImportEntries extends \GoCardlessSDK\GoCardlessAPISDK
      * You can add no more than 30,000 rows to a single mandate import.
      * If you attempt to go over this limit, the API will return a `record_limit_exceeded` error.
      */
-    public static function post(\GoCardlessSDK\PostParams\MandateImportEntries $params): \GoCardlessSDK\DTOs\Mandate\ImportEntrySingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\MandateImportEntries\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\MandateImportEntries\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\ImportEntrySingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\MandateImportEntries::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\MandateImportEntries::class)->post($body, $headers);
     }
 }

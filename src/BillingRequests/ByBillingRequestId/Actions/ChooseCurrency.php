@@ -15,8 +15,8 @@ final class ChooseCurrency extends \GoCardlessSDK\GoCardlessAPISDK
      * which do not have the lock_currency flag set to true on the Billing Request Flow. It
      * will also not support any request which has a payments request.
      */
-    public static function post(string $billing_request_id, \GoCardlessSDK\PostParams\BillingRequests\ByBillingRequestId\Actions\ChooseCurrency $params): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
+    public static function post(string $billing_request_id, \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\ChooseCurrency\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Actions\ChooseCurrency\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\ByBillingRequestId\Actions\ChooseCurrency::class)->post($billing_request_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\ByBillingRequestId\Actions\ChooseCurrency::class)->post($billing_request_id, $body, $headers);
     }
 }

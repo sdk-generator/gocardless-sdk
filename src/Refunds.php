@@ -12,9 +12,9 @@ final class Refunds extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your refunds.
      */
-    public static function get(\GoCardlessSDK\GetParams\Refunds $params): \GoCardlessSDK\DTOs\Refund\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\Refunds\Get $query = null, ?\GoCardlessSDK\Headers\Refunds\Get $headers = null): \GoCardlessSDK\DTOs\Refund\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Refunds::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Refunds::class)->get($query, $headers);
     }
 
     /** POST /refunds [operationId: create_refund] */
@@ -35,9 +35,9 @@ final class Refunds extends \GoCardlessSDK\GoCardlessAPISDK
      * <p class="notice--warning"><strong>Warning</strong>: A payment that has been (partially) refunded can still receive a late failure or chargeback from the customer's bank.<br /><br />
      * A refund can only be created once it is outside the safer refund period (7 calendar days after the charge date) otherwise an error is returned. The safer refund period can be disabled by contacting GoCardless.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\Refunds $params): \GoCardlessSDK\DTOs\Refund\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\Refunds\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Refunds\Post $headers = null): \GoCardlessSDK\DTOs\Refund\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Refunds::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Refunds::class)->post($body, $headers);
     }
 
     /** GET /refunds/{refund_id} [operationId: get_refunds] */
@@ -46,9 +46,9 @@ final class Refunds extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves all details for a single refund
      */
-    public static function getByRefundId(string $refund_id, \GoCardlessSDK\GetParams\Refunds\ByRefundId $params): \GoCardlessSDK\DTOs\Refund\SingleResource\Response
+    public static function getByRefundId(string $refund_id, ?\GoCardlessSDK\Headers\Refunds\ByRefundId\Get $headers = null): \GoCardlessSDK\DTOs\Refund\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Refunds::class)->getByRefundId($refund_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Refunds::class)->getByRefundId($refund_id, $headers);
     }
 
     /** PUT /refunds/{refund_id} [operationId: update_refunds] */
@@ -57,8 +57,8 @@ final class Refunds extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Updates a refund object.
      */
-    public static function putByRefundId(string $refund_id, \GoCardlessSDK\PutParams\Refunds\ByRefundId $params): \GoCardlessSDK\DTOs\Refund\SingleResource\Response
+    public static function putByRefundId(string $refund_id, \GoCardlessSDK\DTOs\Refunds\ByRefundId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Refunds\ByRefundId\Put $headers = null): \GoCardlessSDK\DTOs\Refund\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Refunds::class)->putByRefundId($refund_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Refunds::class)->putByRefundId($refund_id, $body, $headers);
     }
 }

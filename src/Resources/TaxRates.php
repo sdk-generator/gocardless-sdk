@@ -51,10 +51,13 @@ final class TaxRates extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of all tax rates.
      */
-    public function get(\GoCardlessSDK\GetParams\TaxRates $params): \GoCardlessSDK\DTOs\TaxRate\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\TaxRates\Get $query = null, ?\GoCardlessSDK\Headers\TaxRates\Get $headers = null): \GoCardlessSDK\DTOs\TaxRate\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\TaxRate\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -103,10 +106,13 @@ final class TaxRates extends \GoCardlessSDK\Client
      *
      * Retrieves the details of a tax rate.
      */
-    public function getByTaxRateId(string $tax_rate_id, \GoCardlessSDK\GetParams\TaxRates\ByTaxRateId $params): \GoCardlessSDK\DTOs\TaxRate\SingleResource\Response
+    public function getByTaxRateId(string $tax_rate_id, ?\GoCardlessSDK\Headers\TaxRates\ByTaxRateId\Get $headers = null): \GoCardlessSDK\DTOs\TaxRate\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\TaxRate\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TAX_RATE_ID), path: ['tax_rate_id' => $tax_rate_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TAX_RATE_ID), path: ['tax_rate_id' => $tax_rate_id], headers: $headers);
         return $result;
     }
 }

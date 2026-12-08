@@ -18,8 +18,8 @@ final class Cancel extends \GoCardlessSDK\GoCardlessAPISDK
      * from this subscription — these payments will still be collected unless you also
      * manually cancel them.</p>
      */
-    public static function post(string $subscription_id, \GoCardlessSDK\PostParams\Subscriptions\BySubscriptionId\Actions\Cancel $params): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
+    public static function post(string $subscription_id, \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Actions\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Subscriptions\BySubscriptionId\Actions\Cancel\Post $headers = null): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions\BySubscriptionId\Actions\Cancel::class)->post($subscription_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions\BySubscriptionId\Actions\Cancel::class)->post($subscription_id, $body, $headers);
     }
 }

@@ -12,8 +12,8 @@ final class OutboundPaymentImportEntries extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of the entries for a given outbound payment import.
      */
-    public static function get(\GoCardlessSDK\GetParams\OutboundPaymentImportEntries $params): \GoCardlessSDK\DTOs\OutboundPayment\ImportEntryMultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\OutboundPaymentImportEntries\Get $query = null, ?\GoCardlessSDK\Headers\OutboundPaymentImportEntries\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\ImportEntryMultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPaymentImportEntries::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPaymentImportEntries::class)->get($query, $headers);
     }
 }

@@ -44,10 +44,6 @@ final class Payments extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Payment\\MultiResource\\Response',
-        'querySerialization' => [
-            'charge_date' => 'deepObject',
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -55,10 +51,13 @@ final class Payments extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your payments.
      */
-    public function get(\GoCardlessSDK\GetParams\Payments $params): \GoCardlessSDK\DTOs\Payment\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Payments\Get $query = null, ?\GoCardlessSDK\Headers\Payments\Get $headers = null): \GoCardlessSDK\DTOs\Payment\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Payment\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -104,7 +103,7 @@ final class Payments extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Payment\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Payments\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Payments\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -120,10 +119,13 @@ final class Payments extends \GoCardlessSDK\Client
      *
      * <p class="notice--warning"><strong>Warning</strong>: in Bacs, you have the option to provide a payment reference up to 10 characters in length. However, if you are providing custom mandate references (which can only be enabled by contacting support), the combined length of the two references separated by a dash character must not exceed 18 characters. Payment references may be up to 140 characters for SEPA, 11 for Autogiro and 30 for Betalingsservice, irrespective of the mandate reference.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\Payments $params): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\Payments\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Payments\Post $headers = null): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Payment\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -172,10 +174,13 @@ final class Payments extends \GoCardlessSDK\Client
      *
      * Retrieves the details of a single existing payment.
      */
-    public function getByPaymentId(string $payment_id, \GoCardlessSDK\GetParams\Payments\ByPaymentId $params): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
+    public function getByPaymentId(string $payment_id, ?\GoCardlessSDK\Headers\Payments\ByPaymentId\Get $headers = null): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Payment\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PAYMENT_ID), path: ['payment_id' => $payment_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PAYMENT_ID), path: ['payment_id' => $payment_id], headers: $headers);
         return $result;
     }
 
@@ -218,7 +223,7 @@ final class Payments extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Payment\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Payments\\ByPaymentId\\Put',
+            'type' => '\\GoCardlessSDK\\DTOs\\Payments\\ByPaymentId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -230,10 +235,13 @@ final class Payments extends \GoCardlessSDK\Client
      *
      * Updates a payment object. This accepts only the metadata parameter.
      */
-    public function putByPaymentId(string $payment_id, \GoCardlessSDK\PutParams\Payments\ByPaymentId $params): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
+    public function putByPaymentId(string $payment_id, \GoCardlessSDK\DTOs\Payments\ByPaymentId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Payments\ByPaymentId\Put $headers = null): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Payment\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_PAYMENT_ID), path: ['payment_id' => $payment_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_PAYMENT_ID), path: ['payment_id' => $payment_id], body: $body, headers: $headers);
         return $result;
     }
 }

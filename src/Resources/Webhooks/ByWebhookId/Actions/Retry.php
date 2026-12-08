@@ -51,10 +51,13 @@ final class Retry extends \GoCardlessSDK\Client
      *
      * Requests for a previous webhook to be sent again
      */
-    public function post(string $webhook_id, \GoCardlessSDK\PostParams\Webhooks\ByWebhookId\Actions\Retry $params): \GoCardlessSDK\DTOs\Webhook\SingleResource\Response
+    public function post(string $webhook_id, ?\GoCardlessSDK\Headers\Webhooks\ByWebhookId\Actions\Retry\Post $headers = null): \GoCardlessSDK\DTOs\Webhook\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Webhook\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['webhook_id' => $webhook_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['webhook_id' => $webhook_id], headers: $headers);
         return $result;
     }
 }

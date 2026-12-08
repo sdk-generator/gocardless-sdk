@@ -12,8 +12,8 @@ final class BillingRequestFlows extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Creates a new billing request flow.
      */
-    public static function post(\GoCardlessSDK\PostParams\BillingRequestFlows $params): \GoCardlessSDK\DTOs\BillingRequest\FlowSingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\BillingRequestFlows\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequestFlows\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\FlowSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestFlows::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestFlows::class)->post($body, $headers);
     }
 }

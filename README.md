@@ -35,7 +35,8 @@ composer require sdk-generator/gocardless-sdk
 <?php
 use GoCardlessSDK\Configuration;
 use GoCardlessSDK\GoCardlessAPISDK;
-use GoCardlessSDK\GetParams\Payouts as PayoutsParams;
+use GoCardlessSDK\Headers\Payouts\Get as PayoutsHeaders;
+use GoCardlessSDK\Params\Query\Payouts\Get as PayoutsQuery;
 use GoCardlessSDK\Payouts;
 use SDKGenerator\Runtime\Security\SecurityCredentials;
 
@@ -44,7 +45,7 @@ $configuration->securityCredentials = new SecurityCredentials(['bearerAuth' => g
 GoCardlessAPISDK::configure($configuration);
 
 // `GoCardless-Version` is a required header of every call.
-$payouts = Payouts::get(new PayoutsParams((object) ['GoCardlessVersion' => '2015-07-06', 'limit' => 25]));
+$payouts = Payouts::get(headers: new PayoutsHeaders(GoCardlessVersion: '2015-07-06'), query: new PayoutsQuery(limit: 25));
 
 echo json_encode($payouts), "\n";
 ```
@@ -94,7 +95,7 @@ try {
 
 - GoCardless also publishes official libraries; this SDK is generated from its contract and is not affiliated with GoCardless.
 - For the sandbox, set `$configuration->baseUrl = 'https://api-sandbox.gocardless.com';`.
-- Version `0.1.0` is a first release: the API of the SDK follows the contract, and a regenerated contract can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 - The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
 
 ## Documentation

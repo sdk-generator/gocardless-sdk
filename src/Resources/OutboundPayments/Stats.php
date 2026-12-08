@@ -51,10 +51,13 @@ final class Stats extends \GoCardlessSDK\Client
      *
      * Retrieve aggregate statistics on outbound payments.
      */
-    public function get(\GoCardlessSDK\GetParams\OutboundPayments\Stats $params): \GoCardlessSDK\DTOs\OutboundPayment\Stats\Response
+    public function get(?\GoCardlessSDK\Headers\OutboundPayments\Stats\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\Stats\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\OutboundPayment\Stats\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 }

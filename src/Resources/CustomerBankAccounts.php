@@ -44,9 +44,6 @@ final class CustomerBankAccounts extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Customer\\BankAccountMultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -54,10 +51,13 @@ final class CustomerBankAccounts extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your bank accounts.
      */
-    public function get(\GoCardlessSDK\GetParams\CustomerBankAccounts $params): \GoCardlessSDK\DTOs\Customer\BankAccountMultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\CustomerBankAccounts\Get $query = null, ?\GoCardlessSDK\Headers\CustomerBankAccounts\Get $headers = null): \GoCardlessSDK\DTOs\Customer\BankAccountMultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Customer\BankAccountMultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -103,7 +103,7 @@ final class CustomerBankAccounts extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Customer\\BankAccountSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\CustomerBankAccounts\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\CustomerBankAccounts\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -129,10 +129,13 @@ final class CustomerBankAccounts extends \GoCardlessSDK\Client
      *
      * <p class="notice"><strong>Note</strong>: this endpoint is a legacy API endpoint and does not support GoCardless' newest features. We recommend using the [Billing Requests API](https://docs.gocardless.com/docs/collect-payments/setting-up-mandates) instead.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\CustomerBankAccounts $params): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\CustomerBankAccounts\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\CustomerBankAccounts\Post $headers = null): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -181,10 +184,13 @@ final class CustomerBankAccounts extends \GoCardlessSDK\Client
      *
      * Retrieves the details of an existing bank account.
      */
-    public function getByCustomerBankAccountId(string $customer_bank_account_id, \GoCardlessSDK\GetParams\CustomerBankAccounts\ByCustomerBankAccountId $params): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
+    public function getByCustomerBankAccountId(string $customer_bank_account_id, ?\GoCardlessSDK\Headers\CustomerBankAccounts\ByCustomerBankAccountId\Get $headers = null): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CUSTOMER_BANK_ACCOUNT_ID), path: ['customer_bank_account_id' => $customer_bank_account_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CUSTOMER_BANK_ACCOUNT_ID), path: ['customer_bank_account_id' => $customer_bank_account_id], headers: $headers);
         return $result;
     }
 
@@ -227,7 +233,7 @@ final class CustomerBankAccounts extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Customer\\BankAccountSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\CustomerBankAccounts\\ByCustomerBankAccountId\\Put',
+            'type' => '\\GoCardlessSDK\\DTOs\\CustomerBankAccounts\\ByCustomerBankAccountId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -239,10 +245,13 @@ final class CustomerBankAccounts extends \GoCardlessSDK\Client
      *
      * Updates a customer bank account object. Only the metadata parameter is allowed.
      */
-    public function putByCustomerBankAccountId(string $customer_bank_account_id, \GoCardlessSDK\PutParams\CustomerBankAccounts\ByCustomerBankAccountId $params): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
+    public function putByCustomerBankAccountId(string $customer_bank_account_id, \GoCardlessSDK\DTOs\CustomerBankAccounts\ByCustomerBankAccountId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\CustomerBankAccounts\ByCustomerBankAccountId\Put $headers = null): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_CUSTOMER_BANK_ACCOUNT_ID), path: ['customer_bank_account_id' => $customer_bank_account_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_CUSTOMER_BANK_ACCOUNT_ID), path: ['customer_bank_account_id' => $customer_bank_account_id], body: $body, headers: $headers);
         return $result;
     }
 }

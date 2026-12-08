@@ -12,8 +12,8 @@ final class Withdrawal extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Creates an outbound payment to your verified business bank account as the recipient.
      */
-    public static function post(\GoCardlessSDK\PostParams\OutboundPayments\Withdrawal $params): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\OutboundPayments\Withdrawal\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\OutboundPayments\Withdrawal\Post $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments\Withdrawal::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments\Withdrawal::class)->post($body, $headers);
     }
 }

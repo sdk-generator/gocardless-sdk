@@ -12,8 +12,8 @@ final class Transactions extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * List transactions for a given payment account.
      */
-    public static function get(string $payment_account_transaction_id, \GoCardlessSDK\GetParams\PaymentAccounts\ByPaymentAccountTransactionId\Transactions $params): \GoCardlessSDK\DTOs\Payment\AccountTransactionMultiResource\Response
+    public static function get(string $payment_account_transaction_id, ?\GoCardlessSDK\Params\Query\PaymentAccounts\ByPaymentAccountTransactionId\Transactions\Get $query = null, ?\GoCardlessSDK\Headers\PaymentAccounts\ByPaymentAccountTransactionId\Transactions\Get $headers = null): \GoCardlessSDK\DTOs\Payment\AccountTransactionMultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\PaymentAccounts\ByPaymentAccountTransactionId\Transactions::class)->get($payment_account_transaction_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\PaymentAccounts\ByPaymentAccountTransactionId\Transactions::class)->get($payment_account_transaction_id, $query, $headers);
     }
 }

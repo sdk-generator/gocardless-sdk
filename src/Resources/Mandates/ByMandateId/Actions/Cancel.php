@@ -45,7 +45,7 @@ final class Cancel extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Mandate\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Mandates\\ByMandateId\\Actions\\Cancel\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Mandates\\ByMandateId\\Actions\\Cancel\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -59,10 +59,13 @@ final class Cancel extends \GoCardlessSDK\Client
      *
      * This will fail with a `cancellation_failed` error if the mandate is already cancelled.
      */
-    public function post(string $mandate_id, \GoCardlessSDK\PostParams\Mandates\ByMandateId\Actions\Cancel $params): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
+    public function post(string $mandate_id, \GoCardlessSDK\DTOs\Mandates\ByMandateId\Actions\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Mandates\ByMandateId\Actions\Cancel\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['mandate_id' => $mandate_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['mandate_id' => $mandate_id], body: $body, headers: $headers);
         return $result;
     }
 }

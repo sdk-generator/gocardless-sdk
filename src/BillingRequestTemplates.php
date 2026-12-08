@@ -12,18 +12,18 @@ final class BillingRequestTemplates extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your Billing Request Templates.
      */
-    public static function get(\GoCardlessSDK\GetParams\BillingRequestTemplates $params): \GoCardlessSDK\DTOs\BillingRequest\TemplateMultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\BillingRequestTemplates\Get $query = null, ?\GoCardlessSDK\Headers\BillingRequestTemplates\Get $headers = null): \GoCardlessSDK\DTOs\BillingRequest\TemplateMultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestTemplates::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestTemplates::class)->get($query, $headers);
     }
 
     /** POST /billing_request_templates [operationId: create_billing_request_template] */
     /**
      * Create a Billing Request Template
      */
-    public static function post(\GoCardlessSDK\PostParams\BillingRequestTemplates $params): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\BillingRequestTemplates\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequestTemplates\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestTemplates::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestTemplates::class)->post($body, $headers);
     }
 
     /** GET /billing_request_templates/{billing_request_template_id} [operationId: get_billing_request_templates] */
@@ -32,9 +32,9 @@ final class BillingRequestTemplates extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Fetches a Billing Request Template
      */
-    public static function getByBillingRequestTemplateId(string $billing_request_template_id, \GoCardlessSDK\GetParams\BillingRequestTemplates\ByBillingRequestTemplateId $params): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
+    public static function getByBillingRequestTemplateId(string $billing_request_template_id, ?\GoCardlessSDK\Headers\BillingRequestTemplates\ByBillingRequestTemplateId\Get $headers = null): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestTemplates::class)->getByBillingRequestTemplateId($billing_request_template_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestTemplates::class)->getByBillingRequestTemplateId($billing_request_template_id, $headers);
     }
 
     /** PUT /billing_request_templates/{billing_request_template_id} [operationId: update_billing_request_templates] */
@@ -43,8 +43,8 @@ final class BillingRequestTemplates extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Updates a Billing Request Template, which will affect all future Billing Requests created by this template.
      */
-    public static function putByBillingRequestTemplateId(string $billing_request_template_id, \GoCardlessSDK\PutParams\BillingRequestTemplates\ByBillingRequestTemplateId $params): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
+    public static function putByBillingRequestTemplateId(string $billing_request_template_id, \GoCardlessSDK\DTOs\BillingRequestTemplates\ByBillingRequestTemplateId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequestTemplates\ByBillingRequestTemplateId\Put $headers = null): \GoCardlessSDK\DTOs\BillingRequest\TemplateSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestTemplates::class)->putByBillingRequestTemplateId($billing_request_template_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequestTemplates::class)->putByBillingRequestTemplateId($billing_request_template_id, $body, $headers);
     }
 }

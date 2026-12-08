@@ -57,10 +57,13 @@ final class BankAccountDetails extends \GoCardlessSDK\Client
      *
      * <p class="notice"><strong>Note</strong>: See our [Security Requirements](https://docs.gocardless.com/docs/api-reference/security-requirements) before using this feature</p>
      */
-    public function getByCustomerBankAccountId(string $customer_bank_account_id, \GoCardlessSDK\GetParams\BankAccountDetails\ByCustomerBankAccountId $params): \GoCardlessSDK\DTOs\Bank\AccountDetailSingleResource\Response
+    public function getByCustomerBankAccountId(string $customer_bank_account_id, ?\GoCardlessSDK\Headers\BankAccountDetails\ByCustomerBankAccountId\Get $headers = null): \GoCardlessSDK\DTOs\Bank\AccountDetailSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Bank\AccountDetailSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CUSTOMER_BANK_ACCOUNT_ID), path: ['customer_bank_account_id' => $customer_bank_account_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CUSTOMER_BANK_ACCOUNT_ID), path: ['customer_bank_account_id' => $customer_bank_account_id], headers: $headers);
         return $result;
     }
 }

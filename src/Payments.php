@@ -12,9 +12,9 @@ final class Payments extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your payments.
      */
-    public static function get(\GoCardlessSDK\GetParams\Payments $params): \GoCardlessSDK\DTOs\Payment\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\Payments\Get $query = null, ?\GoCardlessSDK\Headers\Payments\Get $headers = null): \GoCardlessSDK\DTOs\Payment\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Payments::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Payments::class)->get($query, $headers);
     }
 
     /** POST /payments [operationId: create_payment] */
@@ -27,9 +27,9 @@ final class Payments extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="notice--warning"><strong>Warning</strong>: in Bacs, you have the option to provide a payment reference up to 10 characters in length. However, if you are providing custom mandate references (which can only be enabled by contacting support), the combined length of the two references separated by a dash character must not exceed 18 characters. Payment references may be up to 140 characters for SEPA, 11 for Autogiro and 30 for Betalingsservice, irrespective of the mandate reference.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\Payments $params): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\Payments\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Payments\Post $headers = null): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Payments::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Payments::class)->post($body, $headers);
     }
 
     /** GET /payments/{payment_id} [operationId: get_payments] */
@@ -38,9 +38,9 @@ final class Payments extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of a single existing payment.
      */
-    public static function getByPaymentId(string $payment_id, \GoCardlessSDK\GetParams\Payments\ByPaymentId $params): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
+    public static function getByPaymentId(string $payment_id, ?\GoCardlessSDK\Headers\Payments\ByPaymentId\Get $headers = null): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Payments::class)->getByPaymentId($payment_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Payments::class)->getByPaymentId($payment_id, $headers);
     }
 
     /** PUT /payments/{payment_id} [operationId: update_payments] */
@@ -49,8 +49,8 @@ final class Payments extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Updates a payment object. This accepts only the metadata parameter.
      */
-    public static function putByPaymentId(string $payment_id, \GoCardlessSDK\PutParams\Payments\ByPaymentId $params): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
+    public static function putByPaymentId(string $payment_id, \GoCardlessSDK\DTOs\Payments\ByPaymentId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Payments\ByPaymentId\Put $headers = null): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Payments::class)->putByPaymentId($payment_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Payments::class)->putByPaymentId($payment_id, $body, $headers);
     }
 }

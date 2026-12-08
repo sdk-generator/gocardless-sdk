@@ -12,8 +12,8 @@ final class Retry extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Requests for a previous webhook to be sent again
      */
-    public static function post(string $webhook_id, \GoCardlessSDK\PostParams\Webhooks\ByWebhookId\Actions\Retry $params): \GoCardlessSDK\DTOs\Webhook\SingleResource\Response
+    public static function post(string $webhook_id, ?\GoCardlessSDK\Headers\Webhooks\ByWebhookId\Actions\Retry\Post $headers = null): \GoCardlessSDK\DTOs\Webhook\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Webhooks\ByWebhookId\Actions\Retry::class)->post($webhook_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Webhooks\ByWebhookId\Actions\Retry::class)->post($webhook_id, $headers);
     }
 }

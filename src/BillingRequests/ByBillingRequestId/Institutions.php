@@ -16,8 +16,8 @@ final class Institutions extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: this endpoint is restricted to [GoCardless Pro](https://gocardless.com/pricing) and [GoCardless Enterprise](https://gocardless.com/pricing) accounts with the [custom payment pages upgrade](https://hub.gocardless.com/s/article/Custom-payment-pages).</p>
      */
-    public static function get(string $billing_request_id, \GoCardlessSDK\GetParams\BillingRequests\ByBillingRequestId\Institutions $params): \GoCardlessSDK\Responses\BillingRequests\ByBillingRequestId\Institutions\Get
+    public static function get(string $billing_request_id, ?\GoCardlessSDK\Params\Query\BillingRequests\ByBillingRequestId\Institutions\Get $query = null, ?\GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Institutions\Get $headers = null): \GoCardlessSDK\Responses\BillingRequests\ByBillingRequestId\Institutions\Get
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\ByBillingRequestId\Institutions::class)->get($billing_request_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\ByBillingRequestId\Institutions::class)->get($billing_request_id, $query, $headers);
     }
 }

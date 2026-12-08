@@ -16,8 +16,8 @@ final class TransferredMandates extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="notice"><strong>Note</strong>: See our [Security Requirements](https://docs.gocardless.com/docs/api-reference/security-requirements) before using this feature</p>
      */
-    public static function getByMandateId(string $mandate_id, \GoCardlessSDK\GetParams\TransferredMandates\ByMandateId $params): \GoCardlessSDK\DTOs\TransferredMandate\SingleResource\Response
+    public static function getByMandateId(string $mandate_id, ?\GoCardlessSDK\Headers\TransferredMandates\ByMandateId\Get $headers = null): \GoCardlessSDK\DTOs\TransferredMandate\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\TransferredMandates::class)->getByMandateId($mandate_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\TransferredMandates::class)->getByMandateId($mandate_id, $headers);
     }
 }

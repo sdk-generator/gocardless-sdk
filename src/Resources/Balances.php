@@ -51,10 +51,16 @@ final class Balances extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of balances for a given creditor. This endpoint is rate limited to 60 requests per minute.
      */
-    public function get(\GoCardlessSDK\GetParams\Balances $params): \GoCardlessSDK\DTOs\Balance\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Balances\Get $query = null, ?\GoCardlessSDK\Headers\Balances\Get $headers = null): \GoCardlessSDK\DTOs\Balance\MultiResource\Response
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Balance\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

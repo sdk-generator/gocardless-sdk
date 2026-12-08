@@ -12,8 +12,8 @@ final class Disable extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Disables a block so that it no longer will prevent mandate creation.
      */
-    public static function post(string $block_id, \GoCardlessSDK\PostParams\Blocks\ByBlockId\Actions\Disable $params): \GoCardlessSDK\DTOs\Block\SingleResource\Response
+    public static function post(string $block_id, ?\GoCardlessSDK\Headers\Blocks\ByBlockId\Actions\Disable\Post $headers = null): \GoCardlessSDK\DTOs\Block\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Blocks\ByBlockId\Actions\Disable::class)->post($block_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Blocks\ByBlockId\Actions\Disable::class)->post($block_id, $headers);
     }
 }

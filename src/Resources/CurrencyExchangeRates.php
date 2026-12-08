@@ -51,10 +51,13 @@ final class CurrencyExchangeRates extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of all exchange rates.
      */
-    public function get(\GoCardlessSDK\GetParams\CurrencyExchangeRates $params): \GoCardlessSDK\DTOs\CurrencyExchangeRate\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\CurrencyExchangeRates\Get $query = null, ?\GoCardlessSDK\Headers\CurrencyExchangeRates\Get $headers = null): \GoCardlessSDK\DTOs\CurrencyExchangeRate\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\CurrencyExchangeRate\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

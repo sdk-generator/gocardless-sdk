@@ -15,8 +15,8 @@ final class FundsAvailability extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="notice--warning"><strong>Warning</strong>: Funds availability check is available for VRP mandates only.</p>
      */
-    public static function getByMandateId(string $mandate_id, \GoCardlessSDK\GetParams\FundsAvailability\ByMandateId $params): \GoCardlessSDK\Responses\FundsAvailability\ByMandateId\Get
+    public static function getByMandateId(string $mandate_id, ?\GoCardlessSDK\Params\Query\FundsAvailability\ByMandateId\Get $query = null, ?\GoCardlessSDK\Headers\FundsAvailability\ByMandateId\Get $headers = null): \GoCardlessSDK\Responses\FundsAvailability\ByMandateId\Get
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\FundsAvailability::class)->getByMandateId($mandate_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\FundsAvailability::class)->getByMandateId($mandate_id, $query, $headers);
     }
 }

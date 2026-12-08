@@ -12,9 +12,9 @@ final class Mandates extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your mandates.
      */
-    public static function get(\GoCardlessSDK\GetParams\Mandates $params): \GoCardlessSDK\DTOs\Mandate\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\Mandates\Get $query = null, ?\GoCardlessSDK\Headers\Mandates\Get $headers = null): \GoCardlessSDK\DTOs\Mandate\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Mandates::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Mandates::class)->get($query, $headers);
     }
 
     /** POST /mandates [operationId: create_mandate] */
@@ -29,9 +29,9 @@ final class Mandates extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="notice--warning"><strong>Warning</strong>: by default, the ability to provide a custom mandate reference is switched off. The banking system rules for valid references are quite complex, and we recommend allowing GoCardless to generate it. If you would like to provide custom references, please contact support.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\Mandates $params): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\Mandates\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Mandates\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Mandates::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Mandates::class)->post($body, $headers);
     }
 
     /** GET /mandates/{mandate_id} [operationId: get_mandates] */
@@ -40,9 +40,9 @@ final class Mandates extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of an existing mandate.
      */
-    public static function getByMandateId(string $mandate_id, \GoCardlessSDK\GetParams\Mandates\ByMandateId $params): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
+    public static function getByMandateId(string $mandate_id, ?\GoCardlessSDK\Headers\Mandates\ByMandateId\Get $headers = null): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Mandates::class)->getByMandateId($mandate_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Mandates::class)->getByMandateId($mandate_id, $headers);
     }
 
     /** PUT /mandates/{mandate_id} [operationId: update_mandates] */
@@ -51,8 +51,8 @@ final class Mandates extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Updates a mandate object. This accepts only the metadata parameter.
      */
-    public static function putByMandateId(string $mandate_id, \GoCardlessSDK\PutParams\Mandates\ByMandateId $params): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
+    public static function putByMandateId(string $mandate_id, \GoCardlessSDK\DTOs\Mandates\ByMandateId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Mandates\ByMandateId\Put $headers = null): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Mandates::class)->putByMandateId($mandate_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Mandates::class)->putByMandateId($mandate_id, $body, $headers);
     }
 }

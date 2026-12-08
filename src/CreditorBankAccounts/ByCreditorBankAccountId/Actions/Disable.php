@@ -16,8 +16,8 @@ final class Disable extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * A disabled bank account can be re-enabled by creating a new bank account resource with the same details.
      */
-    public static function post(string $creditor_bank_account_id, \GoCardlessSDK\PostParams\CreditorBankAccounts\ByCreditorBankAccountId\Actions\Disable $params): \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response
+    public static function post(string $creditor_bank_account_id, ?\GoCardlessSDK\Headers\CreditorBankAccounts\ByCreditorBankAccountId\Actions\Disable\Post $headers = null): \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\CreditorBankAccounts\ByCreditorBankAccountId\Actions\Disable::class)->post($creditor_bank_account_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\CreditorBankAccounts\ByCreditorBankAccountId\Actions\Disable::class)->post($creditor_bank_account_id, $headers);
     }
 }

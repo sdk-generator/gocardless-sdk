@@ -12,9 +12,9 @@ final class Blocks extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your blocks.
      */
-    public static function get(\GoCardlessSDK\GetParams\Blocks $params): \GoCardlessSDK\DTOs\Block\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\Blocks\Get $query = null, ?\GoCardlessSDK\Headers\Blocks\Get $headers = null): \GoCardlessSDK\DTOs\Block\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Blocks::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Blocks::class)->get($query, $headers);
     }
 
     /** POST /blocks [operationId: create_block] */
@@ -25,9 +25,9 @@ final class Blocks extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="notice"><strong>Note</strong>: Block will be enabled if you try to create a block that already exists and is disabled.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\Blocks $params): \GoCardlessSDK\DTOs\Block\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\Blocks\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Blocks\Post $headers = null): \GoCardlessSDK\DTOs\Block\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Blocks::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Blocks::class)->post($body, $headers);
     }
 
     /** GET /blocks/{block_id} [operationId: get_blocks] */
@@ -36,8 +36,8 @@ final class Blocks extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of an existing block.
      */
-    public static function getByBlockId(string $block_id, \GoCardlessSDK\GetParams\Blocks\ByBlockId $params): \GoCardlessSDK\DTOs\Block\SingleResource\Response
+    public static function getByBlockId(string $block_id, ?\GoCardlessSDK\Headers\Blocks\ByBlockId\Get $headers = null): \GoCardlessSDK\DTOs\Block\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Blocks::class)->getByBlockId($block_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Blocks::class)->getByBlockId($block_id, $headers);
     }
 }

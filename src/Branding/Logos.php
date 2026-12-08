@@ -17,8 +17,8 @@ final class Logos extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\Branding\Logos $params): \GoCardlessSDK\DTOs\LogoSingleResourceResponse
+    public static function post(\GoCardlessSDK\DTOs\Branding\Logos\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Branding\Logos\Post $headers = null): \GoCardlessSDK\DTOs\LogoSingleResourceResponse
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Branding\Logos::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Branding\Logos::class)->post($body, $headers);
     }
 }

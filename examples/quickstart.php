@@ -6,7 +6,8 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use GoCardlessSDK\Configuration;
 use GoCardlessSDK\GoCardlessAPISDK;
-use GoCardlessSDK\GetParams\Payouts as PayoutsParams;
+use GoCardlessSDK\Headers\Payouts\Get as PayoutsHeaders;
+use GoCardlessSDK\Params\Query\Payouts\Get as PayoutsQuery;
 use GoCardlessSDK\Payouts;
 use SDKGenerator\Runtime\Security\SecurityCredentials;
 
@@ -15,6 +16,6 @@ $configuration->securityCredentials = new SecurityCredentials(['bearerAuth' => g
 GoCardlessAPISDK::configure($configuration);
 
 // `GoCardless-Version` is a required header of every call.
-$payouts = Payouts::get(new PayoutsParams((object) ['GoCardlessVersion' => '2015-07-06', 'limit' => 25]));
+$payouts = Payouts::get(headers: new PayoutsHeaders(GoCardlessVersion: '2015-07-06'), query: new PayoutsQuery(limit: 25));
 
 echo json_encode($payouts), "\n";

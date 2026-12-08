@@ -44,8 +44,8 @@ final class BankDetailsLookups extends \GoCardlessSDK\GoCardlessAPISDK
      * _Note:_ Usage of this endpoint is monitored. If your organisation relies on GoCardless for
      * modulus or reachability checking but not for payment collection, please get in touch.
      */
-    public static function post(\GoCardlessSDK\PostParams\BankDetailsLookups $params): \GoCardlessSDK\DTOs\Bank\DetailsLookupSingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\BankDetailsLookups\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BankDetailsLookups\Post $headers = null): \GoCardlessSDK\DTOs\Bank\DetailsLookupSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BankDetailsLookups::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BankDetailsLookups::class)->post($body, $headers);
     }
 }

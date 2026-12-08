@@ -44,9 +44,6 @@ final class Events extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Event\\MultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -55,10 +52,13 @@ final class Events extends \GoCardlessSDK\Client
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your events.
      * <p class="notice"><strong>Important</strong>: This endpoint will no longer return events older than 18 months, including when filtering by resource. This takes effect no sooner than 1 August 2026 in sandbox environments, and no sooner than 1 October 2026 in live environments.</p>
      */
-    public function get(\GoCardlessSDK\GetParams\Events $params): \GoCardlessSDK\DTOs\Event\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Events\Get $query = null, ?\GoCardlessSDK\Headers\Events\Get $headers = null): \GoCardlessSDK\DTOs\Event\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Event\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -107,10 +107,13 @@ final class Events extends \GoCardlessSDK\Client
      *
      * Retrieves the details of a single event.
      */
-    public function getByEventId(string $event_id, \GoCardlessSDK\GetParams\Events\ByEventId $params): \GoCardlessSDK\DTOs\Event\SingleResource\Response
+    public function getByEventId(string $event_id, ?\GoCardlessSDK\Headers\Events\ByEventId\Get $headers = null): \GoCardlessSDK\DTOs\Event\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Event\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_EVENT_ID), path: ['event_id' => $event_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_EVENT_ID), path: ['event_id' => $event_id], headers: $headers);
         return $result;
     }
 }

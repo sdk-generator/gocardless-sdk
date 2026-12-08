@@ -15,8 +15,8 @@ final class PayoutItems extends \GoCardlessSDK\GoCardlessAPISDK
      * <strong>This endpoint only serves requests for payouts created in the last 6 months. Requests for older payouts will return an HTTP status <code>410 Gone</code>.</strong>
      *
      */
-    public static function get(\GoCardlessSDK\GetParams\PayoutItems $params): \GoCardlessSDK\DTOs\Payout\ItemMultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\PayoutItems\Get $query = null, ?\GoCardlessSDK\Headers\PayoutItems\Get $headers = null): \GoCardlessSDK\DTOs\Payout\ItemMultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\PayoutItems::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\PayoutItems::class)->get($query, $headers);
     }
 }

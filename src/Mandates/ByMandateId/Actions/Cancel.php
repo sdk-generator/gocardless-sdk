@@ -14,8 +14,8 @@ final class Cancel extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * This will fail with a `cancellation_failed` error if the mandate is already cancelled.
      */
-    public static function post(string $mandate_id, \GoCardlessSDK\PostParams\Mandates\ByMandateId\Actions\Cancel $params): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
+    public static function post(string $mandate_id, \GoCardlessSDK\DTOs\Mandates\ByMandateId\Actions\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Mandates\ByMandateId\Actions\Cancel\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Mandates\ByMandateId\Actions\Cancel::class)->post($mandate_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Mandates\ByMandateId\Actions\Cancel::class)->post($mandate_id, $body, $headers);
     }
 }

@@ -14,8 +14,8 @@ final class SelectInstitution extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: this endpoint is restricted to [GoCardless Pro](https://gocardless.com/pricing) and [GoCardless Enterprise](https://gocardless.com/pricing) accounts with the [custom payment pages upgrade](https://hub.gocardless.com/s/article/Custom-payment-pages).</p>
      */
-    public static function post(string $billing_request_id, \GoCardlessSDK\PostParams\BillingRequests\ByBillingRequestId\Actions\SelectInstitution $params): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
+    public static function post(string $billing_request_id, \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\SelectInstitution\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Actions\SelectInstitution\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\ByBillingRequestId\Actions\SelectInstitution::class)->post($billing_request_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests\ByBillingRequestId\Actions\SelectInstitution::class)->post($billing_request_id, $body, $headers);
     }
 }

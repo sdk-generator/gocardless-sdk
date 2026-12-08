@@ -48,7 +48,7 @@ final class CreateWithSchedule extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\InstalmentSchedule\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\InstalmentSchedules\\CreateWithSchedule\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\InstalmentSchedules\\CreateWithSchedule\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -69,10 +69,13 @@ final class CreateWithSchedule extends \GoCardlessSDK\Client
      * the created payments, or the status `error` and detailed information about the
      * failures.
      */
-    public function post(\GoCardlessSDK\PostParams\InstalmentSchedules\CreateWithSchedule $params): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\InstalmentSchedules\CreateWithSchedule\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\InstalmentSchedules\CreateWithSchedule\Post $headers = null): \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\InstalmentSchedule\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

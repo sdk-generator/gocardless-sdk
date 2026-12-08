@@ -45,7 +45,7 @@ final class ConfirmPayerDetails extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\BillingRequest\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\BillingRequests\\ByBillingRequestId\\Actions\\ConfirmPayerDetails\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\BillingRequests\\ByBillingRequestId\\Actions\\ConfirmPayerDetails\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -60,10 +60,13 @@ final class ConfirmPayerDetails extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: this endpoint is restricted to [GoCardless Pro](https://gocardless.com/pricing) and [GoCardless Enterprise](https://gocardless.com/pricing) accounts with the [custom payment pages upgrade](https://hub.gocardless.com/s/article/Custom-payment-pages).</p>
      */
-    public function post(string $billing_request_id, \GoCardlessSDK\PostParams\BillingRequests\ByBillingRequestId\Actions\ConfirmPayerDetails $params): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
+    public function post(string $billing_request_id, \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\ConfirmPayerDetails\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Actions\ConfirmPayerDetails\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['billing_request_id' => $billing_request_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['billing_request_id' => $billing_request_id], body: $body, headers: $headers);
         return $result;
     }
 }

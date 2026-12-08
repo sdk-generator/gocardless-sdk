@@ -45,7 +45,7 @@ final class Run extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\ScenarioSimulator\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\ScenarioSimulators\\ByScenarioSimulatorId\\Actions\\Run\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\ScenarioSimulators\\ByScenarioSimulatorId\\Actions\\Run\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -57,10 +57,13 @@ final class Run extends \GoCardlessSDK\Client
      *
      * Runs the specific scenario simulator against the specific resource
      */
-    public function post(string $scenario_simulator_id, \GoCardlessSDK\PostParams\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run $params): \GoCardlessSDK\DTOs\ScenarioSimulator\SingleResource\Response
+    public function post(string $scenario_simulator_id, \GoCardlessSDK\DTOs\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run\Post $headers = null): \GoCardlessSDK\DTOs\ScenarioSimulator\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\ScenarioSimulator\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['scenario_simulator_id' => $scenario_simulator_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['scenario_simulator_id' => $scenario_simulator_id], body: $body, headers: $headers);
         return $result;
     }
 }

@@ -42,8 +42,8 @@ final class Pause extends \GoCardlessSDK\GoCardlessAPISDK
      * <p class="notice--warning"><strong>Warning</strong>: Please note that any payments that have already been created from this
      * subscription will still be collected unless you manually cancel them.</p>
      */
-    public static function post(string $subscription_id, \GoCardlessSDK\PostParams\Subscriptions\BySubscriptionId\Actions\Pause $params): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
+    public static function post(string $subscription_id, \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Actions\Pause\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Subscriptions\BySubscriptionId\Actions\Pause\Post $headers = null): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions\BySubscriptionId\Actions\Pause::class)->post($subscription_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Subscriptions\BySubscriptionId\Actions\Pause::class)->post($subscription_id, $body, $headers);
     }
 }

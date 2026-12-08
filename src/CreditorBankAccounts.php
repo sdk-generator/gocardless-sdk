@@ -12,9 +12,9 @@ final class CreditorBankAccounts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your creditor bank accounts.
      */
-    public static function get(\GoCardlessSDK\GetParams\CreditorBankAccounts $params): \GoCardlessSDK\DTOs\Creditor\BankAccountMultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\CreditorBankAccounts\Get $query = null, ?\GoCardlessSDK\Headers\CreditorBankAccounts\Get $headers = null): \GoCardlessSDK\DTOs\Creditor\BankAccountMultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\CreditorBankAccounts::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\CreditorBankAccounts::class)->get($query, $headers);
     }
 
     /** POST /creditor_bank_accounts [operationId: create_creditor_bank_account] */
@@ -23,9 +23,9 @@ final class CreditorBankAccounts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Creates a new creditor bank account object.
      */
-    public static function post(\GoCardlessSDK\PostParams\CreditorBankAccounts $params): \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\CreditorBankAccounts\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\CreditorBankAccounts\Post $headers = null): \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\CreditorBankAccounts::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\CreditorBankAccounts::class)->post($body, $headers);
     }
 
     /** GET /creditor_bank_accounts/{creditor_bank_account_id} [operationId: get_creditor_bank_accounts] */
@@ -34,8 +34,8 @@ final class CreditorBankAccounts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of an existing creditor bank account.
      */
-    public static function getByCreditorBankAccountId(string $creditor_bank_account_id, \GoCardlessSDK\GetParams\CreditorBankAccounts\ByCreditorBankAccountId $params): \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response
+    public static function getByCreditorBankAccountId(string $creditor_bank_account_id, ?\GoCardlessSDK\Headers\CreditorBankAccounts\ByCreditorBankAccountId\Get $headers = null): \GoCardlessSDK\DTOs\Creditor\BankAccountSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\CreditorBankAccounts::class)->getByCreditorBankAccountId($creditor_bank_account_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\CreditorBankAccounts::class)->getByCreditorBankAccountId($creditor_bank_account_id, $headers);
     }
 }

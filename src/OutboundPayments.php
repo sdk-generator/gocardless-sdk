@@ -12,18 +12,18 @@ final class OutboundPayments extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of outbound payments.
      */
-    public static function get(\GoCardlessSDK\GetParams\OutboundPayments $params): \GoCardlessSDK\DTOs\OutboundPayment\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\OutboundPayments\Get $query = null, ?\GoCardlessSDK\Headers\OutboundPayments\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments::class)->get($query, $headers);
     }
 
     /** POST /outbound_payments [operationId: create_outbound_payment] */
     /**
      * Create an outbound payment
      */
-    public static function post(\GoCardlessSDK\PostParams\OutboundPayments $params): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\OutboundPayments\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\OutboundPayments\Post $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments::class)->post($body, $headers);
     }
 
     /** GET /outbound_payments/{outbound_payment_id} [operationId: get_outbound_payments] */
@@ -32,9 +32,9 @@ final class OutboundPayments extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Fetches an outbound_payment by ID
      */
-    public static function getByOutboundPaymentId(string $outbound_payment_id, \GoCardlessSDK\GetParams\OutboundPayments\ByOutboundPaymentId $params): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
+    public static function getByOutboundPaymentId(string $outbound_payment_id, ?\GoCardlessSDK\Headers\OutboundPayments\ByOutboundPaymentId\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments::class)->getByOutboundPaymentId($outbound_payment_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments::class)->getByOutboundPaymentId($outbound_payment_id, $headers);
     }
 
     /** PUT /outbound_payments/{outbound_payment_id} [operationId: update_outbound_payments] */
@@ -43,8 +43,8 @@ final class OutboundPayments extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Updates an outbound payment object. This accepts only the metadata parameter.
      */
-    public static function putByOutboundPaymentId(string $outbound_payment_id, \GoCardlessSDK\PutParams\OutboundPayments\ByOutboundPaymentId $params): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
+    public static function putByOutboundPaymentId(string $outbound_payment_id, \GoCardlessSDK\DTOs\OutboundPayments\ByOutboundPaymentId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\OutboundPayments\ByOutboundPaymentId\Put $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments::class)->putByOutboundPaymentId($outbound_payment_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\OutboundPayments::class)->putByOutboundPaymentId($outbound_payment_id, $body, $headers);
     }
 }

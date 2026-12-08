@@ -12,8 +12,8 @@ final class Run extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Runs the specific scenario simulator against the specific resource
      */
-    public static function post(string $scenario_simulator_id, \GoCardlessSDK\PostParams\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run $params): \GoCardlessSDK\DTOs\ScenarioSimulator\SingleResource\Response
+    public static function post(string $scenario_simulator_id, \GoCardlessSDK\DTOs\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run\Post $headers = null): \GoCardlessSDK\DTOs\ScenarioSimulator\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run::class)->post($scenario_simulator_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run::class)->post($scenario_simulator_id, $body, $headers);
     }
 }

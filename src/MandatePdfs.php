@@ -29,8 +29,8 @@ final class MandatePdfs extends \GoCardlessSDK\GoCardlessAPISDK
      * | PAD              | English (`en`)                                                                                                                               |
      * | SEPA Core        | Danish (`da`), Dutch (`nl`), English (`en`), French (`fr`), German (`de`), Italian (`it`), Portuguese (`pt`), Spanish (`es`), Swedish (`sv`) |
      */
-    public static function post(\GoCardlessSDK\PostParams\MandatePdfs $params): \GoCardlessSDK\DTOs\Mandate\PdfSingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\MandatePdfs\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\MandatePdfs\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\PdfSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\MandatePdfs::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\MandatePdfs::class)->post($body, $headers);
     }
 }

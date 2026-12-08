@@ -44,9 +44,6 @@ final class Mandates extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Mandate\\MultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -54,10 +51,13 @@ final class Mandates extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your mandates.
      */
-    public function get(\GoCardlessSDK\GetParams\Mandates $params): \GoCardlessSDK\DTOs\Mandate\MultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\Mandates\Get $query = null, ?\GoCardlessSDK\Headers\Mandates\Get $headers = null): \GoCardlessSDK\DTOs\Mandate\MultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\MultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -103,7 +103,7 @@ final class Mandates extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Mandate\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Mandates\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Mandates\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -121,10 +121,13 @@ final class Mandates extends \GoCardlessSDK\Client
      *
      * <p class="notice--warning"><strong>Warning</strong>: by default, the ability to provide a custom mandate reference is switched off. The banking system rules for valid references are quite complex, and we recommend allowing GoCardless to generate it. If you would like to provide custom references, please contact support.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\Mandates $params): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\Mandates\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Mandates\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -173,10 +176,13 @@ final class Mandates extends \GoCardlessSDK\Client
      *
      * Retrieves the details of an existing mandate.
      */
-    public function getByMandateId(string $mandate_id, \GoCardlessSDK\GetParams\Mandates\ByMandateId $params): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
+    public function getByMandateId(string $mandate_id, ?\GoCardlessSDK\Headers\Mandates\ByMandateId\Get $headers = null): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_MANDATE_ID), path: ['mandate_id' => $mandate_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_MANDATE_ID), path: ['mandate_id' => $mandate_id], headers: $headers);
         return $result;
     }
 
@@ -219,7 +225,7 @@ final class Mandates extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Mandate\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Mandates\\ByMandateId\\Put',
+            'type' => '\\GoCardlessSDK\\DTOs\\Mandates\\ByMandateId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -231,10 +237,13 @@ final class Mandates extends \GoCardlessSDK\Client
      *
      * Updates a mandate object. This accepts only the metadata parameter.
      */
-    public function putByMandateId(string $mandate_id, \GoCardlessSDK\PutParams\Mandates\ByMandateId $params): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
+    public function putByMandateId(string $mandate_id, \GoCardlessSDK\DTOs\Mandates\ByMandateId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Mandates\ByMandateId\Put $headers = null): \GoCardlessSDK\DTOs\Mandate\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_MANDATE_ID), path: ['mandate_id' => $mandate_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_MANDATE_ID), path: ['mandate_id' => $mandate_id], body: $body, headers: $headers);
         return $result;
     }
 }

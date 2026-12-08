@@ -12,9 +12,9 @@ final class BillingRequests extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your billing requests.
      */
-    public static function get(\GoCardlessSDK\GetParams\BillingRequests $params): \GoCardlessSDK\DTOs\BillingRequest\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\BillingRequests\Get $query = null, ?\GoCardlessSDK\Headers\BillingRequests\Get $headers = null): \GoCardlessSDK\DTOs\BillingRequest\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests::class)->get($query, $headers);
     }
 
     /** POST /billing_requests [operationId: create_billing_request] */
@@ -27,9 +27,9 @@ final class BillingRequests extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="notice--warning"><strong>Warning</strong>: by default, the ability to provide a custom mandate reference is switched off. The banking system rules for valid references are quite complex, and we recommend allowing GoCardless to generate it. If you would like to provide custom references, please contact support.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\BillingRequests $params): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\BillingRequests\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\BillingRequests\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests::class)->post($body, $headers);
     }
 
     /** GET /billing_requests/{billing_request_id} [operationId: get_billing_requests] */
@@ -38,8 +38,8 @@ final class BillingRequests extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Fetches a billing request
      */
-    public static function getByBillingRequestId(string $billing_request_id, \GoCardlessSDK\GetParams\BillingRequests\ByBillingRequestId $params): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
+    public static function getByBillingRequestId(string $billing_request_id, ?\GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Get $headers = null): \GoCardlessSDK\DTOs\BillingRequest\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests::class)->getByBillingRequestId($billing_request_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\BillingRequests::class)->getByBillingRequestId($billing_request_id, $headers);
     }
 }

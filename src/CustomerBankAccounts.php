@@ -12,9 +12,9 @@ final class CustomerBankAccounts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your bank accounts.
      */
-    public static function get(\GoCardlessSDK\GetParams\CustomerBankAccounts $params): \GoCardlessSDK\DTOs\Customer\BankAccountMultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\CustomerBankAccounts\Get $query = null, ?\GoCardlessSDK\Headers\CustomerBankAccounts\Get $headers = null): \GoCardlessSDK\DTOs\Customer\BankAccountMultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\CustomerBankAccounts::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\CustomerBankAccounts::class)->get($query, $headers);
     }
 
     /** POST /customer_bank_accounts [operationId: create_customer_bank_account] */
@@ -37,9 +37,9 @@ final class CustomerBankAccounts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * <p class="notice"><strong>Note</strong>: this endpoint is a legacy API endpoint and does not support GoCardless' newest features. We recommend using the [Billing Requests API](https://docs.gocardless.com/docs/collect-payments/setting-up-mandates) instead.</p>
      */
-    public static function post(\GoCardlessSDK\PostParams\CustomerBankAccounts $params): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\CustomerBankAccounts\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\CustomerBankAccounts\Post $headers = null): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\CustomerBankAccounts::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\CustomerBankAccounts::class)->post($body, $headers);
     }
 
     /** GET /customer_bank_accounts/{customer_bank_account_id} [operationId: get_customer_bank_accounts] */
@@ -48,9 +48,9 @@ final class CustomerBankAccounts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of an existing bank account.
      */
-    public static function getByCustomerBankAccountId(string $customer_bank_account_id, \GoCardlessSDK\GetParams\CustomerBankAccounts\ByCustomerBankAccountId $params): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
+    public static function getByCustomerBankAccountId(string $customer_bank_account_id, ?\GoCardlessSDK\Headers\CustomerBankAccounts\ByCustomerBankAccountId\Get $headers = null): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\CustomerBankAccounts::class)->getByCustomerBankAccountId($customer_bank_account_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\CustomerBankAccounts::class)->getByCustomerBankAccountId($customer_bank_account_id, $headers);
     }
 
     /** PUT /customer_bank_accounts/{customer_bank_account_id} [operationId: update_customer_bank_accounts] */
@@ -59,8 +59,8 @@ final class CustomerBankAccounts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Updates a customer bank account object. Only the metadata parameter is allowed.
      */
-    public static function putByCustomerBankAccountId(string $customer_bank_account_id, \GoCardlessSDK\PutParams\CustomerBankAccounts\ByCustomerBankAccountId $params): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
+    public static function putByCustomerBankAccountId(string $customer_bank_account_id, \GoCardlessSDK\DTOs\CustomerBankAccounts\ByCustomerBankAccountId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\CustomerBankAccounts\ByCustomerBankAccountId\Put $headers = null): \GoCardlessSDK\DTOs\Customer\BankAccountSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\CustomerBankAccounts::class)->putByCustomerBankAccountId($customer_bank_account_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\CustomerBankAccounts::class)->putByCustomerBankAccountId($customer_bank_account_id, $body, $headers);
     }
 }

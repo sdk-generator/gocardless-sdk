@@ -56,10 +56,13 @@ final class Submit extends \GoCardlessSDK\Client
      *
      * @deprecated
      */
-    public function post(string $payer_authorisation_id, \GoCardlessSDK\PostParams\PayerAuthorisations\ByPayerAuthorisationId\Actions\Submit $params): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
+    public function post(string $payer_authorisation_id, ?\GoCardlessSDK\Headers\PayerAuthorisations\ByPayerAuthorisationId\Actions\Submit\Post $headers = null): \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\PayerAuthorisation\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['payer_authorisation_id' => $payer_authorisation_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['payer_authorisation_id' => $payer_authorisation_id], headers: $headers);
         return $result;
     }
 }

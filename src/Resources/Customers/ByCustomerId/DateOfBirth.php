@@ -58,7 +58,7 @@ final class DateOfBirth extends \GoCardlessSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Customers\\ByCustomerId\\DateOfBirth\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Customers\\ByCustomerId\\DateOfBirth\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -88,10 +88,13 @@ final class DateOfBirth extends \GoCardlessSDK\Client
      * - an `invalid_api_usage` error (400, invalid document structure) if the request contains any
      * field other than `date_of_birth`.
      */
-    public function post(string $customer_id, \GoCardlessSDK\PostParams\Customers\ByCustomerId\DateOfBirth $params): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
+    public function post(string $customer_id, \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Customers\ByCustomerId\DateOfBirth\Post $headers = null): \GoCardlessSDK\DTOs\Customer\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Customer\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['customer_id' => $customer_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['customer_id' => $customer_id], body: $body, headers: $headers);
         return $result;
     }
 }

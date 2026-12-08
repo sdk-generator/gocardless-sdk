@@ -45,7 +45,7 @@ final class Pause extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Subscription\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Subscriptions\\BySubscriptionId\\Actions\\Pause\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Subscriptions\\BySubscriptionId\\Actions\\Pause\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -87,10 +87,13 @@ final class Pause extends \GoCardlessSDK\Client
      * <p class="notice--warning"><strong>Warning</strong>: Please note that any payments that have already been created from this
      * subscription will still be collected unless you manually cancel them.</p>
      */
-    public function post(string $subscription_id, \GoCardlessSDK\PostParams\Subscriptions\BySubscriptionId\Actions\Pause $params): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
+    public function post(string $subscription_id, \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Actions\Pause\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Subscriptions\BySubscriptionId\Actions\Pause\Post $headers = null): \GoCardlessSDK\DTOs\Subscription\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Subscription\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['subscription_id' => $subscription_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['subscription_id' => $subscription_id], body: $body, headers: $headers);
         return $result;
     }
 }

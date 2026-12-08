@@ -17,9 +17,9 @@ final class RedirectFlows extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * @deprecated
      */
-    public static function post(\GoCardlessSDK\PostParams\RedirectFlows $params): \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response
+    public static function post(\GoCardlessSDK\DTOs\RedirectFlows\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\RedirectFlows\Post $headers = null): \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\RedirectFlows::class)->post($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\RedirectFlows::class)->post($body, $headers);
     }
 
     /** GET /redirect_flows/{redirect_flow_id} [operationId: get_redirect_flows] */
@@ -33,8 +33,8 @@ final class RedirectFlows extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * @deprecated
      */
-    public static function getByRedirectFlowId(string $redirect_flow_id, \GoCardlessSDK\GetParams\RedirectFlows\ByRedirectFlowId $params): \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response
+    public static function getByRedirectFlowId(string $redirect_flow_id, ?\GoCardlessSDK\Headers\RedirectFlows\ByRedirectFlowId\Get $headers = null): \GoCardlessSDK\DTOs\RedirectFlow\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\RedirectFlows::class)->getByRedirectFlowId($redirect_flow_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\RedirectFlows::class)->getByRedirectFlowId($redirect_flow_id, $headers);
     }
 }

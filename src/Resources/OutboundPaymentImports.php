@@ -44,9 +44,6 @@ final class OutboundPaymentImports extends \GoCardlessSDK\Client
             ],
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\OutboundPayment\\ImportMultiResource\\Response',
-        'querySerialization' => [
-            'created_at' => 'deepObject',
-        ],
     ];
 
     /**
@@ -54,10 +51,13 @@ final class OutboundPaymentImports extends \GoCardlessSDK\Client
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your outbound payment imports.
      */
-    public function get(\GoCardlessSDK\GetParams\OutboundPaymentImports $params): \GoCardlessSDK\DTOs\OutboundPayment\ImportMultiResource\Response
+    public function get(?\GoCardlessSDK\Params\Query\OutboundPaymentImports\Get $query = null, ?\GoCardlessSDK\Headers\OutboundPaymentImports\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\ImportMultiResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\OutboundPayment\ImportMultiResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -103,7 +103,7 @@ final class OutboundPaymentImports extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\OutboundPayment\\ImportSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\OutboundPaymentImports\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\OutboundPaymentImports\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -113,10 +113,13 @@ final class OutboundPaymentImports extends \GoCardlessSDK\Client
     /**
      * Create an outbound payment import
      */
-    public function post(\GoCardlessSDK\PostParams\OutboundPaymentImports $params): \GoCardlessSDK\DTOs\OutboundPayment\ImportSingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\OutboundPaymentImports\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\OutboundPaymentImports\Post $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\ImportSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\OutboundPayment\ImportSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -165,10 +168,13 @@ final class OutboundPaymentImports extends \GoCardlessSDK\Client
      *
      * Returns a single outbound payment import.
      */
-    public function getByOutboundPaymentImportId(string $outbound_payment_import_id, \GoCardlessSDK\GetParams\OutboundPaymentImports\ByOutboundPaymentImportId $params): \GoCardlessSDK\DTOs\OutboundPayment\ImportSingleResource\Response
+    public function getByOutboundPaymentImportId(string $outbound_payment_import_id, ?\GoCardlessSDK\Headers\OutboundPaymentImports\ByOutboundPaymentImportId\Get $headers = null): \GoCardlessSDK\DTOs\OutboundPayment\ImportSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\OutboundPayment\ImportSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_OUTBOUND_PAYMENT_IMPORT_ID), path: ['outbound_payment_import_id' => $outbound_payment_import_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_OUTBOUND_PAYMENT_IMPORT_ID), path: ['outbound_payment_import_id' => $outbound_payment_import_id], headers: $headers);
         return $result;
     }
 }

@@ -52,10 +52,13 @@ final class Initialise extends \GoCardlessSDK\Client
      * Returns the flow having generated a fresh session token which can be used to power
      * integrations that manipulate the flow.
      */
-    public function post(string $billing_request_flow_id, \GoCardlessSDK\PostParams\BillingRequestFlows\ByBillingRequestFlowId\Actions\Initialise $params): \GoCardlessSDK\DTOs\BillingRequest\FlowSingleResource\Response
+    public function post(string $billing_request_flow_id, ?\GoCardlessSDK\Headers\BillingRequestFlows\ByBillingRequestFlowId\Actions\Initialise\Post $headers = null): \GoCardlessSDK\DTOs\BillingRequest\FlowSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\BillingRequest\FlowSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['billing_request_flow_id' => $billing_request_flow_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['billing_request_flow_id' => $billing_request_flow_id], headers: $headers);
         return $result;
     }
 }

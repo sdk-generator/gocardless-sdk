@@ -45,7 +45,7 @@ final class Retry extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Payment\\SingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Payments\\ByPaymentId\\Actions\\Retry\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Payments\\ByPaymentId\\Actions\\Retry\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -61,10 +61,13 @@ final class Retry extends \GoCardlessSDK\Client
      *
      * Payments can be retried up to 3 times.
      */
-    public function post(string $payment_id, \GoCardlessSDK\PostParams\Payments\ByPaymentId\Actions\Retry $params): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
+    public function post(string $payment_id, \GoCardlessSDK\DTOs\Payments\ByPaymentId\Actions\Retry\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Payments\ByPaymentId\Actions\Retry\Post $headers = null): \GoCardlessSDK\DTOs\Payment\SingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Payment\SingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['payment_id' => $payment_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['payment_id' => $payment_id], body: $body, headers: $headers);
         return $result;
     }
 }

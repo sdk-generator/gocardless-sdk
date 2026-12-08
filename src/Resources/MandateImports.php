@@ -48,7 +48,7 @@ final class MandateImports extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\Mandate\\ImportSingleResource\\Response',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\MandateImports\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\MandateImports\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -63,10 +63,13 @@ final class MandateImports extends \GoCardlessSDK\Client
      * adding entries to an import, you should
      * [submit](https://docs.gocardless.com/docs/api-reference/mandate-import#submit-a-mandate-import) it.
      */
-    public function post(\GoCardlessSDK\PostParams\MandateImports $params): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
+    public function post(\GoCardlessSDK\DTOs\MandateImports\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\MandateImports\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -115,10 +118,13 @@ final class MandateImports extends \GoCardlessSDK\Client
      *
      * Returns a single mandate import.
      */
-    public function getByMandateImportId(string $mandate_import_id, \GoCardlessSDK\GetParams\MandateImports\ByMandateImportId $params): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
+    public function getByMandateImportId(string $mandate_import_id, ?\GoCardlessSDK\Headers\MandateImports\ByMandateImportId\Get $headers = null): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_MANDATE_IMPORT_ID), path: ['mandate_import_id' => $mandate_import_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_MANDATE_IMPORT_ID), path: ['mandate_import_id' => $mandate_import_id], headers: $headers);
         return $result;
     }
 }

@@ -12,8 +12,8 @@ final class Institutions extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a list of supported institutions.
      */
-    public static function get(\GoCardlessSDK\GetParams\Institutions $params): \GoCardlessSDK\DTOs\Institution\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\Institutions\Get $query = null, ?\GoCardlessSDK\Headers\Institutions\Get $headers = null): \GoCardlessSDK\DTOs\Institution\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Institutions::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Institutions::class)->get($query, $headers);
     }
 }

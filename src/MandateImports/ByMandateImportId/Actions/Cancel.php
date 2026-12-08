@@ -15,8 +15,8 @@ final class Cancel extends \GoCardlessSDK\GoCardlessAPISDK
      * entries added to it. Mandate imports which have already been submitted or processed
      * cannot be cancelled.
      */
-    public static function post(string $mandate_import_id, \GoCardlessSDK\PostParams\MandateImports\ByMandateImportId\Actions\Cancel $params): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
+    public static function post(string $mandate_import_id, \GoCardlessSDK\DTOs\MandateImports\ByMandateImportId\Actions\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\MandateImports\ByMandateImportId\Actions\Cancel\Post $headers = null): \GoCardlessSDK\DTOs\Mandate\ImportSingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\MandateImports\ByMandateImportId\Actions\Cancel::class)->post($mandate_import_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\MandateImports\ByMandateImportId\Actions\Cancel::class)->post($mandate_import_id, $body, $headers);
     }
 }

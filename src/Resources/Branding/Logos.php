@@ -48,7 +48,7 @@ final class Logos extends \GoCardlessSDK\Client
         ],
         'responseType' => '\\GoCardlessSDK\\DTOs\\LogoSingleResourceResponse',
         'requestBody' => [
-            'type' => '\\GoCardlessSDK\\Requests\\Branding\\Logos\\Post',
+            'type' => '\\GoCardlessSDK\\DTOs\\Branding\\Logos\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -65,10 +65,13 @@ final class Logos extends \GoCardlessSDK\Client
      *
      * <p class="restricted-notice"><strong>Restricted</strong>: This endpoint is restricted to GoCardless Embed customers. Please email [embed-commercial-team&#64;gocardless.com](mailto:embed-commercial-team&#64;gocardless.com) if you are interested in using this product.</p>
      */
-    public function post(\GoCardlessSDK\PostParams\Branding\Logos $params): \GoCardlessSDK\DTOs\LogoSingleResourceResponse
+    public function post(\GoCardlessSDK\DTOs\Branding\Logos\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Branding\Logos\Post $headers = null): \GoCardlessSDK\DTOs\LogoSingleResourceResponse
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \GoCardlessSDK\DTOs\LogoSingleResourceResponse $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

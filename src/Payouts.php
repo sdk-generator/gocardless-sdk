@@ -12,9 +12,9 @@ final class Payouts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Returns a [cursor-paginated](https://docs.gocardless.com/docs/api-reference/data-conventions#cursor-pagination) list of your payouts.
      */
-    public static function get(\GoCardlessSDK\GetParams\Payouts $params): \GoCardlessSDK\DTOs\Payout\MultiResource\Response
+    public static function get(?\GoCardlessSDK\Params\Query\Payouts\Get $query = null, ?\GoCardlessSDK\Headers\Payouts\Get $headers = null): \GoCardlessSDK\DTOs\Payout\MultiResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Payouts::class)->get($params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Payouts::class)->get($query, $headers);
     }
 
     /** GET /payouts/{payout_id} [operationId: get_payouts] */
@@ -23,9 +23,9 @@ final class Payouts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Retrieves the details of a single payout. For an example of how to reconcile the transactions in a payout, see [this guide](https://docs.gocardless.com/docs/collect-payments/managing-payments/reconciling-payouts).
      */
-    public static function getByPayoutId(string $payout_id, \GoCardlessSDK\GetParams\Payouts\ByPayoutId $params): \GoCardlessSDK\DTOs\Payout\SingleResource\Response
+    public static function getByPayoutId(string $payout_id, ?\GoCardlessSDK\Headers\Payouts\ByPayoutId\Get $headers = null): \GoCardlessSDK\DTOs\Payout\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Payouts::class)->getByPayoutId($payout_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Payouts::class)->getByPayoutId($payout_id, $headers);
     }
 
     /** PUT /payouts/{payout_id} [operationId: update_payouts] */
@@ -34,8 +34,8 @@ final class Payouts extends \GoCardlessSDK\GoCardlessAPISDK
      *
      * Updates a payout object. This accepts only the metadata parameter.
      */
-    public static function putByPayoutId(string $payout_id, \GoCardlessSDK\PutParams\Payouts\ByPayoutId $params): \GoCardlessSDK\DTOs\Payout\SingleResource\Response
+    public static function putByPayoutId(string $payout_id, \GoCardlessSDK\DTOs\Payouts\ByPayoutId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\GoCardlessSDK\Headers\Payouts\ByPayoutId\Put $headers = null): \GoCardlessSDK\DTOs\Payout\SingleResource\Response
     {
-        return self::client()->resource(\GoCardlessSDK\Resources\Payouts::class)->putByPayoutId($payout_id, $params);
+        return self::client()->resource(\GoCardlessSDK\Resources\Payouts::class)->putByPayoutId($payout_id, $body, $headers);
     }
 }
