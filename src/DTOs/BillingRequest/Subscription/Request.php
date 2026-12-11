@@ -35,10 +35,10 @@ final class Request extends \SDKGenerator\Runtime\DTO
      * Number of `interval_units` between customer charge dates. Must be greater than or equal to `1`. Must result in at least one charge date per year. Defaults to `1`.
      */
     public int $interval;
-    public \GoCardlessSDK\Enums\Subscription\IntervalUnit $interval_unit;
+    public \GoCardlessSDK\Enums\PdfSubscriptionFrequencyEnum $interval_unit;
     public \GoCardlessSDK\DTOs\BillingRequest\SubscriptionRequestLinks $links;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
-    public \GoCardlessSDK\Enums\Subscription\Month $month;
+    public \stdClass $metadata;
+    public \GoCardlessSDK\Enums\MonthEnum $month;
     /**
      * Optional name for the subscription. This will be set as the description on each payment created. Must not exceed 255 characters.
      */
@@ -72,9 +72,9 @@ final class Request extends \SDKGenerator\Runtime\DTO
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'day_of_month' => $value === null || is_int($value) ? $this->day_of_month = $value : parent::assignMember($name, $value),
             'interval' => is_int($value) ? $this->interval = $value : parent::assignMember($name, $value),
-            'interval_unit' => is_string($value) ? $this->interval_unit = \GoCardlessSDK\Enums\Subscription\IntervalUnit::from($value) : parent::assignMember($name, $value),
+            'interval_unit' => is_string($value) ? $this->interval_unit = \GoCardlessSDK\Enums\PdfSubscriptionFrequencyEnum::from($value) : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\BillingRequest\SubscriptionRequestLinks($value) : parent::assignMember($name, $value),
-            'month' => is_string($value) ? $this->month = \GoCardlessSDK\Enums\Subscription\Month::from($value) : parent::assignMember($name, $value),
+            'month' => is_string($value) ? $this->month = \GoCardlessSDK\Enums\MonthEnum::from($value) : parent::assignMember($name, $value),
             'name' => $value === null || is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'payment_reference' => $value === null || is_string($value) ? $this->payment_reference = $value : parent::assignMember($name, $value),
             'retry_if_possible' => is_bool($value) ? $this->retry_if_possible = $value : parent::assignMember($name, $value),

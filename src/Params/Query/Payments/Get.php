@@ -6,36 +6,11 @@ namespace GoCardlessSDK\Params\Query\Payments;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'after' => 'after',
-            'before' => 'before',
-            'charge_date' => 'charge_date',
-            'created_at' => 'created_at',
-            'creditor' => 'creditor',
-            'currency' => 'currency',
-            'customer' => 'customer',
-            'include' => 'include_',
-            'limit' => 'limit',
-            'mandate' => 'mandate',
-            'scheme' => 'scheme',
-            'sort_direction' => 'sort_direction',
-            'sort_field' => 'sort_field',
-            'status' => 'status',
-            'subscription' => 'subscription',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'charge_date' => 'deepObject',
         'created_at' => 'deepObject',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'include' => 'include_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'include_' => 'include',
     ];
 
     public ?string $after;
@@ -43,18 +18,18 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public ?\GoCardlessSDK\DTOs\Payments\Get\Query\ChargeDateDTO $charge_date;
     public ?\GoCardlessSDK\DTOs\Payments\Get\Query\CreatedAtDTO $created_at;
     public ?string $creditor;
-    public ?\GoCardlessSDK\Enums\Payment\Currency $currency;
+    public ?\GoCardlessSDK\Enums\Currency\BalanceEnum $currency;
     public ?string $customer;
-    public ?string $include_;
+    public ?string $include;
     public int|string|null $limit;
     public ?string $mandate;
     public ?string $scheme;
-    public ?\GoCardlessSDK\Enums\Payment\SortDirection $sort_direction;
-    public ?\GoCardlessSDK\Enums\Payment\SortField $sort_field;
-    public ?\GoCardlessSDK\Enums\Payment\Status $status;
+    public ?\GoCardlessSDK\Enums\SortDirectionEnum $sort_direction;
+    public ?\GoCardlessSDK\Enums\SortField\PaymentEnum $sort_field;
+    public ?\GoCardlessSDK\Enums\Status\PaymentEnum $status;
     public ?string $subscription;
 
-    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $after = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $before = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\DTOs\Payments\Get\Query\ChargeDateDTO|null|\SDKGenerator\Runtime\Omitted $charge_date = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\DTOs\Payments\Get\Query\CreatedAtDTO|null|\SDKGenerator\Runtime\Omitted $created_at = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $creditor = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\Payment\Currency|null|\SDKGenerator\Runtime\Omitted $currency = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $customer = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $include_ = \SDKGenerator\Runtime\Omitted::Value, int|string|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $mandate = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $scheme = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\Payment\SortDirection|null|\SDKGenerator\Runtime\Omitted $sort_direction = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\Payment\SortField|null|\SDKGenerator\Runtime\Omitted $sort_field = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\Payment\Status|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $subscription = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $after = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $before = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\DTOs\Payments\Get\Query\ChargeDateDTO|null|\SDKGenerator\Runtime\Omitted $charge_date = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\DTOs\Payments\Get\Query\CreatedAtDTO|null|\SDKGenerator\Runtime\Omitted $created_at = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $creditor = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\Currency\BalanceEnum|null|\SDKGenerator\Runtime\Omitted $currency = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $customer = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $include = \SDKGenerator\Runtime\Omitted::Value, int|string|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $mandate = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $scheme = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\SortDirectionEnum|null|\SDKGenerator\Runtime\Omitted $sort_direction = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\SortField\PaymentEnum|null|\SDKGenerator\Runtime\Omitted $sort_field = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\Status\PaymentEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $subscription = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($after !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->after = $after;
@@ -77,8 +52,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         if ($customer !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->customer = $customer;
         }
-        if ($include_ !== \SDKGenerator\Runtime\Omitted::Value) {
-            $this->include_ = $include_;
+        if ($include !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->include = $include;
         }
         if ($limit !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->limit = $limit;

@@ -32,14 +32,14 @@ final class Fx extends \SDKGenerator\Runtime\DTO
      * [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217#Active_codes) code for the currency in which amounts will be paid out (after foreign exchange). Currently "AUD", "CAD", "DKK", "EUR", "GBP", "NZD", "SEK" and "USD" are supported. Present only if payouts will be (or were) made via foreign exchange.
      * Example: "EUR"
      */
-    public ?\GoCardlessSDK\Enums\Payout\Fx\FxCurrencyEnum $fx_currency;
+    public ?\GoCardlessSDK\Enums\Currency\BalanceEnum $fx_currency;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'estimated_exchange_rate' => $value === null || is_string($value) ? $this->estimated_exchange_rate = $value : parent::assignMember($name, $value),
             'exchange_rate' => $value === null || is_string($value) ? $this->exchange_rate = $value : parent::assignMember($name, $value),
-            'fx_currency' => $value === null || is_string($value) ? $this->fx_currency = $value === null ? null : \GoCardlessSDK\Enums\Payout\Fx\FxCurrencyEnum::from($value) : parent::assignMember($name, $value),
+            'fx_currency' => $value === null || is_string($value) ? $this->fx_currency = $value === null ? null : \GoCardlessSDK\Enums\Currency\BalanceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

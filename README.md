@@ -17,13 +17,13 @@ Customers, mandates, payments, subscriptions, billing requests, payouts and refu
 - Query objects such as `metadata` are sent as `metadata[key]=value`; `limit` accepts an integer or a string, as the API does.
 - Errors arrive as typed exceptions you can catch by kind.
 - **Generated from the contract, never edited by hand.** `src/` is produced from `contract/gocardless.json` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
-- **Typed end to end.** 138 operations and 510 typed request, answer and model classes. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
+- **Typed end to end.** 139 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
 - **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
 - **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
 
 ## Install
 
-PHP 8.4 or later.
+PHP 8.4 or later. The package uses sdk-runtime 3.x.
 
 ```bash
 composer require sdk-generator/gocardless-sdk

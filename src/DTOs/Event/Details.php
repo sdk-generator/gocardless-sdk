@@ -53,7 +53,7 @@ final class Details extends \SDKGenerator\Runtime\DTO
      * - `payer`: this event was triggered by a Payer
      * Example: "bank"
      */
-    public \GoCardlessSDK\Enums\Event\Details\OriginEnum $origin;
+    public \GoCardlessSDK\Enums\OriginEnum $origin;
     /**
      * When we send a creditor `creditor_updated` webhook, this tells you which property on the creditor has been updated
      * Example: "fx_payout_currency"
@@ -68,7 +68,7 @@ final class Details extends \SDKGenerator\Runtime\DTO
      * A bank payment scheme. Set when a bank is the origin of the event.
      * Example: "bacs"
      */
-    public ?\GoCardlessSDK\Enums\Event\Details\SchemeEnum $scheme;
+    public ?\GoCardlessSDK\Enums\Scheme\EventDetailsEnum $scheme;
     /**
      * Whether the payment will be retried automatically. Set on a payment failed event.
      * Example: true
@@ -84,10 +84,10 @@ final class Details extends \SDKGenerator\Runtime\DTO
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'item_count' => is_int($value) ? $this->item_count = $value : parent::assignMember($name, $value),
             'not_retried_reason' => is_string($value) ? $this->not_retried_reason = $value : parent::assignMember($name, $value),
-            'origin' => is_string($value) ? $this->origin = \GoCardlessSDK\Enums\Event\Details\OriginEnum::from($value) : parent::assignMember($name, $value),
+            'origin' => is_string($value) ? $this->origin = \GoCardlessSDK\Enums\OriginEnum::from($value) : parent::assignMember($name, $value),
             'property' => is_string($value) ? $this->property = $value : parent::assignMember($name, $value),
             'reason_code' => is_string($value) ? $this->reason_code = $value : parent::assignMember($name, $value),
-            'scheme' => $value === null || is_string($value) ? $this->scheme = $value === null ? null : \GoCardlessSDK\Enums\Event\Details\SchemeEnum::from($value) : parent::assignMember($name, $value),
+            'scheme' => $value === null || is_string($value) ? $this->scheme = $value === null ? null : \GoCardlessSDK\Enums\Scheme\EventDetailsEnum::from($value) : parent::assignMember($name, $value),
             'will_attempt_retry' => is_bool($value) ? $this->will_attempt_retry = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

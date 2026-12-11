@@ -6,5 +6,5 @@ namespace GoCardlessSDK\DTOs\Refunds\ByRefundId\Put;
 
 final class ByRefundIdRefundsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
 }

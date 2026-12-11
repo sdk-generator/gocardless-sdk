@@ -6,7 +6,7 @@ namespace GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Actions\Pause\Post;
 
 final class PauseSubscriptionsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * The number of cycles to pause a subscription for. A cycle is one duration of `interval` and `interval_unit`. This should be a non zero positive value.
      * For AUD subscriptions with `interval_unit: weekly` the minimum value varies between `3` & `4` because of the [mandatory minimum waiting period](https://docs.gocardless.com/docs/api-reference/subscription#resume-a-subscription).

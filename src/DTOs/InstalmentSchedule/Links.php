@@ -27,14 +27,14 @@ final class Links extends \SDKGenerator\Runtime\DTO
     /**
      * Array of IDs of the associated [payments](https://docs.gocardless.com/docs/api-reference/payment)
      */
-    public \GoCardlessSDK\Collections\StringCollection $payments;
+    public \TypedArray\StringArray $payments;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
             'mandate' => is_string($value) ? $this->mandate = $value : parent::assignMember($name, $value),
-            'payments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->payments = new \GoCardlessSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'payments' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->payments = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

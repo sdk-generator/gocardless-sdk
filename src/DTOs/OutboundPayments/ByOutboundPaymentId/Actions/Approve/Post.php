@@ -6,5 +6,16 @@ namespace GoCardlessSDK\DTOs\OutboundPayments\ByOutboundPaymentId\Actions\Approv
 
 final class Post extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\OutboundPayments\ByOutboundPaymentId\Actions\Approve\Post\OutboundPaymentsDTO $outbound_payments;
+    protected const array VALIDATION = [
+        'outbound_payments' => [
+            'maxProperties' => 0,
+        ],
+    ];
+
+    public \stdClass $outbound_payments {
+        set {
+            $this->assigning('outbound_payments', $value);
+            $this->outbound_payments = $value;
+        }
+    }
 }

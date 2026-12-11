@@ -11,13 +11,6 @@ namespace GoCardlessSDK\DTOs\Bank;
  */
 final class AccountDetail extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'protected' => 'protected_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'protected_' => 'protected',
-    ];
-
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
@@ -40,7 +33,7 @@ final class AccountDetail extends \SDKGenerator\Runtime\DTO
      *   - `enc`: the content encryption type, e.g: `A256GCM`.
      *   - `kid`: the ID of an RSA-2048 public key, from your JWKS, used to encrypt the AES key.
      */
-    public string $protected_;
+    public string $protected;
     /**
      * Base64 URL encoded authentication tag, used to verify payload integrity during decryption.
      */
@@ -52,7 +45,7 @@ final class AccountDetail extends \SDKGenerator\Runtime\DTO
             'ciphertext' => is_string($value) ? $this->ciphertext = $value : parent::assignMember($name, $value),
             'encrypted_key' => is_string($value) ? $this->encrypted_key = $value : parent::assignMember($name, $value),
             'iv' => is_string($value) ? $this->iv = $value : parent::assignMember($name, $value),
-            'protected' => is_string($value) ? $this->protected_ = $value : parent::assignMember($name, $value),
+            'protected' => is_string($value) ? $this->protected = $value : parent::assignMember($name, $value),
             'tag' => is_string($value) ? $this->tag = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

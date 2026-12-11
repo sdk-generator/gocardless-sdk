@@ -6,5 +6,5 @@ namespace GoCardlessSDK\DTOs\Mandates\ByMandateId\Actions\Cancel\Post;
 
 final class CancelMandatesDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
 }

@@ -9,23 +9,16 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'mandate_import',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'after' => 'after',
-            'before' => 'before',
-            'limit' => 'limit',
-            'mandate_import' => 'mandate_import',
-            'status' => 'status',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $after;
     public ?string $before;
     public int|string|null $limit;
     public string $mandate_import;
-    public ?\GoCardlessSDK\Enums\Mandate\ImportEntryStatus $status;
+    public ?\GoCardlessSDK\Enums\ImportEntryStatusEnum $status;
 
-    public function __construct(string $mandate_import, string|null|\SDKGenerator\Runtime\Omitted $after = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $before = \SDKGenerator\Runtime\Omitted::Value, int|string|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\Mandate\ImportEntryStatus|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $mandate_import, string|null|\SDKGenerator\Runtime\Omitted $after = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $before = \SDKGenerator\Runtime\Omitted::Value, int|string|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\ImportEntryStatusEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($after !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->after = $after;

@@ -8,7 +8,7 @@ final class BySubscriptionIdSubscriptionsDTO extends \SDKGenerator\Runtime\DTO
 {
     public \GoCardlessSDK\DTOs\Subscription\AnyOfAmountStringable $amount;
     public \GoCardlessSDK\DTOs\Subscription\OneOfAppFeeStringable $app_fee;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * Optional name for the subscription. This will be set as the description on each payment created. Must not exceed 255 characters.
      */

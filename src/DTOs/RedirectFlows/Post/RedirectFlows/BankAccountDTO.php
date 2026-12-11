@@ -13,12 +13,12 @@ final class BankAccountDTO extends \SDKGenerator\Runtime\DTO
      * Bank account type for USD-denominated bank accounts. Must not be provided for bank accounts in other currencies. See [local details](https://docs.gocardless.com/docs/api-reference/local-bank-details#united-states) for more information.
      * Example: "savings"
      */
-    public ?\GoCardlessSDK\Enums\RedirectFlows\Post\RedirectFlows\PrefilledBankAccount\AccountTypeEnum $account_type;
+    public ?\GoCardlessSDK\Enums\BankAccountAccountTypeEnum $account_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'account_type' => $value === null || is_string($value) ? $this->account_type = $value === null ? null : \GoCardlessSDK\Enums\RedirectFlows\Post\RedirectFlows\PrefilledBankAccount\AccountTypeEnum::from($value) : parent::assignMember($name, $value),
+            'account_type' => $value === null || is_string($value) ? $this->account_type = $value === null ? null : \GoCardlessSDK\Enums\BankAccountAccountTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

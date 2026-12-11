@@ -32,7 +32,7 @@ final class NegativeBalanceLimit extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $created_at;
-    public \GoCardlessSDK\Enums\NegativeBalanceLimit\Currency $currency;
+    public \GoCardlessSDK\Enums\Currency\BalanceEnum $currency;
     /**
      * Unique identifier, beginning with "NBL".
      */
@@ -44,7 +44,7 @@ final class NegativeBalanceLimit extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'balance_limit' => is_int($value) ? $this->balance_limit = $value : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\NegativeBalanceLimit\Currency::from($value) : parent::assignMember($name, $value),
+            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Currency\BalanceEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\NegativeBalanceLimit\Links($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

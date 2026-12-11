@@ -30,16 +30,16 @@ final class Event extends \SDKGenerator\Runtime\DTO
      * for further information.
      *
      */
-    public ?\GoCardlessSDK\Collections\Event\CustomerNotificationsCollection $customer_notifications;
+    public ?\GoCardlessSDK\Collections\Event\CustomerNotificationsArray $customer_notifications;
     public \GoCardlessSDK\DTOs\Event\Details $details;
     /**
      * Unique identifier, beginning with "EV".
      */
     public string $id;
     public \GoCardlessSDK\DTOs\Event\Links $links;
-    public \GoCardlessSDK\DTOs\Event\Metadata $metadata;
-    public \GoCardlessSDK\DTOs\Event\ResourceMetadata $resource_metadata;
-    public \GoCardlessSDK\Enums\Event\ResourceType $resource_type;
+    public \stdClass $metadata;
+    public \stdClass $resource_metadata;
+    public \GoCardlessSDK\Enums\ResourceTypeEnum $resource_type;
     public \GoCardlessSDK\DTOs\Event\Source $source;
 
     protected function assignMember(string $name, mixed $value): void
@@ -50,7 +50,7 @@ final class Event extends \SDKGenerator\Runtime\DTO
             'details' => $value instanceof \stdClass ? $this->details = new \GoCardlessSDK\DTOs\Event\Details($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\Event\Links($value) : parent::assignMember($name, $value),
-            'resource_type' => is_string($value) ? $this->resource_type = \GoCardlessSDK\Enums\Event\ResourceType::from($value) : parent::assignMember($name, $value),
+            'resource_type' => is_string($value) ? $this->resource_type = \GoCardlessSDK\Enums\ResourceTypeEnum::from($value) : parent::assignMember($name, $value),
             'source' => $value instanceof \stdClass ? $this->source = new \GoCardlessSDK\DTOs\Event\Source($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -18,12 +18,12 @@ final class MandateImportsDTO extends \SDKGenerator\Runtime\DTO
      * A bank payment scheme. Currently "ach", "autogiro", "bacs", "becs", "becs_nz", "betalingsservice", "faster_payments", "pad", "pay_to" and "sepa_core" are supported.
      * Example: "bacs"
      */
-    public \GoCardlessSDK\Enums\MandateImports\Post\MandateImports\ImportsSchemeEnum $scheme;
+    public \GoCardlessSDK\Enums\DetailsLookupSchemeEnum $scheme;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\MandateImports\Post\MandateImports\ImportsSchemeEnum::from($value) : parent::assignMember($name, $value),
+            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\DetailsLookupSchemeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

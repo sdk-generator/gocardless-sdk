@@ -6,5 +6,5 @@ namespace GoCardlessSDK\DTOs\OutboundPayments\ByOutboundPaymentId\Actions\Cancel
 
 final class OutboundPaymentsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\OutboundPayment\Metadata $metadata;
+    public \stdClass $metadata;
 }

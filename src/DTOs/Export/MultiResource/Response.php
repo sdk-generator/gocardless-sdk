@@ -9,7 +9,7 @@ namespace GoCardlessSDK\DTOs\Export\MultiResource;
  */
 final class Response extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\Collections\Export\MultiResource\Response\ExportsCollection $exports;
+    public \GoCardlessSDK\Collections\Export\MultiResource\Response\ExportsArray $exports;
     public \GoCardlessSDK\DTOs\Export\PaginationMeta $meta;
 
     protected function assignMember(string $name, mixed $value): void

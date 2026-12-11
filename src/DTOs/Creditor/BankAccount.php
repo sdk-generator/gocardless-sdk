@@ -26,7 +26,7 @@ final class BankAccount extends \SDKGenerator\Runtime\DTO
      * The last few digits of the account number. Currently 4 digits for NZD bank accounts and 2 digits for other currencies.
      */
     public ?string $account_number_ending;
-    public \GoCardlessSDK\Enums\Creditor\BankAccountAccountType $account_type;
+    public \GoCardlessSDK\Enums\BankAccountAccountTypeEnum $account_type;
     /**
      * Name of bank, taken from the bank details.
      */
@@ -53,15 +53,15 @@ final class BankAccount extends \SDKGenerator\Runtime\DTO
      */
     public string $id;
     public \GoCardlessSDK\DTOs\Creditor\BankAccountLinks $links;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
-    public \GoCardlessSDK\Enums\Creditor\BankAccountVerificationStatus $verification_status;
+    public \stdClass $metadata;
+    public \GoCardlessSDK\Enums\BankAccountVerificationStatusEnum $verification_status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'account_holder_name' => is_string($value) ? $this->account_holder_name = $value : parent::assignMember($name, $value),
             'account_number_ending' => $value === null || is_string($value) ? $this->account_number_ending = $value : parent::assignMember($name, $value),
-            'account_type' => is_string($value) ? $this->account_type = \GoCardlessSDK\Enums\Creditor\BankAccountAccountType::from($value) : parent::assignMember($name, $value),
+            'account_type' => is_string($value) ? $this->account_type = \GoCardlessSDK\Enums\BankAccountAccountTypeEnum::from($value) : parent::assignMember($name, $value),
             'bank_name' => $value === null || is_string($value) ? $this->bank_name = $value : parent::assignMember($name, $value),
             'country_code' => $value === null || is_string($value) ? $this->country_code = $value : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
@@ -69,7 +69,7 @@ final class BankAccount extends \SDKGenerator\Runtime\DTO
             'enabled' => is_bool($value) ? $this->enabled = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\Creditor\BankAccountLinks($value) : parent::assignMember($name, $value),
-            'verification_status' => is_string($value) ? $this->verification_status = \GoCardlessSDK\Enums\Creditor\BankAccountVerificationStatus::from($value) : parent::assignMember($name, $value),
+            'verification_status' => is_string($value) ? $this->verification_status = \GoCardlessSDK\Enums\BankAccountVerificationStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

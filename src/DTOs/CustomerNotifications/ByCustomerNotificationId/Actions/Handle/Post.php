@@ -6,5 +6,16 @@ namespace GoCardlessSDK\DTOs\CustomerNotifications\ByCustomerNotificationId\Acti
 
 final class Post extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\CustomerNotifications\ByCustomerNotificationId\Actions\Handle\Post\CustomerNotificationsDTO $customer_notifications;
+    protected const array VALIDATION = [
+        'customer_notifications' => [
+            'maxProperties' => 0,
+        ],
+    ];
+
+    public \stdClass $customer_notifications {
+        set {
+            $this->assigning('customer_notifications', $value);
+            $this->customer_notifications = $value;
+        }
+    }
 }

@@ -6,5 +6,16 @@ namespace GoCardlessSDK\DTOs\MandateImports\ByMandateImportId\Actions\Submit;
 
 final class Post extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\MandateImports\ByMandateImportId\Actions\Submit\Post\MandateImportsDTO $mandate_imports;
+    protected const array VALIDATION = [
+        'mandate_imports' => [
+            'maxProperties' => 0,
+        ],
+    ];
+
+    public \stdClass $mandate_imports {
+        set {
+            $this->assigning('mandate_imports', $value);
+            $this->mandate_imports = $value;
+        }
+    }
 }

@@ -22,14 +22,14 @@ final class InstalmentSchedulesDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public \GoCardlessSDK\DTOs\Subscription\OneOfAppFeeStringable $app_fee;
-    public \GoCardlessSDK\Enums\InstalmentSchedule\Currency $currency;
+    public \GoCardlessSDK\Enums\Currency\BalanceEnum $currency;
     /**
      * An explicit array of instalment payments, each specifying at least an `amount` and `charge_date`. See [create (with dates)](https://docs.gocardless.com/docs/api-reference/instalment-schedule#create-with-schedule)
      * Example: [{"amount":250,"charge_date":"2020-11-03"}]
      */
-    public \GoCardlessSDK\Collections\InstalmentSchedules\CreateWithDates\Post\InstalmentSchedules\SchedulesInstalmentsCollection $instalments;
+    public \GoCardlessSDK\Collections\InstalmentSchedules\CreateWithDates\Post\InstalmentSchedules\SchedulesInstalmentsArray $instalments;
     public \GoCardlessSDK\DTOs\InstalmentSchedules\CreateWithDates\Post\InstalmentSchedules\SchedulesLinksDTO $links;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * Name of the instalment schedule, up to 100 chars. This name will also be
      * copied to the payments of the instalment schedule if you use schedule-based creation.
@@ -53,7 +53,7 @@ final class InstalmentSchedulesDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\InstalmentSchedule\Currency::from($value) : parent::assignMember($name, $value),
+            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Currency\BalanceEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'payment_reference' => $value === null || is_string($value) ? $this->payment_reference = $value : parent::assignMember($name, $value),
             'retry_if_possible' => is_bool($value) ? $this->retry_if_possible = $value : parent::assignMember($name, $value),

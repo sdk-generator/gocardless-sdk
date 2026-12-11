@@ -6,16 +6,7 @@ namespace GoCardlessSDK\Params\Query\CustomerBankAccounts;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'after' => 'after',
-            'before' => 'before',
-            'created_at' => 'created_at',
-            'customer' => 'customer',
-            'enabled' => 'enabled',
-            'limit' => 'limit',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'created_at' => 'deepObject',

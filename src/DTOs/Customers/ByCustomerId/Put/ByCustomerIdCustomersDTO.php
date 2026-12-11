@@ -153,7 +153,7 @@ final class ByCustomerIdCustomersDTO extends \SDKGenerator\Runtime\DTO
             $this->language = $value;
         }
     }
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * [ITU E.123](https://en.wikipedia.org/wiki/E.123) formatted phone number, including country code.
      */

@@ -44,7 +44,7 @@ final class Block extends \SDKGenerator\Runtime\DTO
      * if a mandate should be blocked.
      */
     public ?bool $active;
-    public \GoCardlessSDK\Enums\Block\BlockType $block_type;
+    public \GoCardlessSDK\Enums\BlockTypeEnum $block_type;
     /**
      * Fixed [timestamp](https://docs.gocardless.com/docs/api-reference/data-conventions#dates-and-times), recording when this
      * resource was created.
@@ -62,7 +62,7 @@ final class Block extends \SDKGenerator\Runtime\DTO
      * fraud.
      */
     public ?string $reason_description;
-    public \GoCardlessSDK\Enums\Block\ReasonType $reason_type;
+    public \GoCardlessSDK\Enums\ReasonTypeEnum $reason_type;
     /**
      * This field is a reference to the value you wish to block. This may be the raw value
      * (in the case of emails or email domains) or the ID of the resource (in the case of
@@ -82,11 +82,11 @@ final class Block extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'active' => $value === null || is_bool($value) ? $this->active = $value : parent::assignMember($name, $value),
-            'block_type' => is_string($value) ? $this->block_type = \GoCardlessSDK\Enums\Block\BlockType::from($value) : parent::assignMember($name, $value),
+            'block_type' => is_string($value) ? $this->block_type = \GoCardlessSDK\Enums\BlockTypeEnum::from($value) : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'reason_description' => $value === null || is_string($value) ? $this->reason_description = $value : parent::assignMember($name, $value),
-            'reason_type' => is_string($value) ? $this->reason_type = \GoCardlessSDK\Enums\Block\ReasonType::from($value) : parent::assignMember($name, $value),
+            'reason_type' => is_string($value) ? $this->reason_type = \GoCardlessSDK\Enums\ReasonTypeEnum::from($value) : parent::assignMember($name, $value),
             'resource_reference' => is_string($value) ? $this->resource_reference = $value : parent::assignMember($name, $value),
             'updated_at' => is_string($value) ? $this->updated_at = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

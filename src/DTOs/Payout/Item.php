@@ -46,15 +46,15 @@ final class Item extends \SDKGenerator\Runtime\DTO
      *
      * _Note_: VAT applies to transaction and surcharge fees for merchants operating in the UK and France.
      */
-    public \GoCardlessSDK\Collections\Payout\Item\TaxesCollection $taxes;
-    public \GoCardlessSDK\Enums\Payout\ItemType $type;
+    public \GoCardlessSDK\Collections\Payout\Item\TaxesArray $taxes;
+    public \GoCardlessSDK\Enums\ItemTypeEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_string($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\Payout\ItemLinks($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \GoCardlessSDK\Enums\Payout\ItemType::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \GoCardlessSDK\Enums\ItemTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -6,11 +6,7 @@ namespace GoCardlessSDK\Params\Query\FundsAvailability\ByMandateId;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'amount' => 'amount',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $amount;
 

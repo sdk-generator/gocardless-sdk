@@ -150,7 +150,7 @@ final class Customer extends \SDKGenerator\Runtime\DTO
      * Example: "en-GB"
      */
     public ?string $locale;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * The customer's postal code.
      */

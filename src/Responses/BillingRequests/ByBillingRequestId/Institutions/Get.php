@@ -6,7 +6,7 @@ namespace GoCardlessSDK\Responses\BillingRequests\ByBillingRequestId\Institution
 
 final class Get extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\Collections\BillingRequests\ByBillingRequestId\Institutions\Get\InstitutionsInstitutionsCollection $institutions;
+    public \GoCardlessSDK\Collections\Responses\BillingRequests\ByBillingRequestId\Institutions\Get\InstitutionsInstitutionsResponseArray $institutions;
     public \GoCardlessSDK\DTOs\Institution\PaginationMeta $meta;
 
     protected function assignMember(string $name, mixed $value): void

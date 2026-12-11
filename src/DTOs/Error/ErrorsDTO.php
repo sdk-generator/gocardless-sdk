@@ -11,9 +11,9 @@ final class ErrorsDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $field;
-    public \GoCardlessSDK\DTOs\Error\ErrorsItem\LinksDTO $links;
+    public \stdClass $links;
     public string $message;
-    public \GoCardlessSDK\DTOs\Error\ErrorsItem\MetadataDTO $metadata;
+    public \stdClass $metadata;
     public string $reason;
     public string $request_pointer;
 

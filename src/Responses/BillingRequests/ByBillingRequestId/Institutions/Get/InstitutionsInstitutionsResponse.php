@@ -30,7 +30,7 @@ final class InstitutionsInstitutionsResponse extends \SDKGenerator\Runtime\DTO
      * A human readable name for this institution
      */
     public string $name;
-    public \GoCardlessSDK\Enums\Institution\Status $status;
+    public \GoCardlessSDK\Enums\Status\InstitutionEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -41,7 +41,7 @@ final class InstitutionsInstitutionsResponse extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'logo_url' => is_string($value) ? $this->logo_url = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Institution\Status::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Status\InstitutionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

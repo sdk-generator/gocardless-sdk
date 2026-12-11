@@ -35,7 +35,7 @@ final class OutboundPayment extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $created_at;
-    public \GoCardlessSDK\Enums\OutboundPayment\Currency $currency;
+    public \GoCardlessSDK\Enums\Currency\OutboundPaymentEnum $currency;
     /**
      * A human-readable description of the outbound payment
      */
@@ -55,15 +55,15 @@ final class OutboundPayment extends \SDKGenerator\Runtime\DTO
      */
     public bool $is_withdrawal;
     public \GoCardlessSDK\DTOs\OutboundPayment\Links $links;
-    public \GoCardlessSDK\DTOs\OutboundPayment\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * An optional reference that will appear on your customer's bank statement.
      * The character limit for this reference is dependent on the scheme.<br />
      * <strong>Faster Payments</strong> - 18 characters, including: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 &-./"<br />
      */
     public string $reference;
-    public \GoCardlessSDK\Enums\OutboundPayment\Scheme $scheme;
-    public \GoCardlessSDK\Enums\OutboundPayment\Status $status;
+    public \GoCardlessSDK\Enums\Scheme\OutboundPaymentEnum $scheme;
+    public \GoCardlessSDK\Enums\Status\OutboundPaymentEnum $status;
     public \GoCardlessSDK\DTOs\OutboundPayment\Verifications $verifications;
 
     protected function assignMember(string $name, mixed $value): void
@@ -71,15 +71,15 @@ final class OutboundPayment extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\OutboundPayment\Currency::from($value) : parent::assignMember($name, $value),
+            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Currency\OutboundPaymentEnum::from($value) : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'execution_date' => is_string($value) ? $this->execution_date = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'is_withdrawal' => is_bool($value) ? $this->is_withdrawal = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\OutboundPayment\Links($value) : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\OutboundPayment\Scheme::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\OutboundPayment\Status::from($value) : parent::assignMember($name, $value),
+            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\Scheme\OutboundPaymentEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Status\OutboundPaymentEnum::from($value) : parent::assignMember($name, $value),
             'verifications' => $value instanceof \stdClass ? $this->verifications = new \GoCardlessSDK\DTOs\OutboundPayment\Verifications($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

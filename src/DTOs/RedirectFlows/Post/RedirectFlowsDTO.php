@@ -16,7 +16,7 @@ final class RedirectFlowsDTO extends \SDKGenerator\Runtime\DTO
      */
     public ?string $description;
     public \GoCardlessSDK\DTOs\RedirectFlows\Post\RedirectFlows\FlowsLinksDTO $links;
-    public \GoCardlessSDK\DTOs\RedirectFlow\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * Bank account information used to prefill the payment page so your customer doesn't have to re-type details you already hold about them. It will be stored unvalidated and the customer will be able to review and amend it before completing the form.
      */
@@ -25,7 +25,7 @@ final class RedirectFlowsDTO extends \SDKGenerator\Runtime\DTO
      * Customer information used to prefill the payment page so your customer doesn't have to re-type details you already hold about them. It will be stored unvalidated and the customer will be able to review and amend it before completing the form.
      */
     public \GoCardlessSDK\DTOs\RedirectFlows\Post\RedirectFlows\PrefilledCustomerDTO $prefilled_customer;
-    public \GoCardlessSDK\Enums\RedirectFlow\Scheme $scheme;
+    public \GoCardlessSDK\Enums\Scheme\RedirectFlowEnum $scheme;
     /**
      * The customer's session ID must be provided when the redirect flow is set up and again when it is completed. This allows integrators to ensure that the user who was originally sent to the GoCardless payment pages is the one who has completed them.
      */
@@ -39,7 +39,7 @@ final class RedirectFlowsDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\RedirectFlow\Scheme::from($value) : parent::assignMember($name, $value),
+            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\Scheme\RedirectFlowEnum::from($value) : parent::assignMember($name, $value),
             'session_token' => is_string($value) ? $this->session_token = $value : parent::assignMember($name, $value),
             'success_redirect_url' => is_string($value) ? $this->success_redirect_url = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

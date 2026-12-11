@@ -16,22 +16,22 @@ final class Mandate extends \SDKGenerator\Runtime\DTO
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \GoCardlessSDK\Enums\Mandate\AuthorisationSource $authorisation_source;
+    public \GoCardlessSDK\Enums\AuthorisationSourceEnum $authorisation_source;
     public \GoCardlessSDK\DTOs\Mandate\ConsentParameters $consent_parameters;
-    public \GoCardlessSDK\Enums\Mandate\ConsentType $consent_type;
+    public \GoCardlessSDK\Enums\ConsentTypeEnum $consent_type;
     /**
      * Fixed [timestamp](https://docs.gocardless.com/docs/api-reference/data-conventions#dates-and-times), recording when this resource was created.
      * Format: date-time
      */
     public string $created_at;
-    public \GoCardlessSDK\Enums\Mandate\FundsSettlement $funds_settlement;
+    public \GoCardlessSDK\Enums\FundsSettlementEnum $funds_settlement;
     /**
      * Unique identifier, beginning with "MD". Note that this prefix may not apply to mandates created before 2016.
      */
     public string $id;
     public \GoCardlessSDK\DTOs\Mandate\Links $links;
-    public \GoCardlessSDK\Enums\Mandate\MandateType $mandate_type;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \GoCardlessSDK\Enums\MandateTypeEnum $mandate_type;
+    public \stdClass $metadata;
     /**
      * The earliest date that can be used as a `charge_date` on any newly created payment for this mandate. This value will change over time.
      * Format: date
@@ -58,7 +58,7 @@ final class Mandate extends \SDKGenerator\Runtime\DTO
      * <a name="mandates_scheme"></a>Bank payment scheme to which this mandate and associated payments are submitted. Can be supplied or automatically detected from the customer's bank account.
      */
     public ?string $scheme;
-    public \GoCardlessSDK\Enums\Mandate\Status $status;
+    public \GoCardlessSDK\Enums\Status\MandateEnum $status;
     /**
      * [Timestamp](https://docs.gocardless.com/docs/api-reference/data-conventions#dates-and-times) recording when this mandate was verified.
      * Format: date-time
@@ -68,20 +68,20 @@ final class Mandate extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'authorisation_source' => is_string($value) ? $this->authorisation_source = \GoCardlessSDK\Enums\Mandate\AuthorisationSource::from($value) : parent::assignMember($name, $value),
+            'authorisation_source' => is_string($value) ? $this->authorisation_source = \GoCardlessSDK\Enums\AuthorisationSourceEnum::from($value) : parent::assignMember($name, $value),
             'consent_parameters' => $value instanceof \stdClass ? $this->consent_parameters = new \GoCardlessSDK\DTOs\Mandate\ConsentParameters($value) : parent::assignMember($name, $value),
-            'consent_type' => is_string($value) ? $this->consent_type = \GoCardlessSDK\Enums\Mandate\ConsentType::from($value) : parent::assignMember($name, $value),
+            'consent_type' => is_string($value) ? $this->consent_type = \GoCardlessSDK\Enums\ConsentTypeEnum::from($value) : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
-            'funds_settlement' => is_string($value) ? $this->funds_settlement = \GoCardlessSDK\Enums\Mandate\FundsSettlement::from($value) : parent::assignMember($name, $value),
+            'funds_settlement' => is_string($value) ? $this->funds_settlement = \GoCardlessSDK\Enums\FundsSettlementEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\Mandate\Links($value) : parent::assignMember($name, $value),
-            'mandate_type' => is_string($value) ? $this->mandate_type = \GoCardlessSDK\Enums\Mandate\MandateType::from($value) : parent::assignMember($name, $value),
+            'mandate_type' => is_string($value) ? $this->mandate_type = \GoCardlessSDK\Enums\MandateTypeEnum::from($value) : parent::assignMember($name, $value),
             'next_possible_charge_date' => $value === null || is_string($value) ? $this->next_possible_charge_date = $value : parent::assignMember($name, $value),
             'next_possible_standard_ach_charge_date' => $value === null || is_string($value) ? $this->next_possible_standard_ach_charge_date = $value : parent::assignMember($name, $value),
             'payments_require_approval' => is_bool($value) ? $this->payments_require_approval = $value : parent::assignMember($name, $value),
             'reference' => $value === null || is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'scheme' => $value === null || is_string($value) ? $this->scheme = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Mandate\Status::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Status\MandateEnum::from($value) : parent::assignMember($name, $value),
             'verified_at' => $value === null || is_string($value) ? $this->verified_at = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

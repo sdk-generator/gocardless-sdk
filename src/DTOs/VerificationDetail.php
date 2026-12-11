@@ -66,7 +66,7 @@ final class VerificationDetail extends \SDKGenerator\Runtime\DTO
     /**
      * The company's directors.
      */
-    public \GoCardlessSDK\Collections\VerificationDetail\DirectorsCollection $directors;
+    public \GoCardlessSDK\Collections\VerificationDetail\DirectorArray $directors;
     public \GoCardlessSDK\DTOs\VerificationDetail\Links $links;
     /**
      * The company's legal name.
@@ -91,7 +91,7 @@ final class VerificationDetail extends \SDKGenerator\Runtime\DTO
             'company_number' => is_string($value) ? $this->company_number = $value : parent::assignMember($name, $value),
             'country_code' => is_string($value) ? $this->country_code = $value : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'directors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->directors = new \GoCardlessSDK\Collections\VerificationDetail\DirectorsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \GoCardlessSDK\DTOs\VerificationDetail\Director::class)) : parent::assignMember($name, $value),
+            'directors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->directors = new \GoCardlessSDK\Collections\VerificationDetail\DirectorArray(\SDKGenerator\Runtime\Hydrator::models($value, \GoCardlessSDK\DTOs\VerificationDetail\Director::class)) : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\VerificationDetail\Links($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'postal_code' => is_string($value) ? $this->postal_code = $value : parent::assignMember($name, $value),

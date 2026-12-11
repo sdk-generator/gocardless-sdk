@@ -6,17 +6,7 @@ namespace GoCardlessSDK\Params\Query\Subscriptions;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'after' => 'after',
-            'before' => 'before',
-            'created_at' => 'created_at',
-            'customer' => 'customer',
-            'limit' => 'limit',
-            'mandate' => 'mandate',
-            'status' => 'status',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'created_at' => 'deepObject',

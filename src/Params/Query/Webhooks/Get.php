@@ -6,16 +6,7 @@ namespace GoCardlessSDK\Params\Query\Webhooks;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'after' => 'after',
-            'before' => 'before',
-            'created_at' => 'created_at',
-            'is_test' => 'is_test',
-            'limit' => 'limit',
-            'successful' => 'successful',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'created_at' => 'deepObject',

@@ -36,13 +36,13 @@ final class InstalmentSchedule extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $created_at;
-    public \GoCardlessSDK\Enums\InstalmentSchedule\Currency $currency;
+    public \GoCardlessSDK\Enums\Currency\BalanceEnum $currency;
     /**
      * Unique identifier, beginning with "IS".
      */
     public string $id;
     public \GoCardlessSDK\DTOs\InstalmentSchedule\Links $links;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * Name of the instalment schedule, up to 100 chars. This name will also be
      * copied to the payments of the instalment schedule if you use schedule-based creation.
@@ -53,8 +53,8 @@ final class InstalmentSchedule extends \SDKGenerator\Runtime\DTO
             $this->name = $value;
         }
     }
-    public \GoCardlessSDK\DTOs\InstalmentSchedule\PaymentErrors $payment_errors;
-    public \GoCardlessSDK\Enums\InstalmentSchedule\Status $status;
+    public \stdClass $payment_errors;
+    public \GoCardlessSDK\Enums\Status\InstalmentScheduleEnum $status;
     /**
      * The total amount of the instalment schedule, defined as the sum of all individual
      * payments, in the lowest denomination for the currency (e.g. pence in GBP, cents in
@@ -67,11 +67,11 @@ final class InstalmentSchedule extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\InstalmentSchedule\Currency::from($value) : parent::assignMember($name, $value),
+            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Currency\BalanceEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\InstalmentSchedule\Links($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\InstalmentSchedule\Status::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Status\InstalmentScheduleEnum::from($value) : parent::assignMember($name, $value),
             'total_amount' => is_int($value) ? $this->total_amount = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

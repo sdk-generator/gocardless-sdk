@@ -26,12 +26,12 @@ final class AccountTransaction extends \SDKGenerator\Runtime\DTO
      * The name of the counterparty of the transaction. The counterparty is the recipient for a credit, or the sender for a debit.
      */
     public string $counterparty_name;
-    public \GoCardlessSDK\Enums\Payment\AccountTransactionCurrency $currency;
+    public \GoCardlessSDK\Enums\Currency\OutboundPaymentEnum $currency;
     /**
      * The description of the transaction, if available
      */
     public string $description;
-    public \GoCardlessSDK\Enums\Payment\AccountTransactionDirection $direction;
+    public \GoCardlessSDK\Enums\AccountTransactionDirectionEnum $direction;
     /**
      * The unique ID of the payment account transaction.
      */
@@ -53,9 +53,9 @@ final class AccountTransaction extends \SDKGenerator\Runtime\DTO
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'balance_after_transaction' => is_int($value) ? $this->balance_after_transaction = $value : parent::assignMember($name, $value),
             'counterparty_name' => is_string($value) ? $this->counterparty_name = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Payment\AccountTransactionCurrency::from($value) : parent::assignMember($name, $value),
+            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Currency\OutboundPaymentEnum::from($value) : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'direction' => is_string($value) ? $this->direction = \GoCardlessSDK\Enums\Payment\AccountTransactionDirection::from($value) : parent::assignMember($name, $value),
+            'direction' => is_string($value) ? $this->direction = \GoCardlessSDK\Enums\AccountTransactionDirectionEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\Payment\AccountTransactionLinks($value) : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),

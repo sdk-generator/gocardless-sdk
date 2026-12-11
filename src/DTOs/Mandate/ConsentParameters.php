@@ -39,11 +39,11 @@ final class ConsentParameters extends \SDKGenerator\Runtime\DTO
      * The maximum number of payments that can be collected in this period
      */
     public ?int $max_payments_per_period;
-    public \GoCardlessSDK\Enums\Mandate\Period $period;
+    public \GoCardlessSDK\Enums\PeriodEnum $period;
     /**
      * The alignment of the payment period.
      */
-    public \GoCardlessSDK\Enums\Mandate\ConsentParameters\PeriodAlignmentEnum $period_alignment;
+    public \GoCardlessSDK\Enums\PeriodAlignmentEnum $period_alignment;
     /**
      * The scheme associated with the consent parameters
      */
@@ -63,8 +63,8 @@ final class ConsentParameters extends \SDKGenerator\Runtime\DTO
             'max_amount_per_payment' => $value === null || is_int($value) ? $this->max_amount_per_payment = $value : parent::assignMember($name, $value),
             'max_amount_per_period' => $value === null || is_int($value) ? $this->max_amount_per_period = $value : parent::assignMember($name, $value),
             'max_payments_per_period' => $value === null || is_int($value) ? $this->max_payments_per_period = $value : parent::assignMember($name, $value),
-            'period' => is_string($value) ? $this->period = \GoCardlessSDK\Enums\Mandate\Period::from($value) : parent::assignMember($name, $value),
-            'period_alignment' => is_string($value) ? $this->period_alignment = \GoCardlessSDK\Enums\Mandate\ConsentParameters\PeriodAlignmentEnum::from($value) : parent::assignMember($name, $value),
+            'period' => is_string($value) ? $this->period = \GoCardlessSDK\Enums\PeriodEnum::from($value) : parent::assignMember($name, $value),
+            'period_alignment' => is_string($value) ? $this->period_alignment = \GoCardlessSDK\Enums\PeriodAlignmentEnum::from($value) : parent::assignMember($name, $value),
             'scheme' => is_string($value) ? $this->scheme = $value : parent::assignMember($name, $value),
             'start_date' => is_string($value) ? $this->start_date = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

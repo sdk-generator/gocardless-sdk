@@ -9,7 +9,7 @@ namespace GoCardlessSDK\DTOs\Balance\MultiResource;
  */
 final class Response extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\Collections\Balance\MultiResource\Response\BalancesCollection $balances;
+    public \GoCardlessSDK\Collections\Balance\MultiResource\Response\BalancesArray $balances;
     public \GoCardlessSDK\DTOs\Balance\PaginationMeta $meta;
 
     protected function assignMember(string $name, mixed $value): void

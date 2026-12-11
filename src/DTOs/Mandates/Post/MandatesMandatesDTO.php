@@ -10,9 +10,9 @@ final class MandatesMandatesDTO extends \SDKGenerator\Runtime\DTO
         'links',
     ];
 
-    public \GoCardlessSDK\Enums\Mandate\AuthorisationSource $authorisation_source;
+    public \GoCardlessSDK\Enums\AuthorisationSourceEnum $authorisation_source;
     public \GoCardlessSDK\DTOs\Mandates\Post\Mandates\MandatesLinksDTO $links;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * For ACH customers only. Required for ACH customers. A string containing the IP address of the payer to whom the mandate belongs (i.e. as a result of their completion of a mandate setup flow in their browser).
      *
@@ -32,7 +32,7 @@ final class MandatesMandatesDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'authorisation_source' => is_string($value) ? $this->authorisation_source = \GoCardlessSDK\Enums\Mandate\AuthorisationSource::from($value) : parent::assignMember($name, $value),
+            'authorisation_source' => is_string($value) ? $this->authorisation_source = \GoCardlessSDK\Enums\AuthorisationSourceEnum::from($value) : parent::assignMember($name, $value),
             'payer_ip_address' => $value === null || is_string($value) ? $this->payer_ip_address = $value : parent::assignMember($name, $value),
             'reference' => $value === null || is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'scheme' => $value === null || is_string($value) ? $this->scheme = $value : parent::assignMember($name, $value),

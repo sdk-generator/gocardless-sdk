@@ -24,8 +24,8 @@ final class ActionsPaymentDTO extends \SDKGenerator\Runtime\DTO
      *
      */
     public ?string $description;
-    public \GoCardlessSDK\Enums\BillingRequest\FundsSettlement $funds_settlement;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \GoCardlessSDK\Enums\FundsSettlementEnum $funds_settlement;
+    public \stdClass $metadata;
     /**
      * A custom payment reference defined by the merchant. It is only available for payments on the PayTo scheme or payments using the Direct Funds settlement model on the Faster Payments scheme.
      *
@@ -50,7 +50,7 @@ final class ActionsPaymentDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'funds_settlement' => is_string($value) ? $this->funds_settlement = \GoCardlessSDK\Enums\BillingRequest\FundsSettlement::from($value) : parent::assignMember($name, $value),
+            'funds_settlement' => is_string($value) ? $this->funds_settlement = \GoCardlessSDK\Enums\FundsSettlementEnum::from($value) : parent::assignMember($name, $value),
             'reference' => $value === null || is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'retry_if_possible' => is_bool($value) ? $this->retry_if_possible = $value : parent::assignMember($name, $value),
             'scheme' => $value === null || is_string($value) ? $this->scheme = $value : parent::assignMember($name, $value),

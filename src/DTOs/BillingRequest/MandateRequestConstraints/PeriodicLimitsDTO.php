@@ -24,7 +24,7 @@ final class PeriodicLimitsDTO extends \SDKGenerator\Runtime\DTO
      * _Note:_ Has no effect when period is `flexible`.
      *
      */
-    public \GoCardlessSDK\Enums\BillingRequest\MandateRequestConstraints\PeriodicLimitsItem\AlignmentEnum $alignment;
+    public \GoCardlessSDK\Enums\AlignmentEnum $alignment;
     /**
      * The maximum number of payments that can be collected in this periodic limit.
      *
@@ -46,15 +46,15 @@ final class PeriodicLimitsDTO extends \SDKGenerator\Runtime\DTO
      * defaults to flexible.
      *
      */
-    public \GoCardlessSDK\Enums\BillingRequest\MandateRequestConstraints\PeriodicLimitsItem\PeriodEnum $period;
+    public \GoCardlessSDK\Enums\PeriodEnum $period;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'alignment' => is_string($value) ? $this->alignment = \GoCardlessSDK\Enums\BillingRequest\MandateRequestConstraints\PeriodicLimitsItem\AlignmentEnum::from($value) : parent::assignMember($name, $value),
+            'alignment' => is_string($value) ? $this->alignment = \GoCardlessSDK\Enums\AlignmentEnum::from($value) : parent::assignMember($name, $value),
             'max_payments' => $value === null || is_int($value) ? $this->max_payments = $value : parent::assignMember($name, $value),
             'max_total_amount' => $value === null || is_int($value) ? $this->max_total_amount = $value : parent::assignMember($name, $value),
-            'period' => is_string($value) ? $this->period = \GoCardlessSDK\Enums\BillingRequest\MandateRequestConstraints\PeriodicLimitsItem\PeriodEnum::from($value) : parent::assignMember($name, $value),
+            'period' => is_string($value) ? $this->period = \GoCardlessSDK\Enums\PeriodEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

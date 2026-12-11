@@ -6,7 +6,7 @@ namespace GoCardlessSDK\DTOs\BillingRequests\CreateWithActions\Post\BillingReque
 
 final class ActionsMandateDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\Enums\BillingRequest\AuthorisationSource $authorisation_source;
+    public \GoCardlessSDK\Enums\AuthorisationSourceEnum $authorisation_source;
     public \GoCardlessSDK\DTOs\BillingRequest\MandateRequestConstraints $constraints;
     /**
      * [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217#Active_codes) currency code.
@@ -17,8 +17,8 @@ final class ActionsMandateDTO extends \SDKGenerator\Runtime\DTO
      *
      */
     public ?string $description;
-    public \GoCardlessSDK\Enums\BillingRequest\FundsSettlement $funds_settlement;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \GoCardlessSDK\Enums\FundsSettlementEnum $funds_settlement;
+    public \stdClass $metadata;
     /**
      * Unique reference. Different schemes have different length and [character set](https://docs.gocardless.com/docs/api-reference/character-sets) requirements. GoCardless will generate a unique reference satisfying the different scheme requirements if this field is left blank.
      */
@@ -31,20 +31,20 @@ final class ActionsMandateDTO extends \SDKGenerator\Runtime\DTO
      * If true, this billing request would be used to set up a mandate solely for moving (or sweeping) money from one account owned by the payer to another account that the payer also owns. This is required for Faster Payments
      */
     public bool $sweeping;
-    public \GoCardlessSDK\Enums\BillingRequest\MandateRequestVerify $verify;
+    public \GoCardlessSDK\Enums\MandateRequestVerifyEnum $verify;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'authorisation_source' => is_string($value) ? $this->authorisation_source = \GoCardlessSDK\Enums\BillingRequest\AuthorisationSource::from($value) : parent::assignMember($name, $value),
+            'authorisation_source' => is_string($value) ? $this->authorisation_source = \GoCardlessSDK\Enums\AuthorisationSourceEnum::from($value) : parent::assignMember($name, $value),
             'constraints' => $value instanceof \stdClass ? $this->constraints = new \GoCardlessSDK\DTOs\BillingRequest\MandateRequestConstraints($value) : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'funds_settlement' => is_string($value) ? $this->funds_settlement = \GoCardlessSDK\Enums\BillingRequest\FundsSettlement::from($value) : parent::assignMember($name, $value),
+            'funds_settlement' => is_string($value) ? $this->funds_settlement = \GoCardlessSDK\Enums\FundsSettlementEnum::from($value) : parent::assignMember($name, $value),
             'reference' => $value === null || is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'scheme' => $value === null || is_string($value) ? $this->scheme = $value : parent::assignMember($name, $value),
             'sweeping' => is_bool($value) ? $this->sweeping = $value : parent::assignMember($name, $value),
-            'verify' => is_string($value) ? $this->verify = \GoCardlessSDK\Enums\BillingRequest\MandateRequestVerify::from($value) : parent::assignMember($name, $value),
+            'verify' => is_string($value) ? $this->verify = \GoCardlessSDK\Enums\MandateRequestVerifyEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -6,7 +6,7 @@ namespace GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\ConfirmP
 
 final class BillingRequestsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * This attribute can be set to true if the payer has indicated that multiple signatures are required for the mandate. As long as every other Billing Request actions have been completed, the payer will receive an email notification containing instructions on how to complete the additional signature. The dual signature flow can only be completed using GoCardless branded pages.
      */

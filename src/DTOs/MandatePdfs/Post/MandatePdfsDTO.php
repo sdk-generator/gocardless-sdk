@@ -35,7 +35,7 @@ final class MandatePdfsDTO extends \SDKGenerator\Runtime\DTO
      * Bank account number - see [local details](https://docs.gocardless.com/docs/api-reference/local-bank-details) for more information. Alternatively you can provide an `iban`.
      */
     public ?string $account_number;
-    public \GoCardlessSDK\Enums\Mandate\PdfAccountType $account_type;
+    public \GoCardlessSDK\Enums\BankAccountAccountTypeEnum $account_type;
     /**
      * The first line of the customer's address.
      */
@@ -149,7 +149,7 @@ final class MandatePdfsDTO extends \SDKGenerator\Runtime\DTO
      */
     public ?string $signature_date;
     public \GoCardlessSDK\DTOs\Mandate\OneOfPdfSubscriptionAmount $subscription_amount;
-    public \GoCardlessSDK\Enums\Mandate\PdfSubscriptionFrequency $subscription_frequency;
+    public \GoCardlessSDK\Enums\PdfSubscriptionFrequencyEnum $subscription_frequency;
     /**
      * For Swedish customers only. The civic/company number (personnummer, samordningsnummer, or organisationsnummer) of the customer. Should only be supplied for Autogiro mandates.
      */
@@ -160,7 +160,7 @@ final class MandatePdfsDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'account_holder_name' => $value === null || is_string($value) ? $this->account_holder_name = $value : parent::assignMember($name, $value),
             'account_number' => $value === null || is_string($value) ? $this->account_number = $value : parent::assignMember($name, $value),
-            'account_type' => is_string($value) ? $this->account_type = \GoCardlessSDK\Enums\Mandate\PdfAccountType::from($value) : parent::assignMember($name, $value),
+            'account_type' => is_string($value) ? $this->account_type = \GoCardlessSDK\Enums\BankAccountAccountTypeEnum::from($value) : parent::assignMember($name, $value),
             'address_line1' => $value === null || is_string($value) ? $this->address_line1 = $value : parent::assignMember($name, $value),
             'address_line2' => $value === null || is_string($value) ? $this->address_line2 = $value : parent::assignMember($name, $value),
             'address_line3' => $value === null || is_string($value) ? $this->address_line3 = $value : parent::assignMember($name, $value),
@@ -181,7 +181,7 @@ final class MandatePdfsDTO extends \SDKGenerator\Runtime\DTO
             'region' => $value === null || is_string($value) ? $this->region = $value : parent::assignMember($name, $value),
             'scheme' => $value === null || is_string($value) ? $this->scheme = $value : parent::assignMember($name, $value),
             'signature_date' => $value === null || is_string($value) ? $this->signature_date = $value : parent::assignMember($name, $value),
-            'subscription_frequency' => is_string($value) ? $this->subscription_frequency = \GoCardlessSDK\Enums\Mandate\PdfSubscriptionFrequency::from($value) : parent::assignMember($name, $value),
+            'subscription_frequency' => is_string($value) ? $this->subscription_frequency = \GoCardlessSDK\Enums\PdfSubscriptionFrequencyEnum::from($value) : parent::assignMember($name, $value),
             'swedish_identity_number' => $value === null || is_string($value) ? $this->swedish_identity_number = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

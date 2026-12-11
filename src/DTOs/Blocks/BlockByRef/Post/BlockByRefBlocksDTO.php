@@ -18,8 +18,8 @@ final class BlockByRefBlocksDTO extends \SDKGenerator\Runtime\DTO
      * fraud.
      */
     public ?string $reason_description;
-    public \GoCardlessSDK\Enums\Block\ReasonType $reason_type;
-    public \GoCardlessSDK\Enums\Block\ReferenceType $reference_type;
+    public \GoCardlessSDK\Enums\ReasonTypeEnum $reason_type;
+    public \GoCardlessSDK\Enums\ReferenceTypeEnum $reference_type;
     /**
      * This field is a reference to the entity you wish to block based on its emails
      * and bank accounts. This may be the ID of a customer or a mandate. This means in
@@ -33,8 +33,8 @@ final class BlockByRefBlocksDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'active' => $value === null || is_bool($value) ? $this->active = $value : parent::assignMember($name, $value),
             'reason_description' => $value === null || is_string($value) ? $this->reason_description = $value : parent::assignMember($name, $value),
-            'reason_type' => is_string($value) ? $this->reason_type = \GoCardlessSDK\Enums\Block\ReasonType::from($value) : parent::assignMember($name, $value),
-            'reference_type' => is_string($value) ? $this->reference_type = \GoCardlessSDK\Enums\Block\ReferenceType::from($value) : parent::assignMember($name, $value),
+            'reason_type' => is_string($value) ? $this->reason_type = \GoCardlessSDK\Enums\ReasonTypeEnum::from($value) : parent::assignMember($name, $value),
+            'reference_type' => is_string($value) ? $this->reference_type = \GoCardlessSDK\Enums\ReferenceTypeEnum::from($value) : parent::assignMember($name, $value),
             'reference_value' => is_string($value) ? $this->reference_value = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
