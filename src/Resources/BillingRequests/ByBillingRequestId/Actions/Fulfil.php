@@ -14,13 +14,6 @@ final class Fulfil extends \GoCardlessSDK\Client
                 'bearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\GoCardlessSDK\\Responses\\Errors\\Status400Response',
-            401 => '\\GoCardlessSDK\\Responses\\Errors\\Status401Response',
-            404 => '\\GoCardlessSDK\\Responses\\Errors\\Status404Response',
-            422 => '\\GoCardlessSDK\\Responses\\Errors\\Status422Response',
-            500 => '\\GoCardlessSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\GoCardlessSDK\\Responses\\Errors\\Status400Response',

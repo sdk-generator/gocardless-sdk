@@ -40,8 +40,8 @@ final class Institution extends \SDKGenerator\Runtime\DTO
     /**
      * The roles assigned to this institution, representing the open banking features it supports.
      */
-    public \GoCardlessSDK\Collections\StringCollection $roles;
-    public \GoCardlessSDK\Enums\Institution\Status $status;
+    public \TypedArray\StringArray $roles;
+    public \GoCardlessSDK\Enums\Status\InstitutionEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -52,8 +52,8 @@ final class Institution extends \SDKGenerator\Runtime\DTO
             'limits' => $value instanceof \stdClass ? $this->limits = new \GoCardlessSDK\DTOs\Institution\Limits($value) : parent::assignMember($name, $value),
             'logo_url' => is_string($value) ? $this->logo_url = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'roles' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->roles = new \GoCardlessSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Institution\Status::from($value) : parent::assignMember($name, $value),
+            'roles' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->roles = $list : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Status\InstitutionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

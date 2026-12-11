@@ -29,7 +29,7 @@ final class BankAccount extends \SDKGenerator\Runtime\DTO
      * Example: "00"
      */
     public ?string $account_number_suffix;
-    public \GoCardlessSDK\Enums\Customer\BankAccountAccountType $account_type;
+    public \GoCardlessSDK\Enums\BankAccountAccountTypeEnum $account_type;
     /**
      * Bank code - see [local details](https://docs.gocardless.com/docs/api-reference/local-bank-details) for more information. Alternatively you can provide an `iban`.
      */
@@ -54,7 +54,7 @@ final class BankAccount extends \SDKGenerator\Runtime\DTO
      * International Bank Account Number. Alternatively you can provide [local details](https://docs.gocardless.com/docs/api-reference/local-bank-details). IBANs are not accepted for Swedish bank accounts denominated in SEK - you must supply [local details](https://docs.gocardless.com/docs/api-reference/local-bank-details#sweden).
      */
     public ?string $iban;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -63,7 +63,7 @@ final class BankAccount extends \SDKGenerator\Runtime\DTO
             'account_number' => $value === null || is_string($value) ? $this->account_number = $value : parent::assignMember($name, $value),
             'account_number_ending' => $value === null || is_string($value) ? $this->account_number_ending = $value : parent::assignMember($name, $value),
             'account_number_suffix' => $value === null || is_string($value) ? $this->account_number_suffix = $value : parent::assignMember($name, $value),
-            'account_type' => is_string($value) ? $this->account_type = \GoCardlessSDK\Enums\Customer\BankAccountAccountType::from($value) : parent::assignMember($name, $value),
+            'account_type' => is_string($value) ? $this->account_type = \GoCardlessSDK\Enums\BankAccountAccountTypeEnum::from($value) : parent::assignMember($name, $value),
             'bank_code' => $value === null || is_string($value) ? $this->bank_code = $value : parent::assignMember($name, $value),
             'bank_name' => $value === null || is_string($value) ? $this->bank_name = $value : parent::assignMember($name, $value),
             'branch_code' => $value === null || is_string($value) ? $this->branch_code = $value : parent::assignMember($name, $value),

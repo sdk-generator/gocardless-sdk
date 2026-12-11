@@ -6,17 +6,7 @@ namespace GoCardlessSDK\Params\Query\Refunds;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'after' => 'after',
-            'before' => 'before',
-            'created_at' => 'created_at',
-            'limit' => 'limit',
-            'mandate' => 'mandate',
-            'payment' => 'payment',
-            'refund_type' => 'refund_type',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'created_at' => 'deepObject',
@@ -28,9 +18,9 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public int|string|null $limit;
     public ?string $mandate;
     public ?string $payment;
-    public ?\GoCardlessSDK\Enums\Refund\RefundType $refund_type;
+    public ?\GoCardlessSDK\Enums\RefundTypeEnum $refund_type;
 
-    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $after = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $before = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\DTOs\Refunds\Get\Query\CreatedAtDTO|null|\SDKGenerator\Runtime\Omitted $created_at = \SDKGenerator\Runtime\Omitted::Value, int|string|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $mandate = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $payment = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\Refund\RefundType|null|\SDKGenerator\Runtime\Omitted $refund_type = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $after = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $before = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\DTOs\Refunds\Get\Query\CreatedAtDTO|null|\SDKGenerator\Runtime\Omitted $created_at = \SDKGenerator\Runtime\Omitted::Value, int|string|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $mandate = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $payment = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\RefundTypeEnum|null|\SDKGenerator\Runtime\Omitted $refund_type = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($after !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->after = $after;

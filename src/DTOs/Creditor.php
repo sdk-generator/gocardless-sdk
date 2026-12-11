@@ -54,12 +54,12 @@ final class Creditor extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $created_at;
-    public \GoCardlessSDK\Enums\Creditor\CreditorType $creditor_type;
+    public \GoCardlessSDK\Enums\CreditorTypeEnum $creditor_type;
     /**
      * Boolean value indicating whether creditor has the [Custom Payment Pages](https://hub.gocardless.com/s/article/Custom-payment-pages) functionality enabled.
      */
     public bool $custom_payment_pages_enabled;
-    public \GoCardlessSDK\Enums\Creditor\FxPayoutCurrency $fx_payout_currency;
+    public \GoCardlessSDK\Enums\Currency\BalanceEnum $fx_payout_currency;
     /**
      * Unique identifier, beginning with "CR".
      */
@@ -94,8 +94,8 @@ final class Creditor extends \SDKGenerator\Runtime\DTO
      *
      * The support address, `phone_number` and `email` fields are for customers to contact the merchant for support purposes. They must be displayed on the payment page, please see our [compliance requirements](https://docs.gocardless.com/docs/api-reference/compliance-requirements) for more details.
      */
-    public \GoCardlessSDK\Collections\Creditor\SchemeIdentifiersCollection $scheme_identifiers;
-    public \GoCardlessSDK\Enums\Creditor\VerificationStatus $verification_status;
+    public \GoCardlessSDK\Collections\Creditor\SchemeIdentifiersArray $scheme_identifiers;
+    public \GoCardlessSDK\Enums\VerificationStatusEnum $verification_status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -108,9 +108,9 @@ final class Creditor extends \SDKGenerator\Runtime\DTO
             'city' => $value === null || is_string($value) ? $this->city = $value : parent::assignMember($name, $value),
             'country_code' => $value === null || is_string($value) ? $this->country_code = $value : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
-            'creditor_type' => is_string($value) ? $this->creditor_type = \GoCardlessSDK\Enums\Creditor\CreditorType::from($value) : parent::assignMember($name, $value),
+            'creditor_type' => is_string($value) ? $this->creditor_type = \GoCardlessSDK\Enums\CreditorTypeEnum::from($value) : parent::assignMember($name, $value),
             'custom_payment_pages_enabled' => is_bool($value) ? $this->custom_payment_pages_enabled = $value : parent::assignMember($name, $value),
-            'fx_payout_currency' => is_string($value) ? $this->fx_payout_currency = \GoCardlessSDK\Enums\Creditor\FxPayoutCurrency::from($value) : parent::assignMember($name, $value),
+            'fx_payout_currency' => is_string($value) ? $this->fx_payout_currency = \GoCardlessSDK\Enums\Currency\BalanceEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\Creditor\Links($value) : parent::assignMember($name, $value),
             'logo_url' => $value === null || is_string($value) ? $this->logo_url = $value : parent::assignMember($name, $value),
@@ -119,7 +119,7 @@ final class Creditor extends \SDKGenerator\Runtime\DTO
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'postal_code' => $value === null || is_string($value) ? $this->postal_code = $value : parent::assignMember($name, $value),
             'region' => $value === null || is_string($value) ? $this->region = $value : parent::assignMember($name, $value),
-            'verification_status' => is_string($value) ? $this->verification_status = \GoCardlessSDK\Enums\Creditor\VerificationStatus::from($value) : parent::assignMember($name, $value),
+            'verification_status' => is_string($value) ? $this->verification_status = \GoCardlessSDK\Enums\VerificationStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

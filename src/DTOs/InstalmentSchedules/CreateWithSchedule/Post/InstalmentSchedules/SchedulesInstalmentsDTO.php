@@ -23,7 +23,7 @@ final class SchedulesInstalmentsDTO extends \SDKGenerator\Runtime\DTO
      * currency (e.g. pence in GBP, cents in EUR).
      *
      */
-    public \GoCardlessSDK\Collections\BillingRequest\InstalmentsWithScheduleStringable\AmountsCollection $amounts;
+    public \GoCardlessSDK\Collections\Payment\AnyOfAmountStringableArray $amounts;
     /**
      * Number of `interval_units` between charge dates. Must be greater than or
      * equal to `1`.
@@ -31,7 +31,7 @@ final class SchedulesInstalmentsDTO extends \SDKGenerator\Runtime\DTO
      * Example: 1
      */
     public int $interval;
-    public \GoCardlessSDK\Enums\Subscription\IntervalUnit $interval_unit;
+    public \GoCardlessSDK\Enums\PdfSubscriptionFrequencyEnum $interval_unit;
     /**
      * The date on which the first payment should be charged. Must be on or after the [mandate](https://docs.gocardless.com/docs/api-reference/mandate)'s `next_possible_charge_date`. When left blank and `month` or `day_of_month` are provided, this will be set to the date of the first payment. If created without `month` or `day_of_month` this will be set as the mandate's `next_possible_charge_date`
      * Format: date
@@ -42,7 +42,7 @@ final class SchedulesInstalmentsDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'interval' => is_int($value) ? $this->interval = $value : parent::assignMember($name, $value),
-            'interval_unit' => is_string($value) ? $this->interval_unit = \GoCardlessSDK\Enums\Subscription\IntervalUnit::from($value) : parent::assignMember($name, $value),
+            'interval_unit' => is_string($value) ? $this->interval_unit = \GoCardlessSDK\Enums\PdfSubscriptionFrequencyEnum::from($value) : parent::assignMember($name, $value),
             'start_date' => $value === null || is_string($value) ? $this->start_date = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

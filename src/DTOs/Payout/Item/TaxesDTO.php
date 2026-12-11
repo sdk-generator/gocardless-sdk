@@ -15,7 +15,7 @@ final class TaxesDTO extends \SDKGenerator\Runtime\DTO
      * [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217#Active_codes) currency code. Currently "AUD", "CAD", "DKK", "EUR", "GBP", "NZD", "SEK" and "USD" are supported.
      * Example: "EUR"
      */
-    public \GoCardlessSDK\Enums\Payout\Item\TaxesItem\CurrencyEnum $currency;
+    public \GoCardlessSDK\Enums\Currency\BalanceEnum $currency;
     /**
      * The amount of tax to be paid out to the tax authorities in fractional currency; the lowest denomination for the currency (e.g. pence in GBP, cents in EUR), to one decimal place.
      *
@@ -46,7 +46,7 @@ final class TaxesDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'amount' => is_string($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Payout\Item\TaxesItem\CurrencyEnum::from($value) : parent::assignMember($name, $value),
+            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Currency\BalanceEnum::from($value) : parent::assignMember($name, $value),
             'destination_amount' => $value === null || is_string($value) ? $this->destination_amount = $value : parent::assignMember($name, $value),
             'destination_currency' => is_string($value) ? $this->destination_currency = $value : parent::assignMember($name, $value),
             'exchange_rate' => $value === null || is_string($value) ? $this->exchange_rate = $value : parent::assignMember($name, $value),

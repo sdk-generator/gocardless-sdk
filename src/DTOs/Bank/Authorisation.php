@@ -24,7 +24,7 @@ final class Authorisation extends \SDKGenerator\Runtime\DTO
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \GoCardlessSDK\Enums\Bank\AuthorisationAuthorisationType $authorisation_type;
+    public \GoCardlessSDK\Enums\AuthorisationAuthorisationTypeEnum $authorisation_type;
     /**
      * Fixed [timestamp](https://docs.gocardless.com/docs/api-reference/data-conventions#dates-and-times), recording when the user has been authorised.
      * Format: date-time
@@ -78,7 +78,7 @@ final class Authorisation extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'authorisation_type' => is_string($value) ? $this->authorisation_type = \GoCardlessSDK\Enums\Bank\AuthorisationAuthorisationType::from($value) : parent::assignMember($name, $value),
+            'authorisation_type' => is_string($value) ? $this->authorisation_type = \GoCardlessSDK\Enums\AuthorisationAuthorisationTypeEnum::from($value) : parent::assignMember($name, $value),
             'authorised_at' => $value === null || is_string($value) ? $this->authorised_at = $value : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
             'expires_at' => is_string($value) ? $this->expires_at = $value : parent::assignMember($name, $value),

@@ -63,7 +63,7 @@ final class Payment extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $created_at;
-    public \GoCardlessSDK\Enums\Payment\Currency $currency;
+    public \GoCardlessSDK\Enums\Currency\BalanceEnum $currency;
     /**
      * A human-readable description of the payment. This will be included in the notification email GoCardless sends to your customer if your organisation does not send its own notifications (see [compliance requirements](https://docs.gocardless.com/docs/api-reference/compliance-requirements)).
      */
@@ -81,7 +81,7 @@ final class Payment extends \SDKGenerator\Runtime\DTO
      */
     public string $id;
     public \GoCardlessSDK\DTOs\Payment\Links $links;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * An optional reference that will appear on your customer's bank statement. The character limit for this reference is dependent on the scheme.<br /> <strong>ACH</strong> - 10 characters<br /> <strong>Autogiro</strong> - 11 characters<br /> <strong>Bacs</strong> - 10 characters<br /> <strong>BECS</strong> - 30 characters<br /> <strong>BECS NZ</strong> - 12 characters<br /> <strong>Betalingsservice</strong> - 30 characters<br /> <strong>Faster Payments</strong> - 18 characters<br /> <strong>PAD</strong> - scheme doesn't offer references<br /> <strong>PayTo</strong> - 18 characters<br /> <strong>SEPA</strong> - 140 characters<br /> Note that this reference must be unique (for each merchant) for the BECS scheme as it is a scheme requirement. <p class='restricted-notice'><strong>Restricted</strong>: You can only specify a payment reference for Bacs payments (that is, when collecting from the UK) if you're on the <a href='https://gocardless.com/pricing'>GoCardless Plus, Pro or Enterprise packages</a>.</p> <p class='restricted-notice'><strong>Restricted</strong>: You can not specify a payment reference for Faster Payments.</p>
      */
@@ -94,7 +94,7 @@ final class Payment extends \SDKGenerator\Runtime\DTO
      * A bank payment scheme. Currently "ach", "autogiro", "bacs", "becs", "becs_nz", "betalingsservice", "faster_payments", "pad", "pay_to", "sepa_core", "sepa_credit_transfer" and "sepa_instant_credit_transfer" are supported.
      */
     public ?string $scheme;
-    public \GoCardlessSDK\Enums\Payment\Status $status;
+    public \GoCardlessSDK\Enums\Status\PaymentEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -104,7 +104,7 @@ final class Payment extends \SDKGenerator\Runtime\DTO
             'app_fee' => $value === null || is_int($value) ? $this->app_fee = $value : parent::assignMember($name, $value),
             'charge_date' => $value === null || is_string($value) ? $this->charge_date = $value : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Payment\Currency::from($value) : parent::assignMember($name, $value),
+            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Currency\BalanceEnum::from($value) : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'faster_ach' => $value === null || is_bool($value) ? $this->faster_ach = $value : parent::assignMember($name, $value),
             'fx' => $value instanceof \stdClass ? $this->fx = new \GoCardlessSDK\DTOs\Payment\Fx($value) : parent::assignMember($name, $value),
@@ -113,7 +113,7 @@ final class Payment extends \SDKGenerator\Runtime\DTO
             'reference' => $value === null || is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'retry_if_possible' => is_bool($value) ? $this->retry_if_possible = $value : parent::assignMember($name, $value),
             'scheme' => $value === null || is_string($value) ? $this->scheme = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Payment\Status::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Status\PaymentEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

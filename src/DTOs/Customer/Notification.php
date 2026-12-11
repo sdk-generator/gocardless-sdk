@@ -24,7 +24,7 @@ final class Notification extends \SDKGenerator\Runtime\DTO
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \GoCardlessSDK\Enums\Customer\NotificationActionTaken $action_taken;
+    public \GoCardlessSDK\Enums\NotificationActionTakenEnum $action_taken;
     /**
      * Fixed [timestamp](https://docs.gocardless.com/docs/api-reference/data-conventions#dates-and-times), recording when this
      * action was taken.
@@ -40,17 +40,17 @@ final class Notification extends \SDKGenerator\Runtime\DTO
      */
     public string $id;
     public \GoCardlessSDK\DTOs\Customer\NotificationLinks $links;
-    public \GoCardlessSDK\Enums\Customer\NotificationType $type;
+    public \GoCardlessSDK\Enums\NotificationType\CustomerEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'action_taken' => is_string($value) ? $this->action_taken = \GoCardlessSDK\Enums\Customer\NotificationActionTaken::from($value) : parent::assignMember($name, $value),
+            'action_taken' => is_string($value) ? $this->action_taken = \GoCardlessSDK\Enums\NotificationActionTakenEnum::from($value) : parent::assignMember($name, $value),
             'action_taken_at' => $value === null || is_string($value) ? $this->action_taken_at = $value : parent::assignMember($name, $value),
             'action_taken_by' => $value === null || is_string($value) ? $this->action_taken_by = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\Customer\NotificationLinks($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \GoCardlessSDK\Enums\Customer\NotificationType::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \GoCardlessSDK\Enums\NotificationType\CustomerEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

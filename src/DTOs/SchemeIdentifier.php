@@ -65,7 +65,7 @@ final class SchemeIdentifier extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $created_at;
-    public \GoCardlessSDK\Enums\SchemeIdentifier\Currency $currency;
+    public \GoCardlessSDK\Enums\Currency\BalanceEnum $currency;
     /**
      * Scheme identifier's support email address.
      */
@@ -100,8 +100,8 @@ final class SchemeIdentifier extends \SDKGenerator\Runtime\DTO
      * The scheme identifier's support address region, county or department.
      */
     public ?string $region;
-    public \GoCardlessSDK\Enums\SchemeIdentifier\Scheme $scheme;
-    public \GoCardlessSDK\Enums\SchemeIdentifier\Status $status;
+    public \GoCardlessSDK\Enums\Scheme\SchemeIdentifierEnum $scheme;
+    public \GoCardlessSDK\Enums\Status\SchemeIdentifierEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -113,7 +113,7 @@ final class SchemeIdentifier extends \SDKGenerator\Runtime\DTO
             'city' => $value === null || is_string($value) ? $this->city = $value : parent::assignMember($name, $value),
             'country_code' => $value === null || is_string($value) ? $this->country_code = $value : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\SchemeIdentifier\Currency::from($value) : parent::assignMember($name, $value),
+            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Currency\BalanceEnum::from($value) : parent::assignMember($name, $value),
             'email' => $value === null || is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'minimum_advance_notice' => is_int($value) ? $this->minimum_advance_notice = $value : parent::assignMember($name, $value),
@@ -122,8 +122,8 @@ final class SchemeIdentifier extends \SDKGenerator\Runtime\DTO
             'postal_code' => $value === null || is_string($value) ? $this->postal_code = $value : parent::assignMember($name, $value),
             'reference' => $value === null || is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'region' => $value === null || is_string($value) ? $this->region = $value : parent::assignMember($name, $value),
-            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\SchemeIdentifier\Scheme::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\SchemeIdentifier\Status::from($value) : parent::assignMember($name, $value),
+            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\Scheme\SchemeIdentifierEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Status\SchemeIdentifierEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

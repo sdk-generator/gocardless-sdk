@@ -18,7 +18,7 @@ final class AccountInformationDTO extends \SDKGenerator\Runtime\DTO
     /**
      * List of scopes for the account information request
      */
-    public \GoCardlessSDK\Collections\BillingRequests\Post\BillingRequests\AccountInformationRequest\InformationScopesCollection $scopes;
+    public \GoCardlessSDK\Collections\ScopesEnumArray $scopes;
 
     protected function assignMember(string $name, mixed $value): void
     {

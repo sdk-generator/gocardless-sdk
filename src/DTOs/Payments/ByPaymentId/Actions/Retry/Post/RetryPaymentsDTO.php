@@ -11,7 +11,7 @@ final class RetryPaymentsDTO extends \SDKGenerator\Runtime\DTO
      * Format: date
      */
     public ?string $charge_date;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
 
     protected function assignMember(string $name, mixed $value): void
     {

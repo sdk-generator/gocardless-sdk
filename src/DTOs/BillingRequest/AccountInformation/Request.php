@@ -23,7 +23,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
     /**
      * List of scopes for the account information request
      */
-    public \GoCardlessSDK\Collections\BillingRequest\AccountInformation\Request\ScopesCollection $scopes;
+    public \GoCardlessSDK\Collections\ScopesEnumArray $scopes;
 
     protected function assignMember(string $name, mixed $value): void
     {

@@ -6,5 +6,5 @@ namespace GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\Fulfil\P
 
 final class BillingRequestsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
 }

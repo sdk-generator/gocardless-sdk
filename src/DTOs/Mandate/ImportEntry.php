@@ -51,7 +51,7 @@ final class ImportEntry extends \SDKGenerator\Runtime\DTO
      */
     public string $created_at;
     public \GoCardlessSDK\DTOs\Mandate\ImportEntryLinks $links;
-    public \GoCardlessSDK\DTOs\Mandate\ImportEntryProcessingErrors $processing_errors;
+    public \stdClass $processing_errors;
     /**
      * A unique identifier for this entry, which you can use (once the import has been
      * processed by GoCardless) to identify the records that have been created. Limited

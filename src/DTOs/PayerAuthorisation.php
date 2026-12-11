@@ -73,10 +73,10 @@ final class PayerAuthorisation extends \SDKGenerator\Runtime\DTO
     /**
      * An array of fields which are missing and is required to set up the mandate.
      */
-    public \GoCardlessSDK\Collections\PayerAuthorisation\IncompleteFieldsCollection $incomplete_fields;
+    public \GoCardlessSDK\Collections\PayerAuthorisation\IncompleteFieldArray $incomplete_fields;
     public \GoCardlessSDK\DTOs\PayerAuthorisation\Links $links;
     public \GoCardlessSDK\DTOs\PayerAuthorisation\Mandate $mandate;
-    public \GoCardlessSDK\Enums\PayerAuthorisation\Status $status;
+    public \GoCardlessSDK\Enums\Status\PayerAuthorisationEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -85,10 +85,10 @@ final class PayerAuthorisation extends \SDKGenerator\Runtime\DTO
             'created_at' => $value === null || is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
             'customer' => $value instanceof \stdClass ? $this->customer = new \GoCardlessSDK\DTOs\PayerAuthorisation\Customer($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'incomplete_fields' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->incomplete_fields = new \GoCardlessSDK\Collections\PayerAuthorisation\IncompleteFieldsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \GoCardlessSDK\DTOs\PayerAuthorisation\IncompleteField::class)) : parent::assignMember($name, $value),
+            'incomplete_fields' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->incomplete_fields = new \GoCardlessSDK\Collections\PayerAuthorisation\IncompleteFieldArray(\SDKGenerator\Runtime\Hydrator::models($value, \GoCardlessSDK\DTOs\PayerAuthorisation\IncompleteField::class)) : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\PayerAuthorisation\Links($value) : parent::assignMember($name, $value),
             'mandate' => $value instanceof \stdClass ? $this->mandate = new \GoCardlessSDK\DTOs\PayerAuthorisation\Mandate($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\PayerAuthorisation\Status::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Status\PayerAuthorisationEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

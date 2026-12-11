@@ -31,7 +31,7 @@ final class Webhook extends \SDKGenerator\Runtime\DTO
      * The body of the request sent to the webhook URL
      */
     public string $request_body;
-    public \GoCardlessSDK\DTOs\Webhook\RequestHeaders $request_headers;
+    public \stdClass $request_headers;
     /**
      * The body of the response from the webhook URL
      */
@@ -44,7 +44,7 @@ final class Webhook extends \SDKGenerator\Runtime\DTO
      * The response code from the webhook request
      */
     public ?int $response_code;
-    public \GoCardlessSDK\DTOs\Webhook\ResponseHeaders $response_headers;
+    public \stdClass $response_headers;
     /**
      * Boolean indicating the content of response headers was truncated
      */

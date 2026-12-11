@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace GoCardlessSDK\Enums\Type;
+
+/**
+ * Unique identifier for the action.
+ *
+ * Used by:
+ * - billing_request.ActionsItem.Type
+ */
+enum RequestActionsEnum: string
+{
+    case BankAuthorisation = 'bank_authorisation';
+    case ChooseCurrency = 'choose_currency';
+    case CollectAmount = 'collect_amount';
+    case CollectBankAccount = 'collect_bank_account';
+    case CollectCustomerDetails = 'collect_customer_details';
+    case ConfirmPayerDetails = 'confirm_payer_details';
+    case SelectInstitution = 'select_institution';
+}

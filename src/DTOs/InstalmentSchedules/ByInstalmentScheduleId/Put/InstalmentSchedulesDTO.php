@@ -6,5 +6,5 @@ namespace GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Put;
 
 final class InstalmentSchedulesDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
 }

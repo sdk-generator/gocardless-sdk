@@ -26,14 +26,14 @@ final class OutboundPaymentsDTO extends \SDKGenerator\Runtime\DTO
      */
     public string $execution_date;
     public \GoCardlessSDK\DTOs\OutboundPayments\Withdrawal\Post\OutboundPayments\PaymentsLinksDTO $links;
-    public \GoCardlessSDK\DTOs\OutboundPayment\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * An optional reference that will appear on your customer's bank statement.
      * The character limit for this reference is dependent on the scheme.<br />
      * <strong>Faster Payments</strong> - 18 characters, including: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 &-./"<br />
      */
     public string $reference;
-    public \GoCardlessSDK\Enums\OutboundPayment\Scheme $scheme;
+    public \GoCardlessSDK\Enums\Scheme\OutboundPaymentEnum $scheme;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -42,7 +42,7 @@ final class OutboundPaymentsDTO extends \SDKGenerator\Runtime\DTO
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'execution_date' => is_string($value) ? $this->execution_date = $value : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\OutboundPayment\Scheme::from($value) : parent::assignMember($name, $value),
+            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\Scheme\OutboundPaymentEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

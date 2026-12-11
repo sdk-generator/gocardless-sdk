@@ -9,21 +9,15 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'country_code',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'country_code' => 'country_code',
-            'ids' => 'ids',
-            'include_disabled' => 'include_disabled',
-            'search' => 'search',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $country_code;
     public ?string $ids;
-    public ?\GoCardlessSDK\Enums\Institution\IncludeDisabled $include_disabled;
+    public ?\GoCardlessSDK\Enums\IncludeDisabledEnum $include_disabled;
     public ?string $search;
 
-    public function __construct(string $country_code, string|null|\SDKGenerator\Runtime\Omitted $ids = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\Institution\IncludeDisabled|null|\SDKGenerator\Runtime\Omitted $include_disabled = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $search = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $country_code, string|null|\SDKGenerator\Runtime\Omitted $ids = \SDKGenerator\Runtime\Omitted::Value, \GoCardlessSDK\Enums\IncludeDisabledEnum|null|\SDKGenerator\Runtime\Omitted $include_disabled = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $search = \SDKGenerator\Runtime\Omitted::Value)
     {
         $this->country_code = $country_code;
         if ($ids !== \SDKGenerator\Runtime\Omitted::Value) {

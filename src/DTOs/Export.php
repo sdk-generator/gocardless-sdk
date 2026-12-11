@@ -31,7 +31,7 @@ final class Export extends \SDKGenerator\Runtime\DTO
      * Error message if the export encountered an error during processing.
      */
     public ?string $error_message;
-    public \GoCardlessSDK\Enums\Export\ExportType $export_type;
+    public \GoCardlessSDK\Enums\ExportTypeEnum $export_type;
     /**
      * Unique identifier, beginning with "EX".
      */
@@ -44,7 +44,7 @@ final class Export extends \SDKGenerator\Runtime\DTO
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'download_url' => $value === null || is_string($value) ? $this->download_url = $value : parent::assignMember($name, $value),
             'error_message' => $value === null || is_string($value) ? $this->error_message = $value : parent::assignMember($name, $value),
-            'export_type' => is_string($value) ? $this->export_type = \GoCardlessSDK\Enums\Export\ExportType::from($value) : parent::assignMember($name, $value),
+            'export_type' => is_string($value) ? $this->export_type = \GoCardlessSDK\Enums\ExportTypeEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

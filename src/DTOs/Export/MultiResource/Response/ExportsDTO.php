@@ -15,7 +15,7 @@ final class ExportsDTO extends \SDKGenerator\Runtime\DTO
      * The currency of the export (if applicable)
      */
     public string $currency;
-    public \GoCardlessSDK\Enums\Export\ExportType $export_type;
+    public \GoCardlessSDK\Enums\ExportTypeEnum $export_type;
     /**
      * Unique identifier, beginning with "EX".
      */
@@ -26,7 +26,7 @@ final class ExportsDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'export_type' => is_string($value) ? $this->export_type = \GoCardlessSDK\Enums\Export\ExportType::from($value) : parent::assignMember($name, $value),
+            'export_type' => is_string($value) ? $this->export_type = \GoCardlessSDK\Enums\ExportTypeEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

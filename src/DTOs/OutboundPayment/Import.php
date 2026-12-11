@@ -42,14 +42,14 @@ final class Import extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $created_at;
-    public \GoCardlessSDK\Enums\OutboundPayment\Currency $currency;
+    public \GoCardlessSDK\Enums\Currency\OutboundPaymentEnum $currency;
     public \GoCardlessSDK\DTOs\OutboundPayment\ImportEntryCounts $entry_counts;
     /**
      * Unique identifier, beginning with "IM".
      */
     public string $id;
     public \GoCardlessSDK\DTOs\OutboundPayment\ImportLinks $links;
-    public \GoCardlessSDK\Enums\OutboundPayment\ImportStatus $status;
+    public \GoCardlessSDK\Enums\ImportStatus\OutboundPaymentEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -57,11 +57,11 @@ final class Import extends \SDKGenerator\Runtime\DTO
             'amount_sum' => is_int($value) ? $this->amount_sum = $value : parent::assignMember($name, $value),
             'authorisation_url' => is_string($value) ? $this->authorisation_url = $value : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\OutboundPayment\Currency::from($value) : parent::assignMember($name, $value),
+            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Currency\OutboundPaymentEnum::from($value) : parent::assignMember($name, $value),
             'entry_counts' => $value instanceof \stdClass ? $this->entry_counts = new \GoCardlessSDK\DTOs\OutboundPayment\ImportEntryCounts($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\OutboundPayment\ImportLinks($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\OutboundPayment\ImportStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\ImportStatus\OutboundPaymentEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

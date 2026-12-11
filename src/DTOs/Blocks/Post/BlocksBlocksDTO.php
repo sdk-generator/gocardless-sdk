@@ -11,7 +11,7 @@ final class BlocksBlocksDTO extends \SDKGenerator\Runtime\DTO
      * if a mandate should be blocked.
      */
     public ?bool $active;
-    public \GoCardlessSDK\Enums\Block\BlockType $block_type;
+    public \GoCardlessSDK\Enums\BlockTypeEnum $block_type;
     /**
      * This field is required if the reason_type is other. It should be a description of
      * the reason for why you wish to block this payer and why it does not align with the
@@ -19,7 +19,7 @@ final class BlocksBlocksDTO extends \SDKGenerator\Runtime\DTO
      * fraud.
      */
     public ?string $reason_description;
-    public \GoCardlessSDK\Enums\Block\ReasonType $reason_type;
+    public \GoCardlessSDK\Enums\ReasonTypeEnum $reason_type;
     /**
      * This field is a reference to the value you wish to block. This may be the raw value
      * (in the case of emails or email domains) or the ID of the resource (in the case of
@@ -33,9 +33,9 @@ final class BlocksBlocksDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'active' => $value === null || is_bool($value) ? $this->active = $value : parent::assignMember($name, $value),
-            'block_type' => is_string($value) ? $this->block_type = \GoCardlessSDK\Enums\Block\BlockType::from($value) : parent::assignMember($name, $value),
+            'block_type' => is_string($value) ? $this->block_type = \GoCardlessSDK\Enums\BlockTypeEnum::from($value) : parent::assignMember($name, $value),
             'reason_description' => $value === null || is_string($value) ? $this->reason_description = $value : parent::assignMember($name, $value),
-            'reason_type' => is_string($value) ? $this->reason_type = \GoCardlessSDK\Enums\Block\ReasonType::from($value) : parent::assignMember($name, $value),
+            'reason_type' => is_string($value) ? $this->reason_type = \GoCardlessSDK\Enums\ReasonTypeEnum::from($value) : parent::assignMember($name, $value),
             'resource_reference' => is_string($value) ? $this->resource_reference = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

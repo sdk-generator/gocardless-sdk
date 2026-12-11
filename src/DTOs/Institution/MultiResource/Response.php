@@ -9,13 +9,13 @@ namespace GoCardlessSDK\DTOs\Institution\MultiResource;
  */
 final class Response extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\Collections\Institution\MultiResource\Response\InstitutionsCollection $institutions;
+    public \GoCardlessSDK\Collections\InstitutionArray $institutions;
     public \GoCardlessSDK\DTOs\Institution\PaginationMeta $meta;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'institutions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->institutions = new \GoCardlessSDK\Collections\Institution\MultiResource\Response\InstitutionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \GoCardlessSDK\DTOs\Institution::class)) : parent::assignMember($name, $value),
+            'institutions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->institutions = new \GoCardlessSDK\Collections\InstitutionArray(\SDKGenerator\Runtime\Hydrator::models($value, \GoCardlessSDK\DTOs\Institution::class)) : parent::assignMember($name, $value),
             'meta' => $value instanceof \stdClass ? $this->meta = new \GoCardlessSDK\DTOs\Institution\PaginationMeta($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

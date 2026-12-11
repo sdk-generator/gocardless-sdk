@@ -10,6 +10,6 @@ final class PaymentImportsDTO extends \SDKGenerator\Runtime\DTO
         'entry_items',
     ];
 
-    public \GoCardlessSDK\Collections\OutboundPaymentImports\Post\OutboundPaymentImports\EntryItemsCollection $entry_items;
+    public \GoCardlessSDK\Collections\OutboundPaymentImports\Post\OutboundPaymentImports\EntryItemsArray $entry_items;
     public \GoCardlessSDK\DTOs\OutboundPaymentImports\Post\OutboundPaymentImports\ImportsLinksDTO $links;
 }

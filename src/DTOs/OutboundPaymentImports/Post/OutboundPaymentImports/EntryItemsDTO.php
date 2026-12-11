@@ -32,7 +32,7 @@ final class EntryItemsDTO extends \SDKGenerator\Runtime\DTO
      * Amount, in the lowest denomination for the currency (e.g. pence in GBP, cents in EUR).
      */
     public int $amount;
-    public \GoCardlessSDK\DTOs\OutboundPayment\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * ID of the customer bank account which receives the outbound payment.
      */
@@ -43,7 +43,7 @@ final class EntryItemsDTO extends \SDKGenerator\Runtime\DTO
      * <strong>Faster Payments</strong> - 18 characters, including: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 &-./"<br />
      */
     public string $reference;
-    public \GoCardlessSDK\Enums\OutboundPayment\Scheme $scheme;
+    public \GoCardlessSDK\Enums\Scheme\OutboundPaymentEnum $scheme;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -51,7 +51,7 @@ final class EntryItemsDTO extends \SDKGenerator\Runtime\DTO
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'recipient_bank_account_id' => is_string($value) ? $this->recipient_bank_account_id = $value : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\OutboundPayment\Scheme::from($value) : parent::assignMember($name, $value),
+            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\Scheme\OutboundPaymentEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

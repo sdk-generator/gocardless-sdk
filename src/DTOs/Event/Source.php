@@ -19,13 +19,13 @@ final class Source extends \SDKGenerator\Runtime\DTO
     /**
      * The type of the event's source.
      */
-    public \GoCardlessSDK\Enums\Event\Source\TypeEnum $type;
+    public \GoCardlessSDK\Enums\Type\EventSourceEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \GoCardlessSDK\Enums\Event\Source\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \GoCardlessSDK\Enums\Type\EventSourceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

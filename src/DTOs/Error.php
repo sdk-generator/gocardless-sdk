@@ -17,7 +17,7 @@ final class Error extends \SDKGenerator\Runtime\DTO
 
     public int $code;
     public string $documentation_url;
-    public \GoCardlessSDK\Collections\Error\ErrorsCollection $errors;
+    public \GoCardlessSDK\Collections\Error\ErrorsArray $errors;
     public string $message;
     public string $request_id;
     public string $type;

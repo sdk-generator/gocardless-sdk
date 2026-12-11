@@ -11,7 +11,7 @@ namespace GoCardlessSDK\DTOs\PayerAuthorisation;
  */
 final class Mandate extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * For ACH customers only. Required for ACH customers. A string containing the IP address of the payer to whom the mandate belongs (i.e. as a result of their completion of a mandate setup flow in their browser).
      *
@@ -27,14 +27,14 @@ final class Mandate extends \SDKGenerator\Runtime\DTO
      * A bank payment scheme. Currently "ach", "autogiro", "bacs", "becs", "becs_nz", "betalingsservice", "faster_payments", "pad", "pay_to" and "sepa_core" are supported.
      * Example: "bacs"
      */
-    public ?\GoCardlessSDK\Enums\PayerAuthorisation\Mandate\SchemeEnum $scheme;
+    public ?\GoCardlessSDK\Enums\DetailsLookupSchemeEnum $scheme;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'payer_ip_address' => $value === null || is_string($value) ? $this->payer_ip_address = $value : parent::assignMember($name, $value),
             'reference' => $value === null || is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            'scheme' => $value === null || is_string($value) ? $this->scheme = $value === null ? null : \GoCardlessSDK\Enums\PayerAuthorisation\Mandate\SchemeEnum::from($value) : parent::assignMember($name, $value),
+            'scheme' => $value === null || is_string($value) ? $this->scheme = $value === null ? null : \GoCardlessSDK\Enums\DetailsLookupSchemeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -55,8 +55,8 @@ final class Import extends \SDKGenerator\Runtime\DTO
      */
     public string $id;
     public \GoCardlessSDK\DTOs\Mandate\ImportLinks $links;
-    public \GoCardlessSDK\Enums\Mandate\ImportScheme $scheme;
-    public \GoCardlessSDK\Enums\Mandate\ImportStatus $status;
+    public \GoCardlessSDK\Enums\DetailsLookupSchemeEnum $scheme;
+    public \GoCardlessSDK\Enums\ImportStatus\MandateEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -64,8 +64,8 @@ final class Import extends \SDKGenerator\Runtime\DTO
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\Mandate\ImportLinks($value) : parent::assignMember($name, $value),
-            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\Mandate\ImportScheme::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Mandate\ImportStatus::from($value) : parent::assignMember($name, $value),
+            'scheme' => is_string($value) ? $this->scheme = \GoCardlessSDK\Enums\DetailsLookupSchemeEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\ImportStatus\MandateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

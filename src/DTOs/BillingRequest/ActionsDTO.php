@@ -9,11 +9,11 @@ final class ActionsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * List of country codes supported for collecting bank account details, for the collect_bank_account action
      */
-    public \GoCardlessSDK\Collections\StringCollection $available_country_codes;
+    public \TypedArray\StringArray $available_country_codes;
     /**
      * List of currencies the current mandate supports
      */
-    public \GoCardlessSDK\Collections\StringCollection $available_currencies;
+    public \TypedArray\StringArray $available_currencies;
     /**
      * Describes the behaviour of bank authorisations, for the bank_authorisation action
      */
@@ -26,7 +26,7 @@ final class ActionsDTO extends \SDKGenerator\Runtime\DTO
      * Which other action types this action can complete.
      * Example: ["collect_bank_account"]
      */
-    public \GoCardlessSDK\Collections\StringCollection $completes_actions;
+    public \TypedArray\StringArray $completes_actions;
     /**
      * Describes whether we inferred the institution from the provided bank account details. One of:
      * - `not_needed`: we won't attempt to infer the institution as it is not needed. Either because it was manually selected or the billing request does not support this feature
@@ -36,7 +36,7 @@ final class ActionsDTO extends \SDKGenerator\Runtime\DTO
      *
      * Example: "pending"
      */
-    public \GoCardlessSDK\Enums\BillingRequest\ActionsItem\GuessStatusEnum $institution_guess_status;
+    public \GoCardlessSDK\Enums\InstitutionGuessStatusEnum $institution_guess_status;
     /**
      * Informs you whether the action is required to fulfil the billing request or not.
      * Example: true
@@ -46,29 +46,29 @@ final class ActionsDTO extends \SDKGenerator\Runtime\DTO
      * Requires completing these actions before this action can be completed.
      * Example: ["collect_bank_account"]
      */
-    public \GoCardlessSDK\Collections\StringCollection $requires_actions;
+    public \TypedArray\StringArray $requires_actions;
     /**
      * Status of the action
      * Example: "pending"
      */
-    public \GoCardlessSDK\Enums\BillingRequest\ActionsItem\StatusEnum $status;
+    public \GoCardlessSDK\Enums\AccountHolderVerificationStatusEnum $status;
     /**
      * Unique identifier for the action.
      * Example: "collect_bank_account"
      */
-    public \GoCardlessSDK\Enums\BillingRequest\ActionsItem\TypeEnum $type;
+    public \GoCardlessSDK\Enums\Type\RequestActionsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'available_country_codes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->available_country_codes = new \GoCardlessSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'available_currencies' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->available_currencies = new \GoCardlessSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'completes_actions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->completes_actions = new \GoCardlessSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'institution_guess_status' => is_string($value) ? $this->institution_guess_status = \GoCardlessSDK\Enums\BillingRequest\ActionsItem\GuessStatusEnum::from($value) : parent::assignMember($name, $value),
+            'available_country_codes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->available_country_codes = $list : parent::assignMember($name, $value),
+            'available_currencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->available_currencies = $list : parent::assignMember($name, $value),
+            'completes_actions' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->completes_actions = $list : parent::assignMember($name, $value),
+            'institution_guess_status' => is_string($value) ? $this->institution_guess_status = \GoCardlessSDK\Enums\InstitutionGuessStatusEnum::from($value) : parent::assignMember($name, $value),
             'required' => is_bool($value) ? $this->required = $value : parent::assignMember($name, $value),
-            'requires_actions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->requires_actions = new \GoCardlessSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\BillingRequest\ActionsItem\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \GoCardlessSDK\Enums\BillingRequest\ActionsItem\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'requires_actions' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->requires_actions = $list : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\AccountHolderVerificationStatusEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \GoCardlessSDK\Enums\Type\RequestActionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -96,10 +96,10 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
      * Number of `interval_units` between customer charge dates. Must be greater than or equal to `1`. Must result in at least one charge date per year. Defaults to `1`.
      */
     public int $interval;
-    public \GoCardlessSDK\Enums\Subscription\IntervalUnit $interval_unit;
+    public \GoCardlessSDK\Enums\PdfSubscriptionFrequencyEnum $interval_unit;
     public \GoCardlessSDK\DTOs\Subscription\Links $links;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
-    public \GoCardlessSDK\Enums\Subscription\Month $month;
+    public \stdClass $metadata;
+    public \GoCardlessSDK\Enums\MonthEnum $month;
     /**
      * Optional name for the subscription. This will be set as the description on each payment created. Must not exceed 255 characters.
      */
@@ -125,11 +125,11 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
      * Format: date
      */
     public ?string $start_date;
-    public \GoCardlessSDK\Enums\Subscription\Status $status;
+    public \GoCardlessSDK\Enums\Status\SubscriptionEnum $status;
     /**
      * Up to 10 upcoming payments with their amounts and charge dates.
      */
-    public \GoCardlessSDK\Collections\Subscription\UpcomingPaymentsCollection $upcoming_payments;
+    public \GoCardlessSDK\Collections\Subscription\UpcomingPaymentsArray $upcoming_payments;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -144,15 +144,15 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
             'end_date' => $value === null || is_string($value) ? $this->end_date = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'interval' => is_int($value) ? $this->interval = $value : parent::assignMember($name, $value),
-            'interval_unit' => is_string($value) ? $this->interval_unit = \GoCardlessSDK\Enums\Subscription\IntervalUnit::from($value) : parent::assignMember($name, $value),
+            'interval_unit' => is_string($value) ? $this->interval_unit = \GoCardlessSDK\Enums\PdfSubscriptionFrequencyEnum::from($value) : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\Subscription\Links($value) : parent::assignMember($name, $value),
-            'month' => is_string($value) ? $this->month = \GoCardlessSDK\Enums\Subscription\Month::from($value) : parent::assignMember($name, $value),
+            'month' => is_string($value) ? $this->month = \GoCardlessSDK\Enums\MonthEnum::from($value) : parent::assignMember($name, $value),
             'name' => $value === null || is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'parent_plan_paused' => is_bool($value) ? $this->parent_plan_paused = $value : parent::assignMember($name, $value),
             'payment_reference' => $value === null || is_string($value) ? $this->payment_reference = $value : parent::assignMember($name, $value),
             'retry_if_possible' => is_bool($value) ? $this->retry_if_possible = $value : parent::assignMember($name, $value),
             'start_date' => $value === null || is_string($value) ? $this->start_date = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Subscription\Status::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Status\SubscriptionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

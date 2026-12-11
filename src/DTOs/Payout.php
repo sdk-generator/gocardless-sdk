@@ -48,7 +48,7 @@ final class Payout extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $created_at;
-    public \GoCardlessSDK\Enums\Payout\Currency $currency;
+    public \GoCardlessSDK\Enums\Currency\BalanceEnum $currency;
     /**
      * Fees that have already been deducted from the payout amount in minor unit (e.g. pence in GBP, cents in EUR), inclusive of tax if applicable.
      * <br />
@@ -65,13 +65,13 @@ final class Payout extends \SDKGenerator\Runtime\DTO
      */
     public string $id;
     public \GoCardlessSDK\DTOs\Payout\Links $links;
-    public \GoCardlessSDK\DTOs\Payout\Metadata $metadata;
-    public \GoCardlessSDK\Enums\Payout\PayoutType $payout_type;
+    public \stdClass $metadata;
+    public \GoCardlessSDK\Enums\PayoutTypeEnum $payout_type;
     /**
      * Reference which appears on the creditor's bank statement.
      */
     public string $reference;
-    public \GoCardlessSDK\Enums\Payout\Status $status;
+    public \GoCardlessSDK\Enums\Status\PayoutEnum $status;
     /**
      * [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217#Active_codes) code for the currency in which tax is paid out to the tax authorities of your tax jurisdiction. Currently “EUR”, “GBP”, for French or British merchants, this will be `null` if tax is not applicable <em>beta</em>
      */
@@ -83,14 +83,14 @@ final class Payout extends \SDKGenerator\Runtime\DTO
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'arrival_date' => $value === null || is_string($value) ? $this->arrival_date = $value : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Payout\Currency::from($value) : parent::assignMember($name, $value),
+            'currency' => is_string($value) ? $this->currency = \GoCardlessSDK\Enums\Currency\BalanceEnum::from($value) : parent::assignMember($name, $value),
             'deducted_fees' => is_int($value) ? $this->deducted_fees = $value : parent::assignMember($name, $value),
             'fx' => $value instanceof \stdClass ? $this->fx = new \GoCardlessSDK\DTOs\Payout\Fx($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\Payout\Links($value) : parent::assignMember($name, $value),
-            'payout_type' => is_string($value) ? $this->payout_type = \GoCardlessSDK\Enums\Payout\PayoutType::from($value) : parent::assignMember($name, $value),
+            'payout_type' => is_string($value) ? $this->payout_type = \GoCardlessSDK\Enums\PayoutTypeEnum::from($value) : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Payout\Status::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Status\PayoutEnum::from($value) : parent::assignMember($name, $value),
             'tax_currency' => $value === null || is_string($value) ? $this->tax_currency = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -9,7 +9,7 @@ namespace GoCardlessSDK\DTOs\BillingRequest\MultiResource;
  */
 final class Response extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\Collections\BillingRequest\MultiResource\Response\BillingRequestsCollection $billing_requests;
+    public \GoCardlessSDK\Collections\BillingRequest\MultiResource\Response\BillingRequestsArray $billing_requests;
     public \GoCardlessSDK\DTOs\BillingRequest\PaginationMeta $meta;
 
     protected function assignMember(string $name, mixed $value): void

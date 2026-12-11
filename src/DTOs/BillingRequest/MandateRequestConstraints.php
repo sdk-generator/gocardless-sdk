@@ -38,7 +38,7 @@ final class MandateRequestConstraints extends \SDKGenerator\Runtime\DTO
      * PayTo.
      *
      */
-    public \GoCardlessSDK\Collections\BillingRequest\MandateRequestConstraints\PeriodicLimitsCollection $periodic_limits;
+    public \GoCardlessSDK\Collections\BillingRequest\MandateRequestConstraints\PeriodicLimitsArray $periodic_limits;
     /**
      * The date from which payments can be taken.
      *

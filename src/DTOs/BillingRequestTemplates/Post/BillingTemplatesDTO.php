@@ -20,13 +20,13 @@ final class BillingTemplatesDTO extends \SDKGenerator\Runtime\DTO
      *
      */
     public ?string $mandate_request_description;
-    public \GoCardlessSDK\DTOs\BillingRequest\TemplateMandateRequestMetadata $mandate_request_metadata;
+    public \stdClass $mandate_request_metadata;
     /**
      * A bank payment scheme. Currently "ach", "autogiro", "bacs", "becs", "becs_nz", "betalingsservice", "faster_payments", "pad", "pay_to" and "sepa_core" are supported. Optional for mandate only requests - if left blank, the payer will be able to select the currency/scheme to pay with from a list of your available schemes.
      */
     public ?string $mandate_request_scheme;
     public \GoCardlessSDK\DTOs\BillingRequest\OneOfTemplateMandateRequestVerify $mandate_request_verify;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * Name for the template. Provides a friendly human name for the template, as it is shown in the dashboard. Must not exceed 255 characters.
      */
@@ -46,7 +46,7 @@ final class BillingTemplatesDTO extends \SDKGenerator\Runtime\DTO
      *
      */
     public ?string $payment_request_description;
-    public \GoCardlessSDK\DTOs\BillingRequest\TemplatePaymentRequestMetadata $payment_request_metadata;
+    public \stdClass $payment_request_metadata;
     /**
      * (Optional) A scheme used for Open Banking payments. Currently `faster_payments` is supported in the UK (GBP) and `sepa_credit_transfer` and `sepa_instant_credit_transfer` are supported in supported Eurozone countries (EUR). For Eurozone countries, `sepa_credit_transfer` is used as the default. Please be aware that `sepa_instant_credit_transfer` may incur an additional fee for your customer.
      */

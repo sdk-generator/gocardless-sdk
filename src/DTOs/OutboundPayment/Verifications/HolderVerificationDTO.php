@@ -23,20 +23,20 @@ final class HolderVerificationDTO extends \SDKGenerator\Runtime\DTO
      * - `unable_to_match`: The verification could not be performed due to recipient bank issues or technical issues
      * Example: "partial_match"
      */
-    public \GoCardlessSDK\Enums\OutboundPayment\Verifications\RecipientBankAccountHolderVerification\ResultEnum $result;
+    public \GoCardlessSDK\Enums\AccountHolderVerificationResultEnum $result;
     /**
      * Type of the verification that has been performed
      * eg. [Confirmation of Payee](https://www.wearepay.uk/what-we-do/overlay-services/confirmation-of-payee/)
      * Example: "confirmation_of_payee"
      */
-    public \GoCardlessSDK\Enums\OutboundPayment\Verifications\RecipientBankAccountHolderVerification\TypeEnum $type;
+    public \GoCardlessSDK\Enums\AccountHolderVerificationTypeEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'actual_account_name' => $value === null || is_string($value) ? $this->actual_account_name = $value : parent::assignMember($name, $value),
-            'result' => is_string($value) ? $this->result = \GoCardlessSDK\Enums\OutboundPayment\Verifications\RecipientBankAccountHolderVerification\ResultEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \GoCardlessSDK\Enums\OutboundPayment\Verifications\RecipientBankAccountHolderVerification\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'result' => is_string($value) ? $this->result = \GoCardlessSDK\Enums\AccountHolderVerificationResultEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \GoCardlessSDK\Enums\AccountHolderVerificationTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

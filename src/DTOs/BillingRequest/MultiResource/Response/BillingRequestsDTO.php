@@ -19,9 +19,9 @@ final class BillingRequestsDTO extends \SDKGenerator\Runtime\DTO
     public \GoCardlessSDK\DTOs\BillingRequest\InstalmentSchedule\Request $instalment_schedule_request;
     public \GoCardlessSDK\DTOs\BillingRequest\Links $links;
     public \GoCardlessSDK\DTOs\BillingRequest\Mandate\Request $mandate_request;
-    public \GoCardlessSDK\DTOs\BillingRequest\NullableMetadata $metadata;
+    public \stdClass $metadata;
     public \GoCardlessSDK\DTOs\BillingRequest\Payment\Request $payment_request;
-    public \GoCardlessSDK\Enums\BillingRequest\Status $status;
+    public \GoCardlessSDK\Enums\Status\BillingRequestEnum $status;
     public \GoCardlessSDK\DTOs\BillingRequest\Subscription\Request $subscription_request;
 
     protected function assignMember(string $name, mixed $value): void
@@ -34,7 +34,7 @@ final class BillingRequestsDTO extends \SDKGenerator\Runtime\DTO
             'links' => $value instanceof \stdClass ? $this->links = new \GoCardlessSDK\DTOs\BillingRequest\Links($value) : parent::assignMember($name, $value),
             'mandate_request' => $value instanceof \stdClass ? $this->mandate_request = new \GoCardlessSDK\DTOs\BillingRequest\Mandate\Request($value) : parent::assignMember($name, $value),
             'payment_request' => $value instanceof \stdClass ? $this->payment_request = new \GoCardlessSDK\DTOs\BillingRequest\Payment\Request($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\BillingRequest\Status::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \GoCardlessSDK\Enums\Status\BillingRequestEnum::from($value) : parent::assignMember($name, $value),
             'subscription_request' => $value instanceof \stdClass ? $this->subscription_request = new \GoCardlessSDK\DTOs\BillingRequest\Subscription\Request($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

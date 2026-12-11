@@ -6,14 +6,7 @@ namespace GoCardlessSDK\Params\Query\TaxRates;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'after' => 'after',
-            'before' => 'before',
-            'jurisdiction' => 'jurisdiction',
-            'limit' => 'limit',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $after;
     public ?string $before;

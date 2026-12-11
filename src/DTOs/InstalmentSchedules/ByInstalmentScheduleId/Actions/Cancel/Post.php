@@ -6,5 +6,16 @@ namespace GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Actions\
 
 final class Post extends \SDKGenerator\Runtime\DTO
 {
-    public \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Actions\Cancel\Post\InstalmentSchedulesDTO $instalment_schedules;
+    protected const array VALIDATION = [
+        'instalment_schedules' => [
+            'maxProperties' => 0,
+        ],
+    ];
+
+    public \stdClass $instalment_schedules {
+        set {
+            $this->assigning('instalment_schedules', $value);
+            $this->instalment_schedules = $value;
+        }
+    }
 }

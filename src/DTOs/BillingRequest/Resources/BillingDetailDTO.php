@@ -130,7 +130,7 @@ final class BillingDetailDTO extends \SDKGenerator\Runtime\DTO
     /**
      * The schemes associated with this customer billing detail
      */
-    public \GoCardlessSDK\Collections\StringCollection $schemes;
+    public \TypedArray\StringArray $schemes;
     /**
      * For Swedish customers only. The civic/company number (personnummer, samordningsnummer, or organisationsnummer) of the customer. Must be supplied if the customer's bank account is denominated in Swedish krona (SEK). This field cannot be changed once it has been set.
      */
@@ -155,7 +155,7 @@ final class BillingDetailDTO extends \SDKGenerator\Runtime\DTO
             'ip_address' => $value === null || is_string($value) ? $this->ip_address = $value : parent::assignMember($name, $value),
             'postal_code' => $value === null || is_string($value) ? $this->postal_code = $value : parent::assignMember($name, $value),
             'region' => $value === null || is_string($value) ? $this->region = $value : parent::assignMember($name, $value),
-            'schemes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->schemes = new \GoCardlessSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'schemes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->schemes = $list : parent::assignMember($name, $value),
             'swedish_identity_number' => $value === null || is_string($value) ? $this->swedish_identity_number = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -29,10 +29,10 @@ final class Request extends \SDKGenerator\Runtime\DTO
     /**
      * An explicit array of instalment payments, each specifying at least an `amount` and `charge_date`. See [create (with dates)](https://docs.gocardless.com/docs/api-reference/instalment-schedule#create-with-schedule)
      */
-    public ?\GoCardlessSDK\Collections\BillingRequest\InstalmentSchedule\Request\WithDatesCollection $instalments_with_dates;
+    public ?\GoCardlessSDK\Collections\BillingRequest\InstalmentSchedule\Request\WithDatesArray $instalments_with_dates;
     public \GoCardlessSDK\DTOs\BillingRequest\InstalmentsWithSchedule $instalments_with_schedule;
     public \GoCardlessSDK\DTOs\BillingRequest\InstalmentScheduleRequestLinks $links;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * Name of the instalment schedule, up to 100 chars. This name will also be
      * copied to the payments of the instalment schedule if you use schedule-based creation.

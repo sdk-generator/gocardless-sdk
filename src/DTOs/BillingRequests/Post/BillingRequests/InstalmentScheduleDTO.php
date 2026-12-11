@@ -21,9 +21,9 @@ final class InstalmentScheduleDTO extends \SDKGenerator\Runtime\DTO
     /**
      * An explicit array of instalment payments, each specifying at least an `amount` and `charge_date`. See [create (with dates)](https://docs.gocardless.com/docs/api-reference/instalment-schedule#create-with-schedule)
      */
-    public ?\GoCardlessSDK\Collections\BillingRequests\Post\BillingRequests\InstalmentScheduleRequest\WithDatesCollection $instalments_with_dates;
+    public ?\GoCardlessSDK\Collections\BillingRequests\Post\BillingRequests\InstalmentScheduleRequest\WithDatesArray $instalments_with_dates;
     public \GoCardlessSDK\DTOs\BillingRequest\InstalmentsWithScheduleStringable $instalments_with_schedule;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
+    public \stdClass $metadata;
     /**
      * Name of the instalment schedule, up to 100 chars. This name will also be
      * copied to the payments of the instalment schedule if you use schedule-based creation.

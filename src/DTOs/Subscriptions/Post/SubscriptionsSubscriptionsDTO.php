@@ -31,10 +31,10 @@ final class SubscriptionsSubscriptionsDTO extends \SDKGenerator\Runtime\DTO
      */
     public ?string $end_date;
     public \GoCardlessSDK\DTOs\Subscription\AnyOfIntervalStringable $interval;
-    public \GoCardlessSDK\Enums\Subscription\IntervalUnit $interval_unit;
+    public \GoCardlessSDK\Enums\PdfSubscriptionFrequencyEnum $interval_unit;
     public \GoCardlessSDK\DTOs\Subscriptions\Post\Subscriptions\SubscriptionsLinksDTO $links;
-    public \GoCardlessSDK\DTOs\Customer\Metadata $metadata;
-    public \GoCardlessSDK\Enums\Subscription\Month $month;
+    public \stdClass $metadata;
+    public \GoCardlessSDK\Enums\MonthEnum $month;
     /**
      * Optional name for the subscription. This will be set as the description on each payment created. Must not exceed 255 characters.
      */
@@ -62,8 +62,8 @@ final class SubscriptionsSubscriptionsDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'end_date' => $value === null || is_string($value) ? $this->end_date = $value : parent::assignMember($name, $value),
-            'interval_unit' => is_string($value) ? $this->interval_unit = \GoCardlessSDK\Enums\Subscription\IntervalUnit::from($value) : parent::assignMember($name, $value),
-            'month' => is_string($value) ? $this->month = \GoCardlessSDK\Enums\Subscription\Month::from($value) : parent::assignMember($name, $value),
+            'interval_unit' => is_string($value) ? $this->interval_unit = \GoCardlessSDK\Enums\PdfSubscriptionFrequencyEnum::from($value) : parent::assignMember($name, $value),
+            'month' => is_string($value) ? $this->month = \GoCardlessSDK\Enums\MonthEnum::from($value) : parent::assignMember($name, $value),
             'name' => $value === null || is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'payment_reference' => $value === null || is_string($value) ? $this->payment_reference = $value : parent::assignMember($name, $value),
             'retry_if_possible' => is_bool($value) ? $this->retry_if_possible = $value : parent::assignMember($name, $value),

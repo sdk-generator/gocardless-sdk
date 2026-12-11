@@ -12,6 +12,12 @@ final class CreditorsCreditorsDTO extends \SDKGenerator\Runtime\DTO
         'name',
     ];
 
+    protected const array VALIDATION = [
+        'links' => [
+            'maxProperties' => 0,
+        ],
+    ];
+
     /**
      * Prefix for the bank reference of payouts sent to this creditor. For instance, if
      * the creditor's `bank_reference_prefix` was `ACME`, the bank reference of a payout
@@ -25,8 +31,13 @@ final class CreditorsCreditorsDTO extends \SDKGenerator\Runtime\DTO
      * [ISO 3166-1 alpha-2 code.](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements)
      */
     public ?string $country_code;
-    public \GoCardlessSDK\Enums\Creditor\CreditorType $creditor_type;
-    public \GoCardlessSDK\DTOs\Creditors\Post\Creditors\CreditorsLinksDTO $links;
+    public \GoCardlessSDK\Enums\CreditorTypeEnum $creditor_type;
+    public \stdClass $links {
+        set {
+            $this->assigning('links', $value);
+            $this->links = $value;
+        }
+    }
     /**
      * The creditor's trading name.
      */
@@ -37,7 +48,7 @@ final class CreditorsCreditorsDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'bank_reference_prefix' => is_string($value) ? $this->bank_reference_prefix = $value : parent::assignMember($name, $value),
             'country_code' => $value === null || is_string($value) ? $this->country_code = $value : parent::assignMember($name, $value),
-            'creditor_type' => is_string($value) ? $this->creditor_type = \GoCardlessSDK\Enums\Creditor\CreditorType::from($value) : parent::assignMember($name, $value),
+            'creditor_type' => is_string($value) ? $this->creditor_type = \GoCardlessSDK\Enums\CreditorTypeEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
