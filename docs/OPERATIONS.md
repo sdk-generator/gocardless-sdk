@@ -1,5 +1,30 @@
 # GoCardless SDK for PHP: operations
 
+## Runtime 4 preview
+
+Configure `$connector` with `http_errors: true` and the `bearerAuth` scheme as in the [offline test](../Tests/DateOfBirthContractTest.php). Use the customer ID in the path and the API version in the headers.
+
+```php
+use \GoCardlessSDK\Api\CustomersDateOfBirthApi;
+use \GoCardlessSDK\DTO\DateOfBirthCustomerBody;
+use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
+
+$body = DateOfBirthCustomerBody::hydrate((object) [
+    'customers' => (object) ['date_of_birth' => '1990-01-01'],
+]);
+
+$result = CustomersDateOfBirthApi::postByCustomerId(
+    $customerId,
+    $body,
+    headers: new GoCardlessVersionHeaders(['GoCardless-Version' => '2015-07-06']),
+    connector: $connector,
+);
+```
+
+Read `$result->customers->id` after HTTP 201 or an idempotent HTTP 200. An undocumented HTTP 202 raises `SDKRuntime\ApiException`.
+
+## Runtime 3 operation index
+
 138 operations. Each is a static method of a facade class (`GoCardlessSDK\...`); configure the SDK once with `GoCardlessAPISDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(ResourceClass::class)`.
 
 | Operation | HTTP | Path | Call |
