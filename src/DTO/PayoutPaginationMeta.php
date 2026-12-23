@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+
+namespace GoCardlessSDK\DTO;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class PayoutPaginationMeta extends DTO
+{
+    #[Required]
+    public PayoutPaginationMetaCursors $cursors;
+
+    #[Required]
+    public int $limit;
+}
