@@ -4,12 +4,12 @@ declare(strict_types=1);
 namespace GoCardlessSDK\Query;
 
 use \GoCardlessSDK\DTO\ListCustomerQueryCreatedAt;
-use \GoCardlessSDK\Enums\{BalanceCurrency, CustomerSortDirection, CustomerSortField, InstitutionIncludeDisabled};
+use \GoCardlessSDK\Enums\{ActionRequired, CustomerCurrency, CustomerSortDirection, CustomerSortField};
 use \SDKRuntime\Request\QueryParams;
 
 final class ListCustomerQuery extends QueryParams
 {
-    public InstitutionIncludeDisabled $action_required;
+    public ActionRequired $action_required;
 
     public ?string $after;
 
@@ -17,7 +17,7 @@ final class ListCustomerQuery extends QueryParams
 
     public ListCustomerQueryCreatedAt $created_at;
 
-    public BalanceCurrency $currency;
+    public CustomerCurrency $currency;
 
     public int|string $limit;
 

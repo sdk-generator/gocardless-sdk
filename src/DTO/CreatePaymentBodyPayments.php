@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \stdClass;
-use \GoCardlessSDK\Enums\{BalanceCurrency, PaymentPsuInteractionType};
+use \GoCardlessSDK\Enums\{PaymentCurrency, PaymentPsuInteractionType};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -18,7 +18,7 @@ final class CreatePaymentBodyPayments extends DTO
     public ?string $charge_date;
 
     #[Required]
-    public BalanceCurrency $currency;
+    public PaymentCurrency $currency;
 
     public ?string $description;
 

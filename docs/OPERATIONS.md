@@ -1,5 +1,15 @@
 # GoCardless SDK for PHP: operations
 
+## Enum example
+
+For [`Payout`](../src/DTO/Payout.php), check that `currency` is set before comparing it with [`PayoutCurrency`](../src/Enums/PayoutCurrency.php). The following Runtime 4 example uses the wire value `AUD`.
+
+```php
+use \GoCardlessSDK\Enums\PayoutCurrency;
+
+$matches = isset($record->currency) && $record->currency === PayoutCurrency::AUD;
+```
+
 ## Runtime 4 preview
 
 Configure `$connector` with `http_errors: true` and the `bearerAuth` scheme as in the [offline test](../Tests/DateOfBirthContractTest.php). Use the customer ID in the path and the API version in the headers.

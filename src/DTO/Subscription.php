@@ -5,7 +5,7 @@ namespace GoCardlessSDK\DTO;
 
 use \stdClass;
 use \GoCardlessSDK\Collections\{SubscriptionUpcomingPayments, ValueMap};
-use \GoCardlessSDK\Enums\{MandatePdfSubscriptionFrequency, SubscriptionMonth, SubscriptionStatus};
+use \GoCardlessSDK\Enums\{SubscriptionIntervalUnit, SubscriptionMonth, SubscriptionStatus};
 use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
@@ -31,7 +31,7 @@ final class Subscription extends DTO
 
     public int $interval;
 
-    public MandatePdfSubscriptionFrequency $interval_unit;
+    public SubscriptionIntervalUnit $interval_unit;
 
     public SubscriptionLinks $links;
 

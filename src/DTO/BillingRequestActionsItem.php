@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \GoCardlessSDK\Collections\Strings;
-use \GoCardlessSDK\Enums\{BankAccountHolderVerificationStatus, InstitutionGuessStatus, Type2};
+use \GoCardlessSDK\Enums\{InstitutionGuessStatus, Status, Type2};
 use \SDKRuntime\Models\DTO;
 
 final class BillingRequestActionsItem extends DTO
@@ -25,7 +25,7 @@ final class BillingRequestActionsItem extends DTO
 
     public Strings $requires_actions;
 
-    public BankAccountHolderVerificationStatus $status;
+    public Status $status;
 
     public Type2 $type;
 }

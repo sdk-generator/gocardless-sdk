@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTO;
 
-use \GoCardlessSDK\Enums\{Alignment, MandatePeriod};
+use \GoCardlessSDK\Enums\{Alignment, Period};
 use \SDKRuntime\Models\DTO;
 
 final class BillingRequestMandateRequestConstraintsPeriodicLimitsItem extends DTO
@@ -14,5 +14,5 @@ final class BillingRequestMandateRequestConstraintsPeriodicLimitsItem extends DT
 
     public ?int $max_total_amount;
 
-    public MandatePeriod $period;
+    public Period $period;
 }

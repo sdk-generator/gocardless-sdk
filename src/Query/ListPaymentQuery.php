@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\Query;
 
 use \GoCardlessSDK\DTO\{ListPaymentQueryChargeDate, ListPaymentQueryCreatedAt};
-use \GoCardlessSDK\Enums\{BalanceCurrency, CustomerSortDirection, PaymentSortField, PaymentStatus};
+use \GoCardlessSDK\Enums\{PaymentCurrency, PaymentSortDirection, PaymentSortField, PaymentStatus};
 use \SDKRuntime\Request\QueryParams;
 
 final class ListPaymentQuery extends QueryParams
@@ -19,7 +19,7 @@ final class ListPaymentQuery extends QueryParams
 
     public string $creditor;
 
-    public BalanceCurrency $currency;
+    public PaymentCurrency $currency;
 
     public string $customer;
 
@@ -32,7 +32,7 @@ final class ListPaymentQuery extends QueryParams
 
     public ?string $scheme;
 
-    public CustomerSortDirection $sort_direction;
+    public PaymentSortDirection $sort_direction;
 
     public PaymentSortField $sort_field;
 

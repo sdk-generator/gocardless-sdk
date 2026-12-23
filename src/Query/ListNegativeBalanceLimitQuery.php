@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Query;
 
-use \GoCardlessSDK\Enums\BalanceCurrency;
+use \GoCardlessSDK\Enums\NegativeBalanceLimitCurrency;
 use \SDKRuntime\Request\QueryParams;
 
 final class ListNegativeBalanceLimitQuery extends QueryParams
@@ -14,7 +14,7 @@ final class ListNegativeBalanceLimitQuery extends QueryParams
 
     public string $creditor;
 
-    public BalanceCurrency $currency;
+    public NegativeBalanceLimitCurrency $currency;
 
     public int|string $limit;
 }

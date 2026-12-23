@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Query;
 
-use \GoCardlessSDK\Enums\InstitutionIncludeDisabled;
+use \GoCardlessSDK\Enums\PayoutItemInclude2020TaxCutover;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\QueryParams;
 
@@ -13,7 +13,7 @@ final class ListPayoutItemQuery extends QueryParams
 
     public ?string $before;
 
-    public InstitutionIncludeDisabled $include_2020_tax_cutover;
+    public PayoutItemInclude2020TaxCutover $include_2020_tax_cutover;
 
     public int|string $limit;
 

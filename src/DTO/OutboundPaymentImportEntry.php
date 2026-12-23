@@ -5,7 +5,7 @@ namespace GoCardlessSDK\DTO;
 
 use \stdClass;
 use \GoCardlessSDK\Collections\ValueMap;
-use \GoCardlessSDK\Enums\{BankAccountHolderVerificationResult, OutboundPaymentScheme};
+use \GoCardlessSDK\Enums\{OutboundPaymentImportEntryVerificationResult, OutboundPaymentScheme};
 use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
@@ -29,7 +29,7 @@ final class OutboundPaymentImportEntry extends DTO
 
     public ?OutboundPaymentImportEntryValidationErrors $validation_errors;
 
-    public ?BankAccountHolderVerificationResult $verification_result;
+    public ?OutboundPaymentImportEntryVerificationResult $verification_result;
 
     #[AdditionalProperties]
     public ValueMap $additionalProperties;

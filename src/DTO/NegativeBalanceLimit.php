@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \GoCardlessSDK\Collections\ValueMap;
-use \GoCardlessSDK\Enums\BalanceCurrency;
+use \GoCardlessSDK\Enums\NegativeBalanceLimitCurrency;
 use \SDKRuntime\Attributes\{AdditionalProperties, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -17,7 +17,7 @@ final class NegativeBalanceLimit extends DTO
     public string $created_at;
 
     #[Required]
-    public BalanceCurrency $currency;
+    public NegativeBalanceLimitCurrency $currency;
 
     #[Required]
     public string $id;

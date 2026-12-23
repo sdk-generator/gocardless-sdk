@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \GoCardlessSDK\Collections\{CreditorSchemeIdentifiers, ValueMap};
-use \GoCardlessSDK\Enums\{BalanceCurrency, CreditorCreditorType, CreditorVerificationStatus};
+use \GoCardlessSDK\Enums\{CreditorCreditorType, CreditorFxPayoutCurrency, CreditorVerificationStatus};
 use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
@@ -30,7 +30,7 @@ final class Creditor extends DTO
 
     public bool $custom_payment_pages_enabled;
 
-    public ?BalanceCurrency $fx_payout_currency;
+    public ?CreditorFxPayoutCurrency $fx_payout_currency;
 
     public string $id;
 

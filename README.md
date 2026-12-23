@@ -13,6 +13,8 @@ Customers, mandates, payments, subscriptions, billing requests, payouts and refu
 
 ## Runtime 4 preview
 
+Use [`PayoutCurrency`](docs/OPERATIONS.md#enum-example) for `Payout::$currency`.
+
 The [date of birth example](docs/OPERATIONS.md#runtime-4-preview) passes a typed version header with the customer data. The [contract test](Tests/DateOfBirthContractTest.php) checks both success codes and rejects HTTP 202.
 
 The remaining sections describe the Runtime 3 package.

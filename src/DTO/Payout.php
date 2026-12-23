@@ -5,7 +5,7 @@ namespace GoCardlessSDK\DTO;
 
 use \stdClass;
 use \GoCardlessSDK\Collections\ValueMap;
-use \GoCardlessSDK\Enums\{BalanceCurrency, PayoutPayoutType, PayoutStatus};
+use \GoCardlessSDK\Enums\{PayoutCurrency, PayoutPayoutType, PayoutStatus};
 use \SDKRuntime\Attributes\{AdditionalProperties, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -21,7 +21,7 @@ final class Payout extends DTO
     public string $created_at;
 
     #[Required]
-    public BalanceCurrency $currency;
+    public PayoutCurrency $currency;
 
     #[Required]
     public int $deducted_fees;

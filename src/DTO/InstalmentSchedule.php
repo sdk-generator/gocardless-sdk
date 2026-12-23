@@ -5,7 +5,7 @@ namespace GoCardlessSDK\DTO;
 
 use \stdClass;
 use \GoCardlessSDK\Collections\ValueMap;
-use \GoCardlessSDK\Enums\{BalanceCurrency, InstalmentScheduleStatus};
+use \GoCardlessSDK\Enums\{InstalmentScheduleCurrency, InstalmentScheduleStatus};
 use \SDKRuntime\Attributes\{AdditionalProperties, Length};
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class InstalmentSchedule extends DTO
 {
     public string $created_at;
 
-    public BalanceCurrency $currency;
+    public InstalmentScheduleCurrency $currency;
 
     public string $id;
 

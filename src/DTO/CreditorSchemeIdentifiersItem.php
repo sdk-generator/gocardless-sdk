@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTO;
 
-use \GoCardlessSDK\Enums\{BalanceCurrency, SchemeIdentifierScheme, SchemeIdentifierStatus};
+use \GoCardlessSDK\Enums\{SchemeIdentifierCurrency, SchemeIdentifierScheme, SchemeIdentifierStatus};
 use \SDKRuntime\Models\DTO;
 
 final class CreditorSchemeIdentifiersItem extends DTO
@@ -22,7 +22,7 @@ final class CreditorSchemeIdentifiersItem extends DTO
 
     public string $created_at;
 
-    public BalanceCurrency $currency;
+    public SchemeIdentifierCurrency $currency;
 
     public ?string $email;
 

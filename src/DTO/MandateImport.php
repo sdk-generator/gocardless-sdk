@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \GoCardlessSDK\Collections\ValueMap;
-use \GoCardlessSDK\Enums\{BankDetailsLookupScheme, MandateImportStatus};
+use \GoCardlessSDK\Enums\{MandateImportScheme, MandateImportStatus};
 use \SDKRuntime\Attributes\{AdditionalProperties, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -20,7 +20,7 @@ final class MandateImport extends DTO
     public MandateImportLinks $links;
 
     #[Required]
-    public BankDetailsLookupScheme $scheme;
+    public MandateImportScheme $scheme;
 
     #[Required]
     public MandateImportStatus $status;

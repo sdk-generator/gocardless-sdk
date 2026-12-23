@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \stdClass;
-use \GoCardlessSDK\Enums\{BankDetailsLookupPayerNameVerificationResult, CreditorBankAccountAccountType};
+use \GoCardlessSDK\Enums\{CustomerBankAccountAccountType, CustomerBankAccountPayerNameVerificationResult};
 use \SDKRuntime\Models\DTO;
 
 final class BillingRequestResourcesCustomerBankAccount extends DTO
@@ -13,7 +13,7 @@ final class BillingRequestResourcesCustomerBankAccount extends DTO
 
     public ?string $account_number_ending;
 
-    public ?CreditorBankAccountAccountType $account_type;
+    public ?CustomerBankAccountAccountType $account_type;
 
     public ?string $bank_account_token;
 
@@ -33,5 +33,5 @@ final class BillingRequestResourcesCustomerBankAccount extends DTO
 
     public stdClass $metadata;
 
-    public BankDetailsLookupPayerNameVerificationResult $payer_name_verification_result;
+    public CustomerBankAccountPayerNameVerificationResult $payer_name_verification_result;
 }

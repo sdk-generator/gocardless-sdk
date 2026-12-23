@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-use \GoCardlessSDK\Enums\BillingRequestAccountInformationRequestScopesItem;
+use \GoCardlessSDK\Enums\Scopes;
 use \TypedArray\TypedCollection;
 
 final class BillingRequestAccountInformationRequestScopes extends TypedCollection
 {
-    protected BillingRequestAccountInformationRequestScopesItem $type;
+    protected Scopes $type;
 }

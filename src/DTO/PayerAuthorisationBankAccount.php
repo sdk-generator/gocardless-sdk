@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \stdClass;
-use \GoCardlessSDK\Enums\CreditorBankAccountAccountType;
+use \GoCardlessSDK\Enums\CustomerBankAccountAccountType;
 use \SDKRuntime\Models\DTO;
 
 final class PayerAuthorisationBankAccount extends DTO
@@ -17,7 +17,7 @@ final class PayerAuthorisationBankAccount extends DTO
 
     public ?string $account_number_suffix;
 
-    public ?CreditorBankAccountAccountType $account_type;
+    public ?CustomerBankAccountAccountType $account_type;
 
     public ?string $bank_code;
 

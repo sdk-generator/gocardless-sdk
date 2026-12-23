@@ -5,7 +5,7 @@ namespace GoCardlessSDK\Query;
 
 use \GoCardlessSDK\Collections\StringMap;
 use \GoCardlessSDK\DTO\ListPayoutQueryCreatedAt;
-use \GoCardlessSDK\Enums\{BalanceCurrency, PayoutPayoutType, PayoutStatus};
+use \GoCardlessSDK\Enums\{PayoutCurrency, PayoutPayoutType, PayoutStatus};
 use \SDKRuntime\Request\QueryParams;
 
 final class ListPayoutQuery extends QueryParams
@@ -20,7 +20,7 @@ final class ListPayoutQuery extends QueryParams
 
     public string $creditor_bank_account;
 
-    public BalanceCurrency $currency;
+    public PayoutCurrency $currency;
 
     public int|string $limit;
 

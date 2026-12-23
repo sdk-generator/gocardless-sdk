@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \GoCardlessSDK\Collections\ValueMap;
-use \GoCardlessSDK\Enums\{OutboundPaymentCurrency, PaymentAccountTransactionDirection};
+use \GoCardlessSDK\Enums\{PaymentAccountTransactionCurrency, PaymentAccountTransactionDirection};
 use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
@@ -16,7 +16,7 @@ final class PaymentAccountTransaction extends DTO
 
     public string $counterparty_name;
 
-    public OutboundPaymentCurrency $currency;
+    public PaymentAccountTransactionCurrency $currency;
 
     public string $description;
 

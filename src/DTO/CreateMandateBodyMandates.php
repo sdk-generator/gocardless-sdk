@@ -4,13 +4,13 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \stdClass;
-use \GoCardlessSDK\Enums\BillingRequestAuthorisationSource;
+use \GoCardlessSDK\Enums\MandateAuthorisationSource;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class CreateMandateBodyMandates extends DTO
 {
-    public BillingRequestAuthorisationSource $authorisation_source;
+    public MandateAuthorisationSource $authorisation_source;
 
     #[Required]
     public CreateMandateBodyMandatesLinks $links;

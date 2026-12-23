@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Use `PayoutCurrency` for `Payout::$currency`. The wire values are unchanged.
 - Exercise date of birth submissions with a Runtime 4 connector, a typed version header and a customer DTO. Both HTTP 200 and 201 return a customer. HTTP 202 raises an exception.
 
 ## [0.6.0] — 2026-12-11

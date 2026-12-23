@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \stdClass;
-use \GoCardlessSDK\Enums\BalanceCurrency;
+use \GoCardlessSDK\Enums\InstalmentScheduleCurrency;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class CreateWithScheduleInstalmentSchedulesBodyInstalmentSchedules extends
     public string|int|null $app_fee;
 
     #[Required]
-    public BalanceCurrency $currency;
+    public InstalmentScheduleCurrency $currency;
 
     #[Required]
     public CreateWithScheduleInstalmentSchedulesBodyInstalmentSchedulesInstalments $instalments;

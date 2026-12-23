@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \GoCardlessSDK\Collections\CreateWithScheduleInstalmentSchedulesBodyInstalmentSchedulesInstalmentsAmounts;
-use \GoCardlessSDK\Enums\MandatePdfSubscriptionFrequency;
+use \GoCardlessSDK\Enums\SubscriptionIntervalUnit;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -17,7 +17,7 @@ final class CreateWithScheduleInstalmentSchedulesBodyInstalmentSchedulesInstalme
     public int $interval;
 
     #[Required]
-    public MandatePdfSubscriptionFrequency $interval_unit;
+    public SubscriptionIntervalUnit $interval_unit;
 
     public ?string $start_date;
 }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \GoCardlessSDK\Collections\ValueMap;
-use \GoCardlessSDK\Enums\{BalanceCurrency, SchemeIdentifierScheme, SchemeIdentifierStatus};
+use \GoCardlessSDK\Enums\{SchemeIdentifierCurrency, SchemeIdentifierScheme, SchemeIdentifierStatus};
 use \SDKRuntime\Attributes\{AdditionalProperties, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -32,7 +32,7 @@ final class SchemeIdentifier extends DTO
     public string $created_at;
 
     #[Required]
-    public BalanceCurrency $currency;
+    public SchemeIdentifierCurrency $currency;
 
     #[Required, NullableField]
     public ?string $email;

@@ -5,7 +5,7 @@ namespace GoCardlessSDK\DTO;
 
 use \stdClass;
 use \GoCardlessSDK\Collections\CreateWithDatesInstalmentSchedulesBodyInstalmentSchedulesInstalments;
-use \GoCardlessSDK\Enums\BalanceCurrency;
+use \GoCardlessSDK\Enums\InstalmentScheduleCurrency;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -14,7 +14,7 @@ final class CreateWithDatesInstalmentSchedulesBodyInstalmentSchedules extends DT
     public string|int|null $app_fee;
 
     #[Required]
-    public BalanceCurrency $currency;
+    public InstalmentScheduleCurrency $currency;
 
     #[Required]
     public CreateWithDatesInstalmentSchedulesBodyInstalmentSchedulesInstalments $instalments;

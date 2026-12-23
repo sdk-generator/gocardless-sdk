@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTO;
 
 use \stdClass;
-use \GoCardlessSDK\Enums\CreditorBankAccountAccountType;
+use \GoCardlessSDK\Enums\CustomerBankAccountAccountType;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -15,7 +15,7 @@ final class CreateMandateImportEntryBodyMandateImportEntriesBankAccount extends 
 
     public ?string $account_number;
 
-    public ?CreditorBankAccountAccountType $account_type;
+    public ?CustomerBankAccountAccountType $account_type;
 
     public ?string $bank_code;
 

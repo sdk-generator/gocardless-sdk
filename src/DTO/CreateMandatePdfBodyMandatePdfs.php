@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTO;
 
-use \GoCardlessSDK\Enums\{CreditorBankAccountAccountType, MandatePdfSubscriptionFrequency};
+use \GoCardlessSDK\Enums\{MandatePdfAccountType, MandatePdfSubscriptionFrequency};
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class CreateMandatePdfBodyMandatePdfs extends DTO
 
     public ?string $account_number;
 
-    public ?CreditorBankAccountAccountType $account_type;
+    public ?MandatePdfAccountType $account_type;
 
     #[Length(max: 255), NullableField]
     public ?string $address_line1;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\Query;
 
 use \GoCardlessSDK\DTO\ListMandateQueryCreatedAt;
-use \GoCardlessSDK\Enums\MandateMandateType;
+use \GoCardlessSDK\Enums\MandateType;
 use \SDKRuntime\Request\QueryParams;
 
 final class ListMandateQuery extends QueryParams
@@ -26,7 +26,7 @@ final class ListMandateQuery extends QueryParams
 
     public int|string $limit;
 
-    public ?MandateMandateType $mandate_type;
+    public ?MandateType $mandate_type;
 
     public ?string $reference;
 

@@ -6,15 +6,14 @@ namespace GoCardlessSDK\DTO;
 use \stdClass;
 use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{
-    BillingRequestAuthorisationSource, BillingRequestFundsSettlement, MandateConsentType, MandateMandateType,
-    MandateStatus
+    MandateAuthorisationSource, MandateConsentType, MandateFundsSettlement, MandateMandateType, MandateStatus
 };
 use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class Mandate extends DTO
 {
-    public BillingRequestAuthorisationSource $authorisation_source;
+    public MandateAuthorisationSource $authorisation_source;
 
     public ?MandateConsentParameters $consent_parameters;
 
@@ -22,7 +21,7 @@ final class Mandate extends DTO
 
     public string $created_at;
 
-    public BillingRequestFundsSettlement $funds_settlement;
+    public MandateFundsSettlement $funds_settlement;
 
     public string $id;
 
