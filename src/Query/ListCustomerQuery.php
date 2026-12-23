@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Query;
 
-use \GoCardlessSDK\DTO\ListCustomerQueryCreatedAt;
+use \GoCardlessSDK\DTOs\Customers\Get\Query\CreatedAt;
 use \GoCardlessSDK\Enums\{ActionRequired, CustomerCurrency, CustomerSortDirection, CustomerSortField};
 use \SDKRuntime\Request\QueryParams;
 
@@ -15,7 +15,7 @@ final class ListCustomerQuery extends QueryParams
 
     public ?string $before;
 
-    public ListCustomerQueryCreatedAt $created_at;
+    public CreatedAt $created_at;
 
     public CustomerCurrency $currency;
 

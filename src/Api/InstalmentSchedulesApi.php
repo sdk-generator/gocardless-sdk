@@ -5,14 +5,17 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    GetInstalmentSchedulesResponse400, GetInstalmentSchedulesResponse401, GetInstalmentSchedulesResponse404,
-    GetInstalmentSchedulesResponse422, GetInstalmentSchedulesResponse500, InstalmentScheduleMultiResourceResponse,
-    InstalmentScheduleSingleResourceResponse, ListInstalmentScheduleResponse400, ListInstalmentScheduleResponse401,
-    ListInstalmentScheduleResponse404, ListInstalmentScheduleResponse422, ListInstalmentScheduleResponse500,
-    UpdateInstalmentSchedulesBody, UpdateInstalmentSchedulesResponse400, UpdateInstalmentSchedulesResponse401,
-    UpdateInstalmentSchedulesResponse404, UpdateInstalmentSchedulesResponse422, UpdateInstalmentSchedulesResponse500
+use \GoCardlessSDK\DTOs\{InstalmentScheduleMultiResourceResponse, InstalmentScheduleSingleResourceResponse};
+use \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Put;
+use \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Get\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
+use \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Put\{
+    Response400 as Response4003, Response401 as Response4013, Response404 as Response4043, Response422 as Response4223,
+    Response500 as Response5003
+};
+use \GoCardlessSDK\DTOs\InstalmentSchedules\Get\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\ListInstalmentScheduleQuery;
 use \SDKClient\Methods;
@@ -37,7 +40,7 @@ final class InstalmentSchedulesApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => InstalmentScheduleMultiResourceResponse::class, 400 => ListInstalmentScheduleResponse400::class, 401 => ListInstalmentScheduleResponse401::class, 404 => ListInstalmentScheduleResponse404::class, 422 => ListInstalmentScheduleResponse422::class, 500 => ListInstalmentScheduleResponse500::class],
+            responses: [200 => InstalmentScheduleMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -59,7 +62,7 @@ final class InstalmentSchedulesApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => InstalmentScheduleSingleResourceResponse::class, 400 => GetInstalmentSchedulesResponse400::class, 401 => GetInstalmentSchedulesResponse401::class, 404 => GetInstalmentSchedulesResponse404::class, 422 => GetInstalmentSchedulesResponse422::class, 500 => GetInstalmentSchedulesResponse500::class],
+            responses: [200 => InstalmentScheduleSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -67,7 +70,7 @@ final class InstalmentSchedulesApi extends GoCardlessSDK
 
     public static function putByInstalmentScheduleId(
         string $instalment_schedule_id,
-        UpdateInstalmentSchedulesBody|null $body = null,
+        Put|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): InstalmentScheduleSingleResourceResponse {
@@ -84,7 +87,7 @@ final class InstalmentSchedulesApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => InstalmentScheduleSingleResourceResponse::class, 400 => UpdateInstalmentSchedulesResponse400::class, 401 => UpdateInstalmentSchedulesResponse401::class, 404 => UpdateInstalmentSchedulesResponse404::class, 422 => UpdateInstalmentSchedulesResponse422::class, 500 => UpdateInstalmentSchedulesResponse500::class],
+            responses: [200 => InstalmentScheduleSingleResourceResponse::class, 400 => Response4003::class, 401 => Response4013::class, 404 => Response4043::class, 422 => Response4223::class, 500 => Response5003::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

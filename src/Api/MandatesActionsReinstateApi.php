@@ -5,9 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    MandateSingleResourceResponse, ReinstateMandateBody, ReinstateMandateResponse400, ReinstateMandateResponse401,
-    ReinstateMandateResponse404, ReinstateMandateResponse422, ReinstateMandateResponse500
+use \GoCardlessSDK\DTOs\MandateSingleResourceResponse;
+use \GoCardlessSDK\DTOs\Mandates\ByMandateId\Actions\Reinstate\Post;
+use \GoCardlessSDK\DTOs\Mandates\ByMandateId\Actions\Reinstate\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -18,7 +19,7 @@ final class MandatesActionsReinstateApi extends GoCardlessSDK
 {
     public static function postByMandateId(
         string $mandate_id,
-        ReinstateMandateBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): MandateSingleResourceResponse {
@@ -35,7 +36,7 @@ final class MandatesActionsReinstateApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => MandateSingleResourceResponse::class, 400 => ReinstateMandateResponse400::class, 401 => ReinstateMandateResponse401::class, 404 => ReinstateMandateResponse404::class, 422 => ReinstateMandateResponse422::class, 500 => ReinstateMandateResponse500::class],
+            responses: [200 => MandateSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

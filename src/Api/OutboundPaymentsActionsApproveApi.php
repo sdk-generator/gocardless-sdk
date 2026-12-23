@@ -5,10 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    ApproveOutboundPaymentBody, ApproveOutboundPaymentResponse400, ApproveOutboundPaymentResponse401,
-    ApproveOutboundPaymentResponse404, ApproveOutboundPaymentResponse422, ApproveOutboundPaymentResponse500,
-    OutboundPaymentSingleResourceResponse
+use \GoCardlessSDK\DTOs\OutboundPaymentSingleResourceResponse;
+use \GoCardlessSDK\DTOs\OutboundPayments\ByOutboundPaymentId\Actions\Approve\Post;
+use \GoCardlessSDK\DTOs\OutboundPayments\ByOutboundPaymentId\Actions\Approve\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -19,7 +19,7 @@ final class OutboundPaymentsActionsApproveApi extends GoCardlessSDK
 {
     public static function postByOutboundPaymentId(
         string $outbound_payment_id,
-        ApproveOutboundPaymentBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): OutboundPaymentSingleResourceResponse {
@@ -36,7 +36,7 @@ final class OutboundPaymentsActionsApproveApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => OutboundPaymentSingleResourceResponse::class, 400 => ApproveOutboundPaymentResponse400::class, 401 => ApproveOutboundPaymentResponse401::class, 404 => ApproveOutboundPaymentResponse404::class, 422 => ApproveOutboundPaymentResponse422::class, 500 => ApproveOutboundPaymentResponse500::class],
+            responses: [200 => OutboundPaymentSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

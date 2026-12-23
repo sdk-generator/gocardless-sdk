@@ -1,8 +1,16 @@
 # GoCardless SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Post`](../src/DTOs/Customers/ByCustomerId/DateOfBirth/Post.php) in this SDK.
+
+```php
+use \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post;
+```
+
 ## Enum example
 
-For [`Payout`](../src/DTO/Payout.php), check that `currency` is set before comparing it with [`PayoutCurrency`](../src/Enums/PayoutCurrency.php). The following Runtime 4 example uses the wire value `AUD`.
+For [`Payout`](../src/DTOs/Payout.php), check that `currency` is set before comparing it with [`PayoutCurrency`](../src/Enums/PayoutCurrency.php). The following Runtime 4 example uses the wire value `AUD`.
 
 ```php
 use \GoCardlessSDK\Enums\PayoutCurrency;
@@ -16,10 +24,10 @@ Configure `$connector` with `http_errors: true` and the `bearerAuth` scheme as i
 
 ```php
 use \GoCardlessSDK\Api\CustomersDateOfBirthApi;
-use \GoCardlessSDK\DTO\DateOfBirthCustomerBody;
+use \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post;
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 
-$body = DateOfBirthCustomerBody::hydrate((object) [
+$body = Post::hydrate((object) [
     'customers' => (object) ['date_of_birth' => '1990-01-01'],
 ]);
 

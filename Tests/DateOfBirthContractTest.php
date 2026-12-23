@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace SdkTests;
 
 use \GoCardlessSDK\Api\CustomersDateOfBirthApi;
-use \GoCardlessSDK\DTO\{CustomerSingleResourceResponse, DateOfBirthCustomerBody};
+use \GoCardlessSDK\DTOs\CustomerSingleResourceResponse;
+use \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post;
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GuzzleHttp\Psr7\Response;
 use \PHPUnit\Framework\Attributes\DataProvider;
@@ -60,7 +61,7 @@ final class DateOfBirthContractTest extends TestCase
             transport: $transport,
             security: new Security(['bearerAuth' => new Bearer('dummy-test-only')]),
         );
-        $body = DateOfBirthCustomerBody::hydrate((object) ['customers' => (object) ['date_of_birth' => '1990-01-01']]);
+        $body = Post::hydrate((object) ['customers' => (object) ['date_of_birth' => '1990-01-01']]);
 
         return CustomersDateOfBirthApi::postByCustomerId(
             'CU_TEST',

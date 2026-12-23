@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Query;
 
-use \GoCardlessSDK\DTO\ListRefundQueryCreatedAt;
+use \GoCardlessSDK\DTOs\Refunds\Get\Query\CreatedAt;
 use \GoCardlessSDK\Enums\RefundRefundType;
 use \SDKRuntime\Request\QueryParams;
 
@@ -13,7 +13,7 @@ final class ListRefundQuery extends QueryParams
 
     public ?string $before;
 
-    public ListRefundQueryCreatedAt $created_at;
+    public CreatedAt $created_at;
 
     public int|string $limit;
 

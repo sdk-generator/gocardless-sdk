@@ -5,10 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CancelOutboundPaymentBody, CancelOutboundPaymentResponse400, CancelOutboundPaymentResponse401,
-    CancelOutboundPaymentResponse404, CancelOutboundPaymentResponse422, CancelOutboundPaymentResponse500,
-    OutboundPaymentSingleResourceResponse
+use \GoCardlessSDK\DTOs\OutboundPaymentSingleResourceResponse;
+use \GoCardlessSDK\DTOs\OutboundPayments\ByOutboundPaymentId\Actions\Cancel\Post;
+use \GoCardlessSDK\DTOs\OutboundPayments\ByOutboundPaymentId\Actions\Cancel\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -19,7 +19,7 @@ final class OutboundPaymentsActionsCancelApi extends GoCardlessSDK
 {
     public static function postByOutboundPaymentId(
         string $outbound_payment_id,
-        CancelOutboundPaymentBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): OutboundPaymentSingleResourceResponse {
@@ -36,7 +36,7 @@ final class OutboundPaymentsActionsCancelApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => OutboundPaymentSingleResourceResponse::class, 400 => CancelOutboundPaymentResponse400::class, 401 => CancelOutboundPaymentResponse401::class, 404 => CancelOutboundPaymentResponse404::class, 422 => CancelOutboundPaymentResponse422::class, 500 => CancelOutboundPaymentResponse500::class],
+            responses: [200 => OutboundPaymentSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

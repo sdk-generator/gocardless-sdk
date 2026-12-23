@@ -5,9 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    BlockSingleResourceResponse, EnableBlockResponse400, EnableBlockResponse401, EnableBlockResponse404,
-    EnableBlockResponse422, EnableBlockResponse500
+use \GoCardlessSDK\DTOs\BlockSingleResourceResponse;
+use \GoCardlessSDK\DTOs\Blocks\ByBlockId\Actions\Enable\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -32,7 +32,7 @@ final class BlocksActionsEnableApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BlockSingleResourceResponse::class, 400 => EnableBlockResponse400::class, 401 => EnableBlockResponse401::class, 404 => EnableBlockResponse404::class, 422 => EnableBlockResponse422::class, 500 => EnableBlockResponse500::class],
+            responses: [200 => BlockSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

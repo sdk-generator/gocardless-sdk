@@ -5,9 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CancelPaymentBody, CancelPaymentResponse400, CancelPaymentResponse401, CancelPaymentResponse404,
-    CancelPaymentResponse422, CancelPaymentResponse500, PaymentSingleResourceResponse
+use \GoCardlessSDK\DTOs\PaymentSingleResourceResponse;
+use \GoCardlessSDK\DTOs\Payments\ByPaymentId\Actions\Cancel\Post;
+use \GoCardlessSDK\DTOs\Payments\ByPaymentId\Actions\Cancel\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -18,7 +19,7 @@ final class PaymentsActionsCancelApi extends GoCardlessSDK
 {
     public static function postByPaymentId(
         string $payment_id,
-        CancelPaymentBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): PaymentSingleResourceResponse {
@@ -35,7 +36,7 @@ final class PaymentsActionsCancelApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => PaymentSingleResourceResponse::class, 400 => CancelPaymentResponse400::class, 401 => CancelPaymentResponse401::class, 404 => CancelPaymentResponse404::class, 422 => CancelPaymentResponse422::class, 500 => CancelPaymentResponse500::class],
+            responses: [200 => PaymentSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -5,12 +5,13 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CreateMandateImportBody, CreateMandateImportResponse400, CreateMandateImportResponse401,
-    CreateMandateImportResponse404, CreateMandateImportResponse422, CreateMandateImportResponse500,
-    GetMandateImportsResponse400, GetMandateImportsResponse401, GetMandateImportsResponse404,
-    GetMandateImportsResponse422, GetMandateImportsResponse500, MandateImportSingleResourceResponse
+use \GoCardlessSDK\DTOs\MandateImportSingleResourceResponse;
+use \GoCardlessSDK\DTOs\MandateImports\Post;
+use \GoCardlessSDK\DTOs\MandateImports\ByMandateImportId\Get\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
+use \GoCardlessSDK\DTOs\MandateImports\Post\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -19,7 +20,7 @@ use \SDKRuntime\Request\UriParams;
 final class MandateImportsApi extends GoCardlessSDK
 {
     public static function post(
-        CreateMandateImportBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): MandateImportSingleResourceResponse {
@@ -35,7 +36,7 @@ final class MandateImportsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => MandateImportSingleResourceResponse::class, 400 => CreateMandateImportResponse400::class, 401 => CreateMandateImportResponse401::class, 404 => CreateMandateImportResponse404::class, 422 => CreateMandateImportResponse422::class, 500 => CreateMandateImportResponse500::class],
+            responses: [201 => MandateImportSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -57,7 +58,7 @@ final class MandateImportsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => MandateImportSingleResourceResponse::class, 400 => GetMandateImportsResponse400::class, 401 => GetMandateImportsResponse401::class, 404 => GetMandateImportsResponse404::class, 422 => GetMandateImportsResponse422::class, 500 => GetMandateImportsResponse500::class],
+            responses: [200 => MandateImportSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

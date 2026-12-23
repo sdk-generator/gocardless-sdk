@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-use \GoCardlessSDK\DTO\PayoutItemTaxesItem;
+use \GoCardlessSDK\DTOs\PayoutItemTaxes\Item;
 use \TypedArray\TypedCollection;
 
 final class PayoutItemTaxes extends TypedCollection
 {
-    protected PayoutItemTaxesItem $type;
+    protected Item $type;
 }

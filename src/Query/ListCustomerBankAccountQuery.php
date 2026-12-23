@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Query;
 
-use \GoCardlessSDK\DTO\ListCustomerBankAccountQueryCreatedAt;
+use \GoCardlessSDK\DTOs\CustomerBankAccounts\Get\Query\CreatedAt;
 use \SDKRuntime\Request\QueryParams;
 
 final class ListCustomerBankAccountQuery extends QueryParams
@@ -12,7 +12,7 @@ final class ListCustomerBankAccountQuery extends QueryParams
 
     public ?string $before;
 
-    public ListCustomerBankAccountQueryCreatedAt $created_at;
+    public CreatedAt $created_at;
 
     public string $customer;
 

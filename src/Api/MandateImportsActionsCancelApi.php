@@ -5,10 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CancelMandateImportBody, CancelMandateImportResponse400, CancelMandateImportResponse401,
-    CancelMandateImportResponse404, CancelMandateImportResponse422, CancelMandateImportResponse500,
-    MandateImportSingleResourceResponse
+use \GoCardlessSDK\DTOs\MandateImportSingleResourceResponse;
+use \GoCardlessSDK\DTOs\MandateImports\ByMandateImportId\Actions\Cancel\Post;
+use \GoCardlessSDK\DTOs\MandateImports\ByMandateImportId\Actions\Cancel\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -19,7 +19,7 @@ final class MandateImportsActionsCancelApi extends GoCardlessSDK
 {
     public static function postByMandateImportId(
         string $mandate_import_id,
-        CancelMandateImportBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): MandateImportSingleResourceResponse {
@@ -36,7 +36,7 @@ final class MandateImportsActionsCancelApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => MandateImportSingleResourceResponse::class, 400 => CancelMandateImportResponse400::class, 401 => CancelMandateImportResponse401::class, 404 => CancelMandateImportResponse404::class, 422 => CancelMandateImportResponse422::class, 500 => CancelMandateImportResponse500::class],
+            responses: [200 => MandateImportSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

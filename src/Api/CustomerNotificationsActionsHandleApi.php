@@ -5,10 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CustomerNotificationSingleResourceResponse, HandleCustomerNotificationBody, HandleCustomerNotificationResponse400,
-    HandleCustomerNotificationResponse401, HandleCustomerNotificationResponse404, HandleCustomerNotificationResponse422,
-    HandleCustomerNotificationResponse500
+use \GoCardlessSDK\DTOs\CustomerNotificationSingleResourceResponse;
+use \GoCardlessSDK\DTOs\CustomerNotifications\ByCustomerNotificationId\Actions\Handle\Post;
+use \GoCardlessSDK\DTOs\CustomerNotifications\ByCustomerNotificationId\Actions\Handle\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -19,7 +19,7 @@ final class CustomerNotificationsActionsHandleApi extends GoCardlessSDK
 {
     public static function postByCustomerNotificationId(
         string $customer_notification_id,
-        HandleCustomerNotificationBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): CustomerNotificationSingleResourceResponse {
@@ -36,7 +36,7 @@ final class CustomerNotificationsActionsHandleApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CustomerNotificationSingleResourceResponse::class, 400 => HandleCustomerNotificationResponse400::class, 401 => HandleCustomerNotificationResponse401::class, 404 => HandleCustomerNotificationResponse404::class, 422 => HandleCustomerNotificationResponse422::class, 500 => HandleCustomerNotificationResponse500::class],
+            responses: [200 => CustomerNotificationSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

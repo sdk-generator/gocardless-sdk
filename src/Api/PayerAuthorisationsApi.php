@@ -5,14 +5,18 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CreatePayerAuthorisationBody, CreatePayerAuthorisationResponse400, CreatePayerAuthorisationResponse401,
-    CreatePayerAuthorisationResponse404, CreatePayerAuthorisationResponse422, CreatePayerAuthorisationResponse500,
-    GetPayerAuthorisationsResponse400, GetPayerAuthorisationsResponse401, GetPayerAuthorisationsResponse404,
-    GetPayerAuthorisationsResponse422, GetPayerAuthorisationsResponse500, PayerAuthorisationSingleResourceResponse,
-    UpdatePayerAuthorisationsBody, UpdatePayerAuthorisationsResponse400, UpdatePayerAuthorisationsResponse401,
-    UpdatePayerAuthorisationsResponse404, UpdatePayerAuthorisationsResponse422, UpdatePayerAuthorisationsResponse500
+use \GoCardlessSDK\DTOs\PayerAuthorisationSingleResourceResponse;
+use \GoCardlessSDK\DTOs\PayerAuthorisations\Post;
+use \GoCardlessSDK\DTOs\PayerAuthorisations\ByPayerAuthorisationId\Put;
+use \GoCardlessSDK\DTOs\PayerAuthorisations\ByPayerAuthorisationId\Get\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
+use \GoCardlessSDK\DTOs\PayerAuthorisations\ByPayerAuthorisationId\Put\{
+    Response400 as Response4003, Response401 as Response4013, Response404 as Response4043, Response422 as Response4223,
+    Response500 as Response5003
+};
+use \GoCardlessSDK\DTOs\PayerAuthorisations\Post\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -21,7 +25,7 @@ use \SDKRuntime\Request\UriParams;
 final class PayerAuthorisationsApi extends GoCardlessSDK
 {
     public static function post(
-        CreatePayerAuthorisationBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): PayerAuthorisationSingleResourceResponse {
@@ -37,7 +41,7 @@ final class PayerAuthorisationsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => PayerAuthorisationSingleResourceResponse::class, 400 => CreatePayerAuthorisationResponse400::class, 401 => CreatePayerAuthorisationResponse401::class, 404 => CreatePayerAuthorisationResponse404::class, 422 => CreatePayerAuthorisationResponse422::class, 500 => CreatePayerAuthorisationResponse500::class],
+            responses: [201 => PayerAuthorisationSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -59,7 +63,7 @@ final class PayerAuthorisationsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => PayerAuthorisationSingleResourceResponse::class, 400 => GetPayerAuthorisationsResponse400::class, 401 => GetPayerAuthorisationsResponse401::class, 404 => GetPayerAuthorisationsResponse404::class, 422 => GetPayerAuthorisationsResponse422::class, 500 => GetPayerAuthorisationsResponse500::class],
+            responses: [200 => PayerAuthorisationSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -67,7 +71,7 @@ final class PayerAuthorisationsApi extends GoCardlessSDK
 
     public static function putByPayerAuthorisationId(
         string $payer_authorisation_id,
-        UpdatePayerAuthorisationsBody|null $body = null,
+        Put|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): PayerAuthorisationSingleResourceResponse {
@@ -84,7 +88,7 @@ final class PayerAuthorisationsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => PayerAuthorisationSingleResourceResponse::class, 400 => UpdatePayerAuthorisationsResponse400::class, 401 => UpdatePayerAuthorisationsResponse401::class, 404 => UpdatePayerAuthorisationsResponse404::class, 422 => UpdatePayerAuthorisationsResponse422::class, 500 => UpdatePayerAuthorisationsResponse500::class],
+            responses: [200 => PayerAuthorisationSingleResourceResponse::class, 400 => Response4003::class, 401 => Response4013::class, 404 => Response4043::class, 422 => Response4223::class, 500 => Response5003::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

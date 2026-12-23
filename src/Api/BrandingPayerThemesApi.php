@@ -5,11 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    PayerThemeSingleResourceResponse, PayerThemesBrandingBody, PayerThemesBrandingResponse400,
-    PayerThemesBrandingResponse401, PayerThemesBrandingResponse404, PayerThemesBrandingResponse422,
-    PayerThemesBrandingResponse500
-};
+use \GoCardlessSDK\DTOs\PayerThemeSingleResourceResponse;
+use \GoCardlessSDK\DTOs\Branding\PayerThemes\Post;
+use \GoCardlessSDK\DTOs\Branding\PayerThemes\Post\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -17,7 +15,7 @@ use \SDKRuntime\Connector;
 final class BrandingPayerThemesApi extends GoCardlessSDK
 {
     public static function post(
-        PayerThemesBrandingBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): PayerThemeSingleResourceResponse {
@@ -33,7 +31,7 @@ final class BrandingPayerThemesApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => PayerThemeSingleResourceResponse::class, 400 => PayerThemesBrandingResponse400::class, 401 => PayerThemesBrandingResponse401::class, 404 => PayerThemesBrandingResponse404::class, 422 => PayerThemesBrandingResponse422::class, 500 => PayerThemesBrandingResponse500::class],
+            responses: [201 => PayerThemeSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

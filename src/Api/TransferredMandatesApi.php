@@ -5,9 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    GetTransferredMandatesResponse400, GetTransferredMandatesResponse401, GetTransferredMandatesResponse404,
-    GetTransferredMandatesResponse422, GetTransferredMandatesResponse500, TransferredMandateSingleResourceResponse
+use \GoCardlessSDK\DTOs\TransferredMandateSingleResourceResponse;
+use \GoCardlessSDK\DTOs\TransferredMandates\ByMandateId\Get\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -32,7 +32,7 @@ final class TransferredMandatesApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TransferredMandateSingleResourceResponse::class, 400 => GetTransferredMandatesResponse400::class, 401 => GetTransferredMandatesResponse401::class, 404 => GetTransferredMandatesResponse404::class, 422 => GetTransferredMandatesResponse422::class, 500 => GetTransferredMandatesResponse500::class],
+            responses: [200 => TransferredMandateSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

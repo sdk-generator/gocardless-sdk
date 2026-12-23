@@ -5,10 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CancelInstalmentScheduleBody, CancelInstalmentScheduleResponse400, CancelInstalmentScheduleResponse401,
-    CancelInstalmentScheduleResponse404, CancelInstalmentScheduleResponse422, CancelInstalmentScheduleResponse500,
-    InstalmentScheduleSingleResourceResponse
+use \GoCardlessSDK\DTOs\InstalmentScheduleSingleResourceResponse;
+use \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Actions\Cancel\Post;
+use \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Actions\Cancel\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -19,7 +19,7 @@ final class InstalmentSchedulesActionsCancelApi extends GoCardlessSDK
 {
     public static function postByInstalmentScheduleId(
         string $instalment_schedule_id,
-        CancelInstalmentScheduleBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): InstalmentScheduleSingleResourceResponse {
@@ -36,7 +36,7 @@ final class InstalmentSchedulesActionsCancelApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => InstalmentScheduleSingleResourceResponse::class, 400 => CancelInstalmentScheduleResponse400::class, 401 => CancelInstalmentScheduleResponse401::class, 404 => CancelInstalmentScheduleResponse404::class, 422 => CancelInstalmentScheduleResponse422::class, 500 => CancelInstalmentScheduleResponse500::class],
+            responses: [200 => InstalmentScheduleSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

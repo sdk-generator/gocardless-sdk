@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Query;
 
-use \GoCardlessSDK\DTO\{ListPaymentQueryChargeDate, ListPaymentQueryCreatedAt};
+use \GoCardlessSDK\DTOs\Payments\Get\Query\{ChargeDate, CreatedAt};
 use \GoCardlessSDK\Enums\{PaymentCurrency, PaymentSortDirection, PaymentSortField, PaymentStatus};
 use \SDKRuntime\Request\QueryParams;
 
@@ -13,9 +13,9 @@ final class ListPaymentQuery extends QueryParams
 
     public ?string $before;
 
-    public ListPaymentQueryChargeDate $charge_date;
+    public ChargeDate $charge_date;
 
-    public ListPaymentQueryCreatedAt $created_at;
+    public CreatedAt $created_at;
 
     public string $creditor;
 

@@ -5,10 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CreditorBankAccountSingleResourceResponse, DisableCreditorBankAccountResponse400,
-    DisableCreditorBankAccountResponse401, DisableCreditorBankAccountResponse404, DisableCreditorBankAccountResponse422,
-    DisableCreditorBankAccountResponse500
+use \GoCardlessSDK\DTOs\CreditorBankAccountSingleResourceResponse;
+use \GoCardlessSDK\DTOs\CreditorBankAccounts\ByCreditorBankAccountId\Actions\Disable\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -33,7 +32,7 @@ final class CreditorBankAccountsActionsDisableApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CreditorBankAccountSingleResourceResponse::class, 400 => DisableCreditorBankAccountResponse400::class, 401 => DisableCreditorBankAccountResponse401::class, 404 => DisableCreditorBankAccountResponse404::class, 422 => DisableCreditorBankAccountResponse422::class, 500 => DisableCreditorBankAccountResponse500::class],
+            responses: [200 => CreditorBankAccountSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -5,12 +5,12 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    GetPaymentAccountsResponse400, GetPaymentAccountsResponse401, GetPaymentAccountsResponse404,
-    GetPaymentAccountsResponse422, GetPaymentAccountsResponse500, ListPaymentAccountResponse400,
-    ListPaymentAccountResponse401, ListPaymentAccountResponse404, ListPaymentAccountResponse422,
-    ListPaymentAccountResponse500, PaymentAccountMultiResourceResponse, PaymentAccountSingleResourceResponse
+use \GoCardlessSDK\DTOs\{PaymentAccountMultiResourceResponse, PaymentAccountSingleResourceResponse};
+use \GoCardlessSDK\DTOs\PaymentAccounts\ByPaymentAccountId\Get\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
+use \GoCardlessSDK\DTOs\PaymentAccounts\Get\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\AfterBeforeLimitQuery;
 use \SDKClient\Methods;
@@ -35,7 +35,7 @@ final class PaymentAccountsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => PaymentAccountMultiResourceResponse::class, 400 => ListPaymentAccountResponse400::class, 401 => ListPaymentAccountResponse401::class, 404 => ListPaymentAccountResponse404::class, 422 => ListPaymentAccountResponse422::class, 500 => ListPaymentAccountResponse500::class],
+            responses: [200 => PaymentAccountMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -57,7 +57,7 @@ final class PaymentAccountsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => PaymentAccountSingleResourceResponse::class, 400 => GetPaymentAccountsResponse400::class, 401 => GetPaymentAccountsResponse401::class, 404 => GetPaymentAccountsResponse404::class, 422 => GetPaymentAccountsResponse422::class, 500 => GetPaymentAccountsResponse500::class],
+            responses: [200 => PaymentAccountSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -5,12 +5,13 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    BankAuthorisationSingleResourceResponse, CreateBankAuthorisationBody, CreateBankAuthorisationResponse400,
-    CreateBankAuthorisationResponse401, CreateBankAuthorisationResponse404, CreateBankAuthorisationResponse422,
-    CreateBankAuthorisationResponse500, GetBankAuthorisationsResponse400, GetBankAuthorisationsResponse401,
-    GetBankAuthorisationsResponse404, GetBankAuthorisationsResponse422, GetBankAuthorisationsResponse500
+use \GoCardlessSDK\DTOs\BankAuthorisationSingleResourceResponse;
+use \GoCardlessSDK\DTOs\BankAuthorisations\Post;
+use \GoCardlessSDK\DTOs\BankAuthorisations\ByBankAuthorisationId\Get\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
+use \GoCardlessSDK\DTOs\BankAuthorisations\Post\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -19,7 +20,7 @@ use \SDKRuntime\Request\UriParams;
 final class BankAuthorisationsApi extends GoCardlessSDK
 {
     public static function post(
-        CreateBankAuthorisationBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): BankAuthorisationSingleResourceResponse {
@@ -35,7 +36,7 @@ final class BankAuthorisationsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => BankAuthorisationSingleResourceResponse::class, 400 => CreateBankAuthorisationResponse400::class, 401 => CreateBankAuthorisationResponse401::class, 404 => CreateBankAuthorisationResponse404::class, 422 => CreateBankAuthorisationResponse422::class, 500 => CreateBankAuthorisationResponse500::class],
+            responses: [201 => BankAuthorisationSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -57,7 +58,7 @@ final class BankAuthorisationsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BankAuthorisationSingleResourceResponse::class, 400 => GetBankAuthorisationsResponse400::class, 401 => GetBankAuthorisationsResponse401::class, 404 => GetBankAuthorisationsResponse404::class, 422 => GetBankAuthorisationsResponse422::class, 500 => GetBankAuthorisationsResponse500::class],
+            responses: [200 => BankAuthorisationSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-use \GoCardlessSDK\DTO\BillingRequestMandateRequestConstraintsPeriodicLimitsItem;
+use \GoCardlessSDK\DTOs\BillingRequestMandateRequestConstraints\PeriodicLimits\Item;
 use \TypedArray\TypedCollection;
 
 final class BillingRequestMandateRequestConstraintsPeriodicLimits extends TypedCollection
 {
-    protected BillingRequestMandateRequestConstraintsPeriodicLimitsItem $type;
+    protected Item $type;
 }

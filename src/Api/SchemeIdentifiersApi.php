@@ -5,13 +5,16 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CreateSchemeIdentifierBody, CreateSchemeIdentifierResponse400, CreateSchemeIdentifierResponse401,
-    CreateSchemeIdentifierResponse404, CreateSchemeIdentifierResponse422, CreateSchemeIdentifierResponse500,
-    GetSchemeIdentifiersResponse400, GetSchemeIdentifiersResponse401, GetSchemeIdentifiersResponse404,
-    GetSchemeIdentifiersResponse422, GetSchemeIdentifiersResponse500, ListSchemeIdentifierResponse400,
-    ListSchemeIdentifierResponse401, ListSchemeIdentifierResponse404, ListSchemeIdentifierResponse422,
-    ListSchemeIdentifierResponse500, SchemeIdentifierMultiResourceResponse, SchemeIdentifierSingleResourceResponse
+use \GoCardlessSDK\DTOs\{SchemeIdentifierMultiResourceResponse, SchemeIdentifierSingleResourceResponse};
+use \GoCardlessSDK\DTOs\SchemeIdentifiers\Post;
+use \GoCardlessSDK\DTOs\SchemeIdentifiers\BySchemeIdentifierId\Get\{
+    Response400 as Response4003, Response401 as Response4013, Response404 as Response4043, Response422 as Response4223,
+    Response500 as Response5003
+};
+use \GoCardlessSDK\DTOs\SchemeIdentifiers\Get\{Response400, Response401, Response404, Response422, Response500};
+use \GoCardlessSDK\DTOs\SchemeIdentifiers\Post\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\ListSchemeIdentifierQuery;
@@ -37,14 +40,14 @@ final class SchemeIdentifiersApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => SchemeIdentifierMultiResourceResponse::class, 400 => ListSchemeIdentifierResponse400::class, 401 => ListSchemeIdentifierResponse401::class, 404 => ListSchemeIdentifierResponse404::class, 422 => ListSchemeIdentifierResponse422::class, 500 => ListSchemeIdentifierResponse500::class],
+            responses: [200 => SchemeIdentifierMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        CreateSchemeIdentifierBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): SchemeIdentifierSingleResourceResponse {
@@ -60,7 +63,7 @@ final class SchemeIdentifiersApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => SchemeIdentifierSingleResourceResponse::class, 400 => CreateSchemeIdentifierResponse400::class, 401 => CreateSchemeIdentifierResponse401::class, 404 => CreateSchemeIdentifierResponse404::class, 422 => CreateSchemeIdentifierResponse422::class, 500 => CreateSchemeIdentifierResponse500::class],
+            responses: [201 => SchemeIdentifierSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -82,7 +85,7 @@ final class SchemeIdentifiersApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => SchemeIdentifierSingleResourceResponse::class, 400 => GetSchemeIdentifiersResponse400::class, 401 => GetSchemeIdentifiersResponse401::class, 404 => GetSchemeIdentifiersResponse404::class, 422 => GetSchemeIdentifiersResponse422::class, 500 => GetSchemeIdentifiersResponse500::class],
+            responses: [200 => SchemeIdentifierSingleResourceResponse::class, 400 => Response4003::class, 401 => Response4013::class, 404 => Response4043::class, 422 => Response4223::class, 500 => Response5003::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

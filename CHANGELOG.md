@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update [DTO imports](docs/OPERATIONS.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
 - Use `PayoutCurrency` for `Payout::$currency`. The wire values are unchanged.
 - Exercise date of birth submissions with a Runtime 4 connector, a typed version header and a customer DTO. Both HTTP 200 and 201 return a customer. HTTP 202 raises an exception.
 

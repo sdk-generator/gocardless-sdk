@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-use \GoCardlessSDK\DTO\Mandate;
+use \GoCardlessSDK\DTOs\Mandate;
 use \TypedArray\TypedCollection;
 
 final class EventLinkedMandates extends TypedCollection

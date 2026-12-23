@@ -5,11 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    BillingRequestWithActionSingleResourceResponse, CreateWithActionsBillingRequestsBody,
-    CreateWithActionsBillingRequestsResponse400, CreateWithActionsBillingRequestsResponse401,
-    CreateWithActionsBillingRequestsResponse404, CreateWithActionsBillingRequestsResponse422,
-    CreateWithActionsBillingRequestsResponse500
+use \GoCardlessSDK\DTOs\BillingRequestWithActionSingleResourceResponse;
+use \GoCardlessSDK\DTOs\BillingRequests\CreateWithActions\Post;
+use \GoCardlessSDK\DTOs\BillingRequests\CreateWithActions\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -18,7 +17,7 @@ use \SDKRuntime\Connector;
 final class BillingRequestsCreateWithActionsApi extends GoCardlessSDK
 {
     public static function post(
-        CreateWithActionsBillingRequestsBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): BillingRequestWithActionSingleResourceResponse {
@@ -34,7 +33,7 @@ final class BillingRequestsCreateWithActionsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => BillingRequestWithActionSingleResourceResponse::class, 400 => CreateWithActionsBillingRequestsResponse400::class, 401 => CreateWithActionsBillingRequestsResponse401::class, 404 => CreateWithActionsBillingRequestsResponse404::class, 422 => CreateWithActionsBillingRequestsResponse422::class, 500 => CreateWithActionsBillingRequestsResponse500::class],
+            responses: [201 => BillingRequestWithActionSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

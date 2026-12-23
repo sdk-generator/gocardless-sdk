@@ -5,10 +5,8 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    GetInstitutionsFromInstitutionResponse200, GetInstitutionsFromInstitutionResponse400,
-    GetInstitutionsFromInstitutionResponse401, GetInstitutionsFromInstitutionResponse404,
-    GetInstitutionsFromInstitutionResponse422, GetInstitutionsFromInstitutionResponse500
+use \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Institutions\Get\{
+    Response200, Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\GetInstitutionsFromInstitutionQuery;
@@ -23,8 +21,8 @@ final class BillingRequestsInstitutionsApi extends GoCardlessSDK
         GetInstitutionsFromInstitutionQuery $query,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
-    ): GetInstitutionsFromInstitutionResponse200 {
-        /** @var GetInstitutionsFromInstitutionResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/billing_requests/{billing_request_id}/institutions',
@@ -36,7 +34,7 @@ final class BillingRequestsInstitutionsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetInstitutionsFromInstitutionResponse200::class, 400 => GetInstitutionsFromInstitutionResponse400::class, 401 => GetInstitutionsFromInstitutionResponse401::class, 404 => GetInstitutionsFromInstitutionResponse404::class, 422 => GetInstitutionsFromInstitutionResponse422::class, 500 => GetInstitutionsFromInstitutionResponse500::class],
+            responses: [200 => Response200::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

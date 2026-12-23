@@ -5,10 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    ListOutboundPaymentImportEntryResponse400, ListOutboundPaymentImportEntryResponse401,
-    ListOutboundPaymentImportEntryResponse404, ListOutboundPaymentImportEntryResponse422,
-    ListOutboundPaymentImportEntryResponse500, OutboundPaymentImportEntryMultiResourceResponse
+use \GoCardlessSDK\DTOs\OutboundPaymentImportEntryMultiResourceResponse;
+use \GoCardlessSDK\DTOs\OutboundPaymentImportEntries\Get\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\ListOutboundPaymentImportEntryQuery;
@@ -33,7 +32,7 @@ final class OutboundPaymentImportEntriesApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => OutboundPaymentImportEntryMultiResourceResponse::class, 400 => ListOutboundPaymentImportEntryResponse400::class, 401 => ListOutboundPaymentImportEntryResponse401::class, 404 => ListOutboundPaymentImportEntryResponse404::class, 422 => ListOutboundPaymentImportEntryResponse422::class, 500 => ListOutboundPaymentImportEntryResponse500::class],
+            responses: [200 => OutboundPaymentImportEntryMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

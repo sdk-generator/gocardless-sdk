@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Query;
 
-use \GoCardlessSDK\DTO\ListWebhookQueryCreatedAt;
+use \GoCardlessSDK\DTOs\Webhooks\Get\Query\CreatedAt;
 use \SDKRuntime\Request\QueryParams;
 
 final class ListWebhookQuery extends QueryParams
@@ -12,7 +12,7 @@ final class ListWebhookQuery extends QueryParams
 
     public ?string $before;
 
-    public ListWebhookQueryCreatedAt $created_at;
+    public CreatedAt $created_at;
 
     public string|bool $is_test;
 

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-use \GoCardlessSDK\DTO\Block;
+use \GoCardlessSDK\DTOs\Block;
 use \TypedArray\TypedCollection;
 
 final class BlockMultiResourceResponseBlocks extends TypedCollection

@@ -5,10 +5,8 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    ListNegativeBalanceLimitResponse400, ListNegativeBalanceLimitResponse401, ListNegativeBalanceLimitResponse404,
-    ListNegativeBalanceLimitResponse422, ListNegativeBalanceLimitResponse500, NegativeBalanceLimitMultiResourceResponse
-};
+use \GoCardlessSDK\DTOs\NegativeBalanceLimitMultiResourceResponse;
+use \GoCardlessSDK\DTOs\NegativeBalanceLimits\Get\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\ListNegativeBalanceLimitQuery;
 use \SDKClient\Methods;
@@ -32,7 +30,7 @@ final class NegativeBalanceLimitsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => NegativeBalanceLimitMultiResourceResponse::class, 400 => ListNegativeBalanceLimitResponse400::class, 401 => ListNegativeBalanceLimitResponse401::class, 404 => ListNegativeBalanceLimitResponse404::class, 422 => ListNegativeBalanceLimitResponse422::class, 500 => ListNegativeBalanceLimitResponse500::class],
+            responses: [200 => NegativeBalanceLimitMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

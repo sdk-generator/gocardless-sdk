@@ -5,9 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CancelSubscriptionBody, CancelSubscriptionResponse400, CancelSubscriptionResponse401, CancelSubscriptionResponse404,
-    CancelSubscriptionResponse422, CancelSubscriptionResponse500, SubscriptionSingleResourceResponse
+use \GoCardlessSDK\DTOs\SubscriptionSingleResourceResponse;
+use \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Actions\Cancel\Post;
+use \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Actions\Cancel\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -18,7 +19,7 @@ final class SubscriptionsActionsCancelApi extends GoCardlessSDK
 {
     public static function postBySubscriptionId(
         string $subscription_id,
-        CancelSubscriptionBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): SubscriptionSingleResourceResponse {
@@ -35,7 +36,7 @@ final class SubscriptionsActionsCancelApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => SubscriptionSingleResourceResponse::class, 400 => CancelSubscriptionResponse400::class, 401 => CancelSubscriptionResponse401::class, 404 => CancelSubscriptionResponse404::class, 422 => CancelSubscriptionResponse422::class, 500 => CancelSubscriptionResponse500::class],
+            responses: [200 => SubscriptionSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

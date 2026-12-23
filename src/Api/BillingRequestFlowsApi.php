@@ -5,11 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    BillingRequestFlowSingleResourceResponse, CreateBillingRequestFlowBody, CreateBillingRequestFlowResponse400,
-    CreateBillingRequestFlowResponse401, CreateBillingRequestFlowResponse404, CreateBillingRequestFlowResponse422,
-    CreateBillingRequestFlowResponse500
-};
+use \GoCardlessSDK\DTOs\BillingRequestFlowSingleResourceResponse;
+use \GoCardlessSDK\DTOs\BillingRequestFlows\Post;
+use \GoCardlessSDK\DTOs\BillingRequestFlows\Post\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -17,7 +15,7 @@ use \SDKRuntime\Connector;
 final class BillingRequestFlowsApi extends GoCardlessSDK
 {
     public static function post(
-        CreateBillingRequestFlowBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): BillingRequestFlowSingleResourceResponse {
@@ -33,7 +31,7 @@ final class BillingRequestFlowsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => BillingRequestFlowSingleResourceResponse::class, 400 => CreateBillingRequestFlowResponse400::class, 401 => CreateBillingRequestFlowResponse401::class, 404 => CreateBillingRequestFlowResponse404::class, 422 => CreateBillingRequestFlowResponse422::class, 500 => CreateBillingRequestFlowResponse500::class],
+            responses: [201 => BillingRequestFlowSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

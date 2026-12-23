@@ -5,11 +5,12 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    ExportMultiResourceResponse, ExportSingleResourceResponse, GetExportsResponse400, GetExportsResponse401,
-    GetExportsResponse404, GetExportsResponse422, GetExportsResponse500, ListExportResponse400, ListExportResponse401,
-    ListExportResponse404, ListExportResponse422, ListExportResponse500
+use \GoCardlessSDK\DTOs\{ExportMultiResourceResponse, ExportSingleResourceResponse};
+use \GoCardlessSDK\DTOs\Exports\ByExportId\Get\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
+use \GoCardlessSDK\DTOs\Exports\Get\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\AfterBeforeLimitQuery;
 use \SDKClient\Methods;
@@ -34,7 +35,7 @@ final class ExportsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ExportMultiResourceResponse::class, 400 => ListExportResponse400::class, 401 => ListExportResponse401::class, 404 => ListExportResponse404::class, 422 => ListExportResponse422::class, 500 => ListExportResponse500::class],
+            responses: [200 => ExportMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -56,7 +57,7 @@ final class ExportsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ExportSingleResourceResponse::class, 400 => GetExportsResponse400::class, 401 => GetExportsResponse401::class, 404 => GetExportsResponse404::class, 422 => GetExportsResponse422::class, 500 => GetExportsResponse500::class],
+            responses: [200 => ExportSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

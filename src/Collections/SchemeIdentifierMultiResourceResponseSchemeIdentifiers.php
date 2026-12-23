@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-use \GoCardlessSDK\DTO\SchemeIdentifier;
+use \GoCardlessSDK\DTOs\SchemeIdentifier;
 use \TypedArray\TypedCollection;
 
 final class SchemeIdentifierMultiResourceResponseSchemeIdentifiers extends TypedCollection

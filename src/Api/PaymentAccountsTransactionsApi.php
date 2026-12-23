@@ -5,10 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    GetTransactionsFromPaymentAccountTransactionResponse400, GetTransactionsFromPaymentAccountTransactionResponse401,
-    GetTransactionsFromPaymentAccountTransactionResponse404, GetTransactionsFromPaymentAccountTransactionResponse422,
-    GetTransactionsFromPaymentAccountTransactionResponse500, PaymentAccountTransactionMultiResourceResponse
+use \GoCardlessSDK\DTOs\PaymentAccountTransactionMultiResourceResponse;
+use \GoCardlessSDK\DTOs\PaymentAccounts\ByPaymentAccountTransactionId\Transactions\Get\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\GetTransactionsFromPaymentAccountTransactionQuery;
@@ -36,7 +35,7 @@ final class PaymentAccountsTransactionsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => PaymentAccountTransactionMultiResourceResponse::class, 400 => GetTransactionsFromPaymentAccountTransactionResponse400::class, 401 => GetTransactionsFromPaymentAccountTransactionResponse401::class, 404 => GetTransactionsFromPaymentAccountTransactionResponse404::class, 422 => GetTransactionsFromPaymentAccountTransactionResponse422::class, 500 => GetTransactionsFromPaymentAccountTransactionResponse500::class],
+            responses: [200 => PaymentAccountTransactionMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

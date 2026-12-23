@@ -5,14 +5,21 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CreateSubscriptionBody, CreateSubscriptionResponse400, CreateSubscriptionResponse401, CreateSubscriptionResponse404,
-    CreateSubscriptionResponse422, CreateSubscriptionResponse500, GetSubscriptionsResponse400,
-    GetSubscriptionsResponse401, GetSubscriptionsResponse404, GetSubscriptionsResponse422, GetSubscriptionsResponse500,
-    ListSubscriptionResponse400, ListSubscriptionResponse401, ListSubscriptionResponse404, ListSubscriptionResponse422,
-    ListSubscriptionResponse500, SubscriptionMultiResourceResponse, SubscriptionSingleResourceResponse,
-    UpdateSubscriptionsBody, UpdateSubscriptionsResponse400, UpdateSubscriptionsResponse401,
-    UpdateSubscriptionsResponse404, UpdateSubscriptionsResponse422, UpdateSubscriptionsResponse500
+use \GoCardlessSDK\DTOs\{SubscriptionMultiResourceResponse, SubscriptionSingleResourceResponse};
+use \GoCardlessSDK\DTOs\Subscriptions\Post;
+use \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Put;
+use \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Get\{
+    Response400 as Response4003, Response401 as Response4013, Response404 as Response4043, Response422 as Response4223,
+    Response500 as Response5003
+};
+use \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Put\{
+    Response400 as Response4004, Response401 as Response4014, Response404 as Response4044, Response422 as Response4224,
+    Response500 as Response5004
+};
+use \GoCardlessSDK\DTOs\Subscriptions\Get\{Response400, Response401, Response404, Response422, Response500};
+use \GoCardlessSDK\DTOs\Subscriptions\Post\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\ListSubscriptionQuery;
@@ -38,14 +45,14 @@ final class SubscriptionsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => SubscriptionMultiResourceResponse::class, 400 => ListSubscriptionResponse400::class, 401 => ListSubscriptionResponse401::class, 404 => ListSubscriptionResponse404::class, 422 => ListSubscriptionResponse422::class, 500 => ListSubscriptionResponse500::class],
+            responses: [200 => SubscriptionMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        CreateSubscriptionBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): SubscriptionSingleResourceResponse {
@@ -61,7 +68,7 @@ final class SubscriptionsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => SubscriptionSingleResourceResponse::class, 400 => CreateSubscriptionResponse400::class, 401 => CreateSubscriptionResponse401::class, 404 => CreateSubscriptionResponse404::class, 422 => CreateSubscriptionResponse422::class, 500 => CreateSubscriptionResponse500::class],
+            responses: [201 => SubscriptionSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -83,7 +90,7 @@ final class SubscriptionsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => SubscriptionSingleResourceResponse::class, 400 => GetSubscriptionsResponse400::class, 401 => GetSubscriptionsResponse401::class, 404 => GetSubscriptionsResponse404::class, 422 => GetSubscriptionsResponse422::class, 500 => GetSubscriptionsResponse500::class],
+            responses: [200 => SubscriptionSingleResourceResponse::class, 400 => Response4003::class, 401 => Response4013::class, 404 => Response4043::class, 422 => Response4223::class, 500 => Response5003::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -91,7 +98,7 @@ final class SubscriptionsApi extends GoCardlessSDK
 
     public static function putBySubscriptionId(
         string $subscription_id,
-        UpdateSubscriptionsBody|null $body = null,
+        Put|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): SubscriptionSingleResourceResponse {
@@ -108,7 +115,7 @@ final class SubscriptionsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => SubscriptionSingleResourceResponse::class, 400 => UpdateSubscriptionsResponse400::class, 401 => UpdateSubscriptionsResponse401::class, 404 => UpdateSubscriptionsResponse404::class, 422 => UpdateSubscriptionsResponse422::class, 500 => UpdateSubscriptionsResponse500::class],
+            responses: [200 => SubscriptionSingleResourceResponse::class, 400 => Response4004::class, 401 => Response4014::class, 404 => Response4044::class, 422 => Response4224::class, 500 => Response5004::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

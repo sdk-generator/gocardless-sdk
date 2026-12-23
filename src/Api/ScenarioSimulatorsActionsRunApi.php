@@ -5,10 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    RunScenarioSimulatorBody, RunScenarioSimulatorResponse400, RunScenarioSimulatorResponse401,
-    RunScenarioSimulatorResponse404, RunScenarioSimulatorResponse422, RunScenarioSimulatorResponse500,
-    ScenarioSimulatorSingleResourceResponse
+use \GoCardlessSDK\DTOs\ScenarioSimulatorSingleResourceResponse;
+use \GoCardlessSDK\DTOs\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run\Post;
+use \GoCardlessSDK\DTOs\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -19,7 +19,7 @@ final class ScenarioSimulatorsActionsRunApi extends GoCardlessSDK
 {
     public static function postByScenarioSimulatorId(
         string $scenario_simulator_id,
-        RunScenarioSimulatorBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): ScenarioSimulatorSingleResourceResponse {
@@ -36,7 +36,7 @@ final class ScenarioSimulatorsActionsRunApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ScenarioSimulatorSingleResourceResponse::class, 400 => RunScenarioSimulatorResponse400::class, 401 => RunScenarioSimulatorResponse401::class, 404 => RunScenarioSimulatorResponse404::class, 422 => RunScenarioSimulatorResponse422::class, 500 => RunScenarioSimulatorResponse500::class],
+            responses: [200 => ScenarioSimulatorSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

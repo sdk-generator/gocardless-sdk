@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Query;
 
-use \GoCardlessSDK\DTO\ListMandateQueryCreatedAt;
+use \GoCardlessSDK\DTOs\Mandates\Get\Query\CreatedAt;
 use \GoCardlessSDK\Enums\MandateType;
 use \SDKRuntime\Request\QueryParams;
 
@@ -13,7 +13,7 @@ final class ListMandateQuery extends QueryParams
 
     public ?string $before;
 
-    public ListMandateQueryCreatedAt $created_at;
+    public CreatedAt $created_at;
 
     public string $creditor;
 

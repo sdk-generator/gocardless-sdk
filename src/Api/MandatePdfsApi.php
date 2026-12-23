@@ -5,10 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CreateMandatePdfBody, CreateMandatePdfResponse400, CreateMandatePdfResponse401, CreateMandatePdfResponse404,
-    CreateMandatePdfResponse422, CreateMandatePdfResponse500, MandatePdfSingleResourceResponse
-};
+use \GoCardlessSDK\DTOs\MandatePdfSingleResourceResponse;
+use \GoCardlessSDK\DTOs\MandatePdfs\Post;
+use \GoCardlessSDK\DTOs\MandatePdfs\Post\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -16,7 +15,7 @@ use \SDKRuntime\Connector;
 final class MandatePdfsApi extends GoCardlessSDK
 {
     public static function post(
-        CreateMandatePdfBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): MandatePdfSingleResourceResponse {
@@ -32,7 +31,7 @@ final class MandatePdfsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => MandatePdfSingleResourceResponse::class, 400 => CreateMandatePdfResponse400::class, 401 => CreateMandatePdfResponse401::class, 404 => CreateMandatePdfResponse404::class, 422 => CreateMandatePdfResponse422::class, 500 => CreateMandatePdfResponse500::class],
+            responses: [201 => MandatePdfSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -5,13 +5,21 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CreateCreditorBody, CreateCreditorResponse400, CreateCreditorResponse401, CreateCreditorResponse404,
-    CreateCreditorResponse422, CreateCreditorResponse500, CreditorMultiResourceResponse, CreditorSingleResourceResponse,
-    GetCreditorsResponse400, GetCreditorsResponse401, GetCreditorsResponse404, GetCreditorsResponse422,
-    GetCreditorsResponse500, ListCreditorResponse400, ListCreditorResponse401, ListCreditorResponse404,
-    ListCreditorResponse422, ListCreditorResponse500, UpdateCreditorsBody, UpdateCreditorsResponse400,
-    UpdateCreditorsResponse401, UpdateCreditorsResponse404, UpdateCreditorsResponse422, UpdateCreditorsResponse500
+use \GoCardlessSDK\DTOs\{CreditorMultiResourceResponse, CreditorSingleResourceResponse};
+use \GoCardlessSDK\DTOs\Creditors\Post;
+use \GoCardlessSDK\DTOs\Creditors\ByCreditorId\Put;
+use \GoCardlessSDK\DTOs\Creditors\ByCreditorId\Get\{
+    Response400 as Response4003, Response401 as Response4013, Response404 as Response4043, Response422 as Response4223,
+    Response500 as Response5003
+};
+use \GoCardlessSDK\DTOs\Creditors\ByCreditorId\Put\{
+    Response400 as Response4004, Response401 as Response4014, Response404 as Response4044, Response422 as Response4224,
+    Response500 as Response5004
+};
+use \GoCardlessSDK\DTOs\Creditors\Get\{Response400, Response401, Response404, Response422, Response500};
+use \GoCardlessSDK\DTOs\Creditors\Post\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\ListCreditorQuery;
@@ -37,14 +45,14 @@ final class CreditorsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CreditorMultiResourceResponse::class, 400 => ListCreditorResponse400::class, 401 => ListCreditorResponse401::class, 404 => ListCreditorResponse404::class, 422 => ListCreditorResponse422::class, 500 => ListCreditorResponse500::class],
+            responses: [200 => CreditorMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        CreateCreditorBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): CreditorSingleResourceResponse {
@@ -60,7 +68,7 @@ final class CreditorsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => CreditorSingleResourceResponse::class, 400 => CreateCreditorResponse400::class, 401 => CreateCreditorResponse401::class, 404 => CreateCreditorResponse404::class, 422 => CreateCreditorResponse422::class, 500 => CreateCreditorResponse500::class],
+            responses: [201 => CreditorSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -82,7 +90,7 @@ final class CreditorsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CreditorSingleResourceResponse::class, 400 => GetCreditorsResponse400::class, 401 => GetCreditorsResponse401::class, 404 => GetCreditorsResponse404::class, 422 => GetCreditorsResponse422::class, 500 => GetCreditorsResponse500::class],
+            responses: [200 => CreditorSingleResourceResponse::class, 400 => Response4003::class, 401 => Response4013::class, 404 => Response4043::class, 422 => Response4223::class, 500 => Response5003::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -90,7 +98,7 @@ final class CreditorsApi extends GoCardlessSDK
 
     public static function putByCreditorId(
         string $creditor_id,
-        UpdateCreditorsBody|null $body = null,
+        Put|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): CreditorSingleResourceResponse {
@@ -107,7 +115,7 @@ final class CreditorsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CreditorSingleResourceResponse::class, 400 => UpdateCreditorsResponse400::class, 401 => UpdateCreditorsResponse401::class, 404 => UpdateCreditorsResponse404::class, 422 => UpdateCreditorsResponse422::class, 500 => UpdateCreditorsResponse500::class],
+            responses: [200 => CreditorSingleResourceResponse::class, 400 => Response4004::class, 401 => Response4014::class, 404 => Response4044::class, 422 => Response4224::class, 500 => Response5004::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

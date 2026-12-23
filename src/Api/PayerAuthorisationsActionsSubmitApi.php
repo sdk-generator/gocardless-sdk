@@ -5,9 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    PayerAuthorisationSingleResourceResponse, SubmitPayerAuthorisationResponse400, SubmitPayerAuthorisationResponse401,
-    SubmitPayerAuthorisationResponse404, SubmitPayerAuthorisationResponse422, SubmitPayerAuthorisationResponse500
+use \GoCardlessSDK\DTOs\PayerAuthorisationSingleResourceResponse;
+use \GoCardlessSDK\DTOs\PayerAuthorisations\ByPayerAuthorisationId\Actions\Submit\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -32,7 +32,7 @@ final class PayerAuthorisationsActionsSubmitApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => PayerAuthorisationSingleResourceResponse::class, 400 => SubmitPayerAuthorisationResponse400::class, 401 => SubmitPayerAuthorisationResponse401::class, 404 => SubmitPayerAuthorisationResponse404::class, 422 => SubmitPayerAuthorisationResponse422::class, 500 => SubmitPayerAuthorisationResponse500::class],
+            responses: [200 => PayerAuthorisationSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

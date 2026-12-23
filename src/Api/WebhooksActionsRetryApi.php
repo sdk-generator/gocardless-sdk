@@ -5,9 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    RetryWebhookResponse400, RetryWebhookResponse401, RetryWebhookResponse404, RetryWebhookResponse422,
-    RetryWebhookResponse500, WebhookSingleResourceResponse
+use \GoCardlessSDK\DTOs\WebhookSingleResourceResponse;
+use \GoCardlessSDK\DTOs\Webhooks\ByWebhookId\Actions\Retry\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -32,7 +32,7 @@ final class WebhooksActionsRetryApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => WebhookSingleResourceResponse::class, 400 => RetryWebhookResponse400::class, 401 => RetryWebhookResponse401::class, 404 => RetryWebhookResponse404::class, 422 => RetryWebhookResponse422::class, 500 => RetryWebhookResponse500::class],
+            responses: [200 => WebhookSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

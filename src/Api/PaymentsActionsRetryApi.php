@@ -5,9 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    PaymentSingleResourceResponse, RetryPaymentBody, RetryPaymentResponse400, RetryPaymentResponse401,
-    RetryPaymentResponse404, RetryPaymentResponse422, RetryPaymentResponse500
+use \GoCardlessSDK\DTOs\PaymentSingleResourceResponse;
+use \GoCardlessSDK\DTOs\Payments\ByPaymentId\Actions\Retry\Post;
+use \GoCardlessSDK\DTOs\Payments\ByPaymentId\Actions\Retry\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -18,7 +19,7 @@ final class PaymentsActionsRetryApi extends GoCardlessSDK
 {
     public static function postByPaymentId(
         string $payment_id,
-        RetryPaymentBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): PaymentSingleResourceResponse {
@@ -35,7 +36,7 @@ final class PaymentsActionsRetryApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => PaymentSingleResourceResponse::class, 400 => RetryPaymentResponse400::class, 401 => RetryPaymentResponse401::class, 404 => RetryPaymentResponse404::class, 422 => RetryPaymentResponse422::class, 500 => RetryPaymentResponse500::class],
+            responses: [200 => PaymentSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

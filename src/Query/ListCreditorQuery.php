@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Query;
 
-use \GoCardlessSDK\DTO\ListCreditorQueryCreatedAt;
+use \GoCardlessSDK\DTOs\Creditors\Get\Query\CreatedAt;
 use \SDKRuntime\Request\QueryParams;
 
 final class ListCreditorQuery extends QueryParams
@@ -12,7 +12,7 @@ final class ListCreditorQuery extends QueryParams
 
     public ?string $before;
 
-    public ListCreditorQueryCreatedAt $created_at;
+    public CreatedAt $created_at;
 
     public int|string $limit;
 }

@@ -5,16 +5,21 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CreateCustomerBankAccountBody, CreateCustomerBankAccountResponse400, CreateCustomerBankAccountResponse401,
-    CreateCustomerBankAccountResponse404, CreateCustomerBankAccountResponse422, CreateCustomerBankAccountResponse500,
-    CustomerBankAccountMultiResourceResponse, CustomerBankAccountSingleResourceResponse,
-    GetCustomerBankAccountsResponse400, GetCustomerBankAccountsResponse401, GetCustomerBankAccountsResponse404,
-    GetCustomerBankAccountsResponse422, GetCustomerBankAccountsResponse500, ListCustomerBankAccountResponse400,
-    ListCustomerBankAccountResponse401, ListCustomerBankAccountResponse404, ListCustomerBankAccountResponse422,
-    ListCustomerBankAccountResponse500, UpdateCustomerBankAccountsBody, UpdateCustomerBankAccountsResponse400,
-    UpdateCustomerBankAccountsResponse401, UpdateCustomerBankAccountsResponse404, UpdateCustomerBankAccountsResponse422,
-    UpdateCustomerBankAccountsResponse500
+use \GoCardlessSDK\DTOs\{CustomerBankAccountMultiResourceResponse, CustomerBankAccountSingleResourceResponse};
+use \GoCardlessSDK\DTOs\CustomerBankAccounts\Post;
+use \GoCardlessSDK\DTOs\CustomerBankAccounts\ByCustomerBankAccountId\Put;
+use \GoCardlessSDK\DTOs\CustomerBankAccounts\ByCustomerBankAccountId\Get\{
+    Response400 as Response4003, Response401 as Response4013, Response404 as Response4043, Response422 as Response4223,
+    Response500 as Response5003
+};
+use \GoCardlessSDK\DTOs\CustomerBankAccounts\ByCustomerBankAccountId\Put\{
+    Response400 as Response4004, Response401 as Response4014, Response404 as Response4044, Response422 as Response4224,
+    Response500 as Response5004
+};
+use \GoCardlessSDK\DTOs\CustomerBankAccounts\Get\{Response400, Response401, Response404, Response422, Response500};
+use \GoCardlessSDK\DTOs\CustomerBankAccounts\Post\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\ListCustomerBankAccountQuery;
@@ -40,14 +45,14 @@ final class CustomerBankAccountsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CustomerBankAccountMultiResourceResponse::class, 400 => ListCustomerBankAccountResponse400::class, 401 => ListCustomerBankAccountResponse401::class, 404 => ListCustomerBankAccountResponse404::class, 422 => ListCustomerBankAccountResponse422::class, 500 => ListCustomerBankAccountResponse500::class],
+            responses: [200 => CustomerBankAccountMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        CreateCustomerBankAccountBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): CustomerBankAccountSingleResourceResponse {
@@ -63,7 +68,7 @@ final class CustomerBankAccountsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => CustomerBankAccountSingleResourceResponse::class, 400 => CreateCustomerBankAccountResponse400::class, 401 => CreateCustomerBankAccountResponse401::class, 404 => CreateCustomerBankAccountResponse404::class, 422 => CreateCustomerBankAccountResponse422::class, 500 => CreateCustomerBankAccountResponse500::class],
+            responses: [201 => CustomerBankAccountSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -85,7 +90,7 @@ final class CustomerBankAccountsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CustomerBankAccountSingleResourceResponse::class, 400 => GetCustomerBankAccountsResponse400::class, 401 => GetCustomerBankAccountsResponse401::class, 404 => GetCustomerBankAccountsResponse404::class, 422 => GetCustomerBankAccountsResponse422::class, 500 => GetCustomerBankAccountsResponse500::class],
+            responses: [200 => CustomerBankAccountSingleResourceResponse::class, 400 => Response4003::class, 401 => Response4013::class, 404 => Response4043::class, 422 => Response4223::class, 500 => Response5003::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -93,7 +98,7 @@ final class CustomerBankAccountsApi extends GoCardlessSDK
 
     public static function putByCustomerBankAccountId(
         string $customer_bank_account_id,
-        UpdateCustomerBankAccountsBody|null $body = null,
+        Put|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): CustomerBankAccountSingleResourceResponse {
@@ -110,7 +115,7 @@ final class CustomerBankAccountsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CustomerBankAccountSingleResourceResponse::class, 400 => UpdateCustomerBankAccountsResponse400::class, 401 => UpdateCustomerBankAccountsResponse401::class, 404 => UpdateCustomerBankAccountsResponse404::class, 422 => UpdateCustomerBankAccountsResponse422::class, 500 => UpdateCustomerBankAccountsResponse500::class],
+            responses: [200 => CustomerBankAccountSingleResourceResponse::class, 400 => Response4004::class, 401 => Response4014::class, 404 => Response4044::class, 422 => Response4224::class, 500 => Response5004::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

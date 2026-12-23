@@ -5,9 +5,8 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    GetFundsAvailabilityResponse200, GetFundsAvailabilityResponse400, GetFundsAvailabilityResponse401,
-    GetFundsAvailabilityResponse404, GetFundsAvailabilityResponse422, GetFundsAvailabilityResponse500
+use \GoCardlessSDK\DTOs\FundsAvailability\ByMandateId\Get\{
+    Response200, Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\GetFundsAvailabilityQuery;
@@ -22,8 +21,8 @@ final class FundsAvailabilityApi extends GoCardlessSDK
         ?GetFundsAvailabilityQuery $query = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
-    ): GetFundsAvailabilityResponse200 {
-        /** @var GetFundsAvailabilityResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/funds_availability/{mandate_id}',
@@ -35,7 +34,7 @@ final class FundsAvailabilityApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetFundsAvailabilityResponse200::class, 400 => GetFundsAvailabilityResponse400::class, 401 => GetFundsAvailabilityResponse401::class, 404 => GetFundsAvailabilityResponse404::class, 422 => GetFundsAvailabilityResponse422::class, 500 => GetFundsAvailabilityResponse500::class],
+            responses: [200 => Response200::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

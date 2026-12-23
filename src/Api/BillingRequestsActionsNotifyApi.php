@@ -5,10 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    BillingRequestSingleResourceResponse, NotifyBillingRequestBody, NotifyBillingRequestResponse400,
-    NotifyBillingRequestResponse401, NotifyBillingRequestResponse404, NotifyBillingRequestResponse422,
-    NotifyBillingRequestResponse500
+use \GoCardlessSDK\DTOs\BillingRequestSingleResourceResponse;
+use \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\Notify\Post;
+use \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\Notify\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -19,7 +19,7 @@ final class BillingRequestsActionsNotifyApi extends GoCardlessSDK
 {
     public static function postByBillingRequestId(
         string $billing_request_id,
-        NotifyBillingRequestBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): BillingRequestSingleResourceResponse {
@@ -36,7 +36,7 @@ final class BillingRequestsActionsNotifyApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingRequestSingleResourceResponse::class, 400 => NotifyBillingRequestResponse400::class, 401 => NotifyBillingRequestResponse401::class, 404 => NotifyBillingRequestResponse404::class, 422 => NotifyBillingRequestResponse422::class, 500 => NotifyBillingRequestResponse500::class],
+            responses: [200 => BillingRequestSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-use \GoCardlessSDK\DTO\BillingRequestInstalmentsWithDatesStringableItem;
+use \GoCardlessSDK\DTOs\BillingRequestInstalmentsWithDatesStringable\Item;
 use \TypedArray\TypedCollection;
 
 final class BillingRequestInstalmentsWithDatesStringable extends TypedCollection
 {
-    protected BillingRequestInstalmentsWithDatesStringableItem $type;
+    protected Item $type;
 }

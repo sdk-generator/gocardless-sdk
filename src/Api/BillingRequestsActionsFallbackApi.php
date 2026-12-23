@@ -5,9 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    BillingRequestSingleResourceResponse, FallbackBillingRequestResponse400, FallbackBillingRequestResponse401,
-    FallbackBillingRequestResponse404, FallbackBillingRequestResponse422, FallbackBillingRequestResponse500
+use \GoCardlessSDK\DTOs\BillingRequestSingleResourceResponse;
+use \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\Fallback\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -32,7 +32,7 @@ final class BillingRequestsActionsFallbackApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingRequestSingleResourceResponse::class, 400 => FallbackBillingRequestResponse400::class, 401 => FallbackBillingRequestResponse401::class, 404 => FallbackBillingRequestResponse404::class, 422 => FallbackBillingRequestResponse422::class, 500 => FallbackBillingRequestResponse500::class],
+            responses: [200 => BillingRequestSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

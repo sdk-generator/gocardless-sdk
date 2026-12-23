@@ -5,10 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    LogoSingleResourceResponse, LogosBrandingBody, LogosBrandingResponse400, LogosBrandingResponse401,
-    LogosBrandingResponse404, LogosBrandingResponse422, LogosBrandingResponse500
-};
+use \GoCardlessSDK\DTOs\LogoSingleResourceResponse;
+use \GoCardlessSDK\DTOs\Branding\Logos\Post;
+use \GoCardlessSDK\DTOs\Branding\Logos\Post\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -16,7 +15,7 @@ use \SDKRuntime\Connector;
 final class BrandingLogosApi extends GoCardlessSDK
 {
     public static function post(
-        LogosBrandingBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): LogoSingleResourceResponse {
@@ -32,7 +31,7 @@ final class BrandingLogosApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => LogoSingleResourceResponse::class, 400 => LogosBrandingResponse400::class, 401 => LogosBrandingResponse401::class, 404 => LogosBrandingResponse404::class, 422 => LogosBrandingResponse422::class, 500 => LogosBrandingResponse500::class],
+            responses: [201 => LogoSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

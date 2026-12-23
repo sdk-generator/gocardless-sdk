@@ -5,10 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    BillingRequestSingleResourceResponse, ChooseCurrencyBillingRequestBody, ChooseCurrencyBillingRequestResponse400,
-    ChooseCurrencyBillingRequestResponse401, ChooseCurrencyBillingRequestResponse404,
-    ChooseCurrencyBillingRequestResponse422, ChooseCurrencyBillingRequestResponse500
+use \GoCardlessSDK\DTOs\BillingRequestSingleResourceResponse;
+use \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\ChooseCurrency\Post;
+use \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Actions\ChooseCurrency\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -19,7 +19,7 @@ final class BillingRequestsActionsChooseCurrencyApi extends GoCardlessSDK
 {
     public static function postByBillingRequestId(
         string $billing_request_id,
-        ChooseCurrencyBillingRequestBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): BillingRequestSingleResourceResponse {
@@ -36,7 +36,7 @@ final class BillingRequestsActionsChooseCurrencyApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingRequestSingleResourceResponse::class, 400 => ChooseCurrencyBillingRequestResponse400::class, 401 => ChooseCurrencyBillingRequestResponse401::class, 404 => ChooseCurrencyBillingRequestResponse404::class, 422 => ChooseCurrencyBillingRequestResponse422::class, 500 => ChooseCurrencyBillingRequestResponse500::class],
+            responses: [200 => BillingRequestSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

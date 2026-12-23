@@ -5,12 +5,13 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CreateRedirectFlowBody, CreateRedirectFlowResponse400, CreateRedirectFlowResponse401, CreateRedirectFlowResponse404,
-    CreateRedirectFlowResponse422, CreateRedirectFlowResponse500, GetRedirectFlowsResponse400,
-    GetRedirectFlowsResponse401, GetRedirectFlowsResponse404, GetRedirectFlowsResponse422, GetRedirectFlowsResponse500,
-    RedirectFlowSingleResourceResponse
+use \GoCardlessSDK\DTOs\RedirectFlowSingleResourceResponse;
+use \GoCardlessSDK\DTOs\RedirectFlows\Post;
+use \GoCardlessSDK\DTOs\RedirectFlows\ByRedirectFlowId\Get\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
+use \GoCardlessSDK\DTOs\RedirectFlows\Post\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -19,7 +20,7 @@ use \SDKRuntime\Request\UriParams;
 final class RedirectFlowsApi extends GoCardlessSDK
 {
     public static function post(
-        CreateRedirectFlowBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): RedirectFlowSingleResourceResponse {
@@ -35,7 +36,7 @@ final class RedirectFlowsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => RedirectFlowSingleResourceResponse::class, 400 => CreateRedirectFlowResponse400::class, 401 => CreateRedirectFlowResponse401::class, 404 => CreateRedirectFlowResponse404::class, 422 => CreateRedirectFlowResponse422::class, 500 => CreateRedirectFlowResponse500::class],
+            responses: [201 => RedirectFlowSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -57,7 +58,7 @@ final class RedirectFlowsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => RedirectFlowSingleResourceResponse::class, 400 => GetRedirectFlowsResponse400::class, 401 => GetRedirectFlowsResponse401::class, 404 => GetRedirectFlowsResponse404::class, 422 => GetRedirectFlowsResponse422::class, 500 => GetRedirectFlowsResponse500::class],
+            responses: [200 => RedirectFlowSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

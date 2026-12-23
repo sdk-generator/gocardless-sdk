@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Query;
 
-use \GoCardlessSDK\DTO\ListSubscriptionQueryCreatedAt;
+use \GoCardlessSDK\DTOs\Subscriptions\Get\Query\CreatedAt;
 use \SDKRuntime\Request\QueryParams;
 
 final class ListSubscriptionQuery extends QueryParams
@@ -12,7 +12,7 @@ final class ListSubscriptionQuery extends QueryParams
 
     public ?string $before;
 
-    public ListSubscriptionQueryCreatedAt $created_at;
+    public CreatedAt $created_at;
 
     public string $customer;
 

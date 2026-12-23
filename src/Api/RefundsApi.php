@@ -5,13 +5,21 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CreateRefundBody, CreateRefundResponse400, CreateRefundResponse401, CreateRefundResponse404,
-    CreateRefundResponse422, CreateRefundResponse500, GetRefundsResponse400, GetRefundsResponse401,
-    GetRefundsResponse404, GetRefundsResponse422, GetRefundsResponse500, ListRefundResponse400, ListRefundResponse401,
-    ListRefundResponse404, ListRefundResponse422, ListRefundResponse500, RefundMultiResourceResponse,
-    RefundSingleResourceResponse, UpdateRefundsBody, UpdateRefundsResponse400, UpdateRefundsResponse401,
-    UpdateRefundsResponse404, UpdateRefundsResponse422, UpdateRefundsResponse500
+use \GoCardlessSDK\DTOs\{RefundMultiResourceResponse, RefundSingleResourceResponse};
+use \GoCardlessSDK\DTOs\Refunds\Post;
+use \GoCardlessSDK\DTOs\Refunds\ByRefundId\Put;
+use \GoCardlessSDK\DTOs\Refunds\ByRefundId\Get\{
+    Response400 as Response4003, Response401 as Response4013, Response404 as Response4043, Response422 as Response4223,
+    Response500 as Response5003
+};
+use \GoCardlessSDK\DTOs\Refunds\ByRefundId\Put\{
+    Response400 as Response4004, Response401 as Response4014, Response404 as Response4044, Response422 as Response4224,
+    Response500 as Response5004
+};
+use \GoCardlessSDK\DTOs\Refunds\Get\{Response400, Response401, Response404, Response422, Response500};
+use \GoCardlessSDK\DTOs\Refunds\Post\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\ListRefundQuery;
@@ -37,14 +45,14 @@ final class RefundsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => RefundMultiResourceResponse::class, 400 => ListRefundResponse400::class, 401 => ListRefundResponse401::class, 404 => ListRefundResponse404::class, 422 => ListRefundResponse422::class, 500 => ListRefundResponse500::class],
+            responses: [200 => RefundMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        CreateRefundBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): RefundSingleResourceResponse {
@@ -60,7 +68,7 @@ final class RefundsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => RefundSingleResourceResponse::class, 400 => CreateRefundResponse400::class, 401 => CreateRefundResponse401::class, 404 => CreateRefundResponse404::class, 422 => CreateRefundResponse422::class, 500 => CreateRefundResponse500::class],
+            responses: [201 => RefundSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -82,7 +90,7 @@ final class RefundsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => RefundSingleResourceResponse::class, 400 => GetRefundsResponse400::class, 401 => GetRefundsResponse401::class, 404 => GetRefundsResponse404::class, 422 => GetRefundsResponse422::class, 500 => GetRefundsResponse500::class],
+            responses: [200 => RefundSingleResourceResponse::class, 400 => Response4003::class, 401 => Response4013::class, 404 => Response4043::class, 422 => Response4223::class, 500 => Response5003::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -90,7 +98,7 @@ final class RefundsApi extends GoCardlessSDK
 
     public static function putByRefundId(
         string $refund_id,
-        UpdateRefundsBody|null $body = null,
+        Put|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): RefundSingleResourceResponse {
@@ -107,7 +115,7 @@ final class RefundsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => RefundSingleResourceResponse::class, 400 => UpdateRefundsResponse400::class, 401 => UpdateRefundsResponse401::class, 404 => UpdateRefundsResponse404::class, 422 => UpdateRefundsResponse422::class, 500 => UpdateRefundsResponse500::class],
+            responses: [200 => RefundSingleResourceResponse::class, 400 => Response4004::class, 401 => Response4014::class, 404 => Response4044::class, 422 => Response4224::class, 500 => Response5004::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -5,10 +5,9 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    BillingRequestFlowSingleResourceResponse, InitialiseBillingRequestFlowResponse400,
-    InitialiseBillingRequestFlowResponse401, InitialiseBillingRequestFlowResponse404,
-    InitialiseBillingRequestFlowResponse422, InitialiseBillingRequestFlowResponse500
+use \GoCardlessSDK\DTOs\BillingRequestFlowSingleResourceResponse;
+use \GoCardlessSDK\DTOs\BillingRequestFlows\ByBillingRequestFlowId\Actions\Initialise\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -33,7 +32,7 @@ final class BillingRequestFlowsActionsInitialiseApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingRequestFlowSingleResourceResponse::class, 400 => InitialiseBillingRequestFlowResponse400::class, 401 => InitialiseBillingRequestFlowResponse401::class, 404 => InitialiseBillingRequestFlowResponse404::class, 422 => InitialiseBillingRequestFlowResponse422::class, 500 => InitialiseBillingRequestFlowResponse500::class],
+            responses: [200 => BillingRequestFlowSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

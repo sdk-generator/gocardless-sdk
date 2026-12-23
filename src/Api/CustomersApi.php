@@ -5,15 +5,25 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CreateCustomerBody, CreateCustomerResponse400, CreateCustomerResponse401, CreateCustomerResponse404,
-    CreateCustomerResponse422, CreateCustomerResponse500, CustomerMultiResourceResponse, CustomerSingleResourceResponse,
-    DeleteCustomersBody, DeleteCustomersResponse400, DeleteCustomersResponse401, DeleteCustomersResponse404,
-    DeleteCustomersResponse422, DeleteCustomersResponse500, GetCustomersResponse400, GetCustomersResponse401,
-    GetCustomersResponse404, GetCustomersResponse422, GetCustomersResponse500, ListCustomerResponse400,
-    ListCustomerResponse401, ListCustomerResponse404, ListCustomerResponse422, ListCustomerResponse500,
-    UpdateCustomersBody, UpdateCustomersResponse400, UpdateCustomersResponse401, UpdateCustomersResponse404,
-    UpdateCustomersResponse422, UpdateCustomersResponse500
+use \GoCardlessSDK\DTOs\{CustomerMultiResourceResponse, CustomerSingleResourceResponse};
+use \GoCardlessSDK\DTOs\Customers\Post;
+use \GoCardlessSDK\DTOs\Customers\ByCustomerId\{Delete, Put};
+use \GoCardlessSDK\DTOs\Customers\ByCustomerId\Delete\{
+    Response400 as Response4003, Response401 as Response4013, Response404 as Response4043, Response422 as Response4223,
+    Response500 as Response5003
+};
+use \GoCardlessSDK\DTOs\Customers\ByCustomerId\Get\{
+    Response400 as Response4004, Response401 as Response4014, Response404 as Response4044, Response422 as Response4224,
+    Response500 as Response5004
+};
+use \GoCardlessSDK\DTOs\Customers\ByCustomerId\Put\{
+    Response400 as Response4005, Response401 as Response4015, Response404 as Response4045, Response422 as Response4225,
+    Response500 as Response5005
+};
+use \GoCardlessSDK\DTOs\Customers\Get\{Response400, Response401, Response404, Response422, Response500};
+use \GoCardlessSDK\DTOs\Customers\Post\{
+    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
+    Response500 as Response5002
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \GoCardlessSDK\Query\ListCustomerQuery;
@@ -39,14 +49,14 @@ final class CustomersApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CustomerMultiResourceResponse::class, 400 => ListCustomerResponse400::class, 401 => ListCustomerResponse401::class, 404 => ListCustomerResponse404::class, 422 => ListCustomerResponse422::class, 500 => ListCustomerResponse500::class],
+            responses: [200 => CustomerMultiResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        CreateCustomerBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): CustomerSingleResourceResponse {
@@ -62,7 +72,7 @@ final class CustomersApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => CustomerSingleResourceResponse::class, 400 => CreateCustomerResponse400::class, 401 => CreateCustomerResponse401::class, 404 => CreateCustomerResponse404::class, 422 => CreateCustomerResponse422::class, 500 => CreateCustomerResponse500::class],
+            responses: [201 => CustomerSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -70,7 +80,7 @@ final class CustomersApi extends GoCardlessSDK
 
     public static function deleteByCustomerId(
         string $customer_id,
-        DeleteCustomersBody|null $body = null,
+        Delete|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): void {
@@ -86,7 +96,7 @@ final class CustomersApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 400 => DeleteCustomersResponse400::class, 401 => DeleteCustomersResponse401::class, 404 => DeleteCustomersResponse404::class, 422 => DeleteCustomersResponse422::class, 500 => DeleteCustomersResponse500::class],
+            responses: [204 => null, 400 => Response4003::class, 401 => Response4013::class, 404 => Response4043::class, 422 => Response4223::class, 500 => Response5003::class],
             connector: self::connection($connector),
         );
     }
@@ -107,7 +117,7 @@ final class CustomersApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CustomerSingleResourceResponse::class, 400 => GetCustomersResponse400::class, 401 => GetCustomersResponse401::class, 404 => GetCustomersResponse404::class, 422 => GetCustomersResponse422::class, 500 => GetCustomersResponse500::class],
+            responses: [200 => CustomerSingleResourceResponse::class, 400 => Response4004::class, 401 => Response4014::class, 404 => Response4044::class, 422 => Response4224::class, 500 => Response5004::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -115,7 +125,7 @@ final class CustomersApi extends GoCardlessSDK
 
     public static function putByCustomerId(
         string $customer_id,
-        UpdateCustomersBody|null $body = null,
+        Put|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): CustomerSingleResourceResponse {
@@ -132,7 +142,7 @@ final class CustomersApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CustomerSingleResourceResponse::class, 400 => UpdateCustomersResponse400::class, 401 => UpdateCustomersResponse401::class, 404 => UpdateCustomersResponse404::class, 422 => UpdateCustomersResponse422::class, 500 => UpdateCustomersResponse500::class],
+            responses: [200 => CustomerSingleResourceResponse::class, 400 => Response4005::class, 401 => Response4015::class, 404 => Response4045::class, 422 => Response4225::class, 500 => Response5005::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

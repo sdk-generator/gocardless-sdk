@@ -5,10 +5,10 @@ namespace GoCardlessSDK\Api;
 
 use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
-use \GoCardlessSDK\DTO\{
-    CustomerSingleResourceResponse, DateOfBirthCustomerBody, DateOfBirthCustomerResponse400,
-    DateOfBirthCustomerResponse401, DateOfBirthCustomerResponse404, DateOfBirthCustomerResponse422,
-    DateOfBirthCustomerResponse500
+use \GoCardlessSDK\DTOs\CustomerSingleResourceResponse;
+use \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post;
+use \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post\{
+    Response400, Response401, Response404, Response422, Response500
 };
 use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
 use \SDKClient\Methods;
@@ -19,7 +19,7 @@ final class CustomersDateOfBirthApi extends GoCardlessSDK
 {
     public static function postByCustomerId(
         string $customer_id,
-        DateOfBirthCustomerBody|null $body = null,
+        Post|null $body = null,
         GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
         ?Connector $connector = null,
     ): CustomerSingleResourceResponse {
@@ -36,7 +36,7 @@ final class CustomersDateOfBirthApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CustomerSingleResourceResponse::class, 201 => CustomerSingleResourceResponse::class, 400 => DateOfBirthCustomerResponse400::class, 401 => DateOfBirthCustomerResponse401::class, 404 => DateOfBirthCustomerResponse404::class, 422 => DateOfBirthCustomerResponse422::class, 500 => DateOfBirthCustomerResponse500::class],
+            responses: [200 => CustomerSingleResourceResponse::class, 201 => CustomerSingleResourceResponse::class, 400 => Response400::class, 401 => Response401::class, 404 => Response404::class, 422 => Response422::class, 500 => Response500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

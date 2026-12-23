@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Query;
 
-use \GoCardlessSDK\DTO\ListEventQueryCreatedAt;
+use \GoCardlessSDK\DTOs\Events\Get\Query\CreatedAt;
 use \GoCardlessSDK\Enums\{EventIncludeResourceType, EventResourceType};
 use \SDKRuntime\Request\QueryParams;
 
@@ -17,7 +17,7 @@ final class ListEventQuery extends QueryParams
 
     public string $billing_request;
 
-    public ListEventQueryCreatedAt $created_at;
+    public CreatedAt $created_at;
 
     public string $creditor;
 

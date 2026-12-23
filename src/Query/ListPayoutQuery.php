@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\Query;
 
 use \GoCardlessSDK\Collections\StringMap;
-use \GoCardlessSDK\DTO\ListPayoutQueryCreatedAt;
+use \GoCardlessSDK\DTOs\Payouts\Get\Query\CreatedAt;
 use \GoCardlessSDK\Enums\{PayoutCurrency, PayoutPayoutType, PayoutStatus};
 use \SDKRuntime\Request\QueryParams;
 
@@ -14,7 +14,7 @@ final class ListPayoutQuery extends QueryParams
 
     public ?string $before;
 
-    public ListPayoutQueryCreatedAt $created_at;
+    public CreatedAt $created_at;
 
     public string $creditor;
 
