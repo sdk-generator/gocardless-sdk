@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace GoCardlessSDK\Enums;
+namespace GoCardlessSDK\Enums\BillingRequestActions\Item;
 
-enum Adapter: string
+enum BankAuthorisationAdapter: string
 {
     case Ais = 'ais';
     case BankPayRecurring = 'bank_pay_recurring';

@@ -4,12 +4,13 @@ declare(strict_types=1);
 namespace GoCardlessSDK\Query;
 
 use \GoCardlessSDK\DTOs\Customers\Get\Query\CreatedAt;
-use \GoCardlessSDK\Enums\{ActionRequired, CustomerCurrency, CustomerSortDirection, CustomerSortField};
+use \GoCardlessSDK\Enums\{CustomerCurrency, CustomerSortDirection, CustomerSortField};
+use \GoCardlessSDK\Enums\Customers\Get\QueryActionRequired;
 use \SDKRuntime\Request\QueryParams;
 
 final class ListCustomerQuery extends QueryParams
 {
-    public ActionRequired $action_required;
+    public QueryActionRequired $action_required;
 
     public ?string $after;
 

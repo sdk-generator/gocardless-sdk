@@ -13,6 +13,8 @@ Customers, mandates, payments, subscriptions, billing requests, payouts and refu
 
 ## Runtime 4 preview
 
+See the [enum imports](docs/OPERATIONS.md#enum-imports) when upgrading from a previous preview.
+
 Import [`Post`](docs/OPERATIONS.md#dto-imports) from `GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth`.
 
 Use [`PayoutCurrency`](docs/OPERATIONS.md#enum-example) for `Payout::$currency`.

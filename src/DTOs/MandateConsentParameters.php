@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Enums\{MandatePeriod, PeriodAlignment};
+use \GoCardlessSDK\Enums\{MandateConsentParametersPeriodAlignment, MandatePeriod};
 use \SDKRuntime\Models\DTO;
 
 final class MandateConsentParameters extends DTO
@@ -24,7 +24,7 @@ final class MandateConsentParameters extends DTO
 
     public MandatePeriod $period;
 
-    public PeriodAlignment $period_alignment;
+    public MandateConsentParametersPeriodAlignment $period_alignment;
 
     public string $scheme;
 

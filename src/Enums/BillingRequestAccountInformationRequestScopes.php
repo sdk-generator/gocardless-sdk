@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Enums;
 
-enum Scopes: string
+enum BillingRequestAccountInformationRequestScopes: string
 {
     case AccountVerification = 'account_verification';
 }

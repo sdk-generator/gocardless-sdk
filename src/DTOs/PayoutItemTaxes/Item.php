@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\PayoutItemTaxes;
 
-use \GoCardlessSDK\Enums\Currency;
+use \GoCardlessSDK\Enums\PayoutItemTaxes\ItemCurrency;
 use \SDKRuntime\Models\DTO;
 
 final class Item extends DTO
 {
     public string $amount;
 
-    public Currency $currency;
+    public ItemCurrency $currency;
 
     public ?string $destination_amount;
 

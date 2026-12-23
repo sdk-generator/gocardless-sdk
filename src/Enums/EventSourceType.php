@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Enums;
 
-enum Type: string
+enum EventSourceType: string
 {
     case AccessToken = 'access_token';
     case App = 'app';

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Enums;
 
-enum Currency: string
+enum PaymentFxFxCurrency: string
 {
     case AUD = 'AUD';
     case CAD = 'CAD';

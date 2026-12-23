@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Enums;
 
-enum Scheme: string
+enum PayerAuthorisationMandateScheme: string
 {
     case Ach = 'ach';
     case Autogiro = 'autogiro';
@@ -14,8 +14,5 @@ enum Scheme: string
     case FasterPayments = 'faster_payments';
     case Pad = 'pad';
     case PayTo = 'pay_to';
-    case SepaCor1 = 'sepa_cor1';
     case SepaCore = 'sepa_core';
-    case SepaCreditTransfer = 'sepa_credit_transfer';
-    case SepaInstantCreditTransfer = 'sepa_instant_credit_transfer';
 }

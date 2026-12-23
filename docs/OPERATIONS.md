@@ -1,5 +1,13 @@
 # GoCardless SDK for PHP: operations
 
+## Enum imports
+
+For the Runtime 4 preview, import the enum declared on the field. Inline enum names include their parent. For example, [`EventSourceType`](../src/Enums/EventSourceType.php) is imported as follows.
+
+```php
+use \GoCardlessSDK\Enums\EventSourceType;
+```
+
 ## DTO imports
 
 In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Post`](../src/DTOs/Customers/ByCustomerId/DateOfBirth/Post.php) in this SDK.

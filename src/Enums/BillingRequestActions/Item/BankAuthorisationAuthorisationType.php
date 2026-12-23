@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace GoCardlessSDK\Enums;
+namespace GoCardlessSDK\Enums\BillingRequestActions\Item;
 
-enum AuthorisationType: string
+enum BankAuthorisationAuthorisationType: string
 {
     case Ais = 'ais';
     case Mandate = 'mandate';

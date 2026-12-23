@@ -3,14 +3,16 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\OutboundPaymentVerifications;
 
-use \GoCardlessSDK\Enums\{Result, Type3};
+use \GoCardlessSDK\Enums\OutboundPaymentVerifications\{
+    RecipientBankAccountHolderVerificationResult, RecipientBankAccountHolderVerificationType
+};
 use \SDKRuntime\Models\DTO;
 
 final class RecipientBankAccountHolderVerification extends DTO
 {
     public ?string $actual_account_name;
 
-    public Result $result;
+    public RecipientBankAccountHolderVerificationResult $result;
 
-    public Type3 $type;
+    public RecipientBankAccountHolderVerificationType $type;
 }

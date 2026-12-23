@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace GoCardlessSDK\Enums;
+namespace GoCardlessSDK\Enums\BillingRequestMandateRequestConstraints\PeriodicLimits;
 
-enum Period: string
+enum ItemPeriod: string
 {
     case Day = 'day';
     case Flexible = 'flexible';

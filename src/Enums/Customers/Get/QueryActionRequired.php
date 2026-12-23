@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace GoCardlessSDK\Enums;
+namespace GoCardlessSDK\Enums\Customers\Get;
 
-enum ActionRequired: string
+enum QueryActionRequired: string
 {
     case FalseModel = 'false';
     case TrueModel = 'true';

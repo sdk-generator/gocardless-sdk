@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\BillingRequestActions\Item;
 
-use \GoCardlessSDK\Enums\{Adapter, AuthorisationType};
+use \GoCardlessSDK\Enums\BillingRequestActions\Item\{BankAuthorisationAdapter, BankAuthorisationAuthorisationType};
 use \SDKRuntime\Models\DTO;
 
 final class BankAuthorisation extends DTO
 {
-    public Adapter $adapter;
+    public BankAuthorisationAdapter $adapter;
 
-    public AuthorisationType $authorisation_type;
+    public BankAuthorisationAuthorisationType $authorisation_type;
 }

@@ -5,7 +5,7 @@ namespace GoCardlessSDK\DTOs\BillingRequestActions;
 
 use \GoCardlessSDK\Collections\Strings;
 use \GoCardlessSDK\DTOs\BillingRequestActions\Item\{BankAuthorisation, CollectCustomerDetails};
-use \GoCardlessSDK\Enums\{InstitutionGuessStatus, Status, Type2};
+use \GoCardlessSDK\Enums\BillingRequestActions\{ItemInstitutionGuessStatus, ItemStatus, ItemType};
 use \SDKRuntime\Models\DTO;
 
 final class Item extends DTO
@@ -20,13 +20,13 @@ final class Item extends DTO
 
     public Strings $completes_actions;
 
-    public InstitutionGuessStatus $institution_guess_status;
+    public ItemInstitutionGuessStatus $institution_guess_status;
 
     public bool $required;
 
     public Strings $requires_actions;
 
-    public Status $status;
+    public ItemStatus $status;
 
-    public Type2 $type;
+    public ItemType $type;
 }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Enums\Scheme2;
+use \GoCardlessSDK\Enums\PayerAuthorisationMandateScheme;
 use \SDKRuntime\Models\DTO;
 
 final class PayerAuthorisationMandate extends DTO
@@ -15,5 +15,5 @@ final class PayerAuthorisationMandate extends DTO
 
     public ?string $reference;
 
-    public ?Scheme2 $scheme;
+    public ?PayerAuthorisationMandateScheme $scheme;
 }

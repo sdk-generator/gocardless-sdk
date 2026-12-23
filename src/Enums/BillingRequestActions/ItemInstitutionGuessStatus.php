@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace GoCardlessSDK\Enums;
+namespace GoCardlessSDK\Enums\BillingRequestActions;
 
-enum InstitutionGuessStatus: string
+enum ItemInstitutionGuessStatus: string
 {
     case Failed = 'failed';
     case NotNeeded = 'not_needed';

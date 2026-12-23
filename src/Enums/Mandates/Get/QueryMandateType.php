@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace GoCardlessSDK\Enums;
+namespace GoCardlessSDK\Enums\Mandates\Get;
 
-enum MandateType: string
+enum QueryMandateType: string
 {
     case BankDebit = 'bank_debit';
     case Instant = 'instant';

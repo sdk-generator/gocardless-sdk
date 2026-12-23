@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\Enums;
 
-enum Origin: string
+enum EventDetailsOrigin: string
 {
     case Api = 'api';
     case Bank = 'bank';
