@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{PaymentAccountTransactionCurrency, PaymentAccountTransactionDirection};
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class PaymentAccountTransaction extends DTO
@@ -29,7 +27,4 @@ final class PaymentAccountTransaction extends DTO
     public string $reference;
 
     public string $value_date;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

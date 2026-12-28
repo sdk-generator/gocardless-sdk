@@ -4,9 +4,8 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{OutboundPaymentCurrency, OutboundPaymentScheme, OutboundPaymentStatus};
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class OutboundPayment extends DTO
@@ -37,7 +36,4 @@ final class OutboundPayment extends DTO
     public OutboundPaymentStatus $status;
 
     public ?OutboundPaymentVerifications $verifications;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

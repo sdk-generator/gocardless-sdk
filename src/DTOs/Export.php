@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\ExportExportType;
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class Export extends DTO
@@ -21,7 +19,4 @@ final class Export extends DTO
     public ExportExportType $export_type;
 
     public string $id;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

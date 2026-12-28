@@ -7,16 +7,16 @@ use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\BalanceMultiResourceResponse;
 use \GoCardlessSDK\DTOs\Balances\Get\{Response400, Response401, Response404, Response422, Response500};
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
-use \GoCardlessSDK\Query\ListBalanceQuery;
+use \GoCardlessSDK\Headers\Balances\Get as BalancesGet;
+use \GoCardlessSDK\Query\Balances\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class BalancesApi extends GoCardlessSDK
 {
     public static function get(
-        ListBalanceQuery $query,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        Get $query,
+        BalancesGet $headers = new BalancesGet(),
         ?Connector $connector = null,
     ): BalanceMultiResourceResponse {
         /** @var BalanceMultiResourceResponse $result */

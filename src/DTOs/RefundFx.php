@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Enums\RefundFxFxCurrency;
+use \GoCardlessSDK\Enums\PaymentFxFxCurrency;
 use \SDKRuntime\Models\DTO;
 
 final class RefundFx extends DTO
@@ -14,5 +14,5 @@ final class RefundFx extends DTO
 
     public string|int|null $fx_amount;
 
-    public ?RefundFxFxCurrency $fx_currency;
+    public ?PaymentFxFxCurrency $fx_currency;
 }

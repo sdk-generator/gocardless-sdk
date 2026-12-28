@@ -3,9 +3,8 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\{InstitutionRoles, ValueMap};
+use \GoCardlessSDK\Collections\InstitutionRoles;
 use \GoCardlessSDK\Enums\InstitutionStatus;
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class Institution extends DTO
@@ -25,7 +24,4 @@ final class Institution extends DTO
     public InstitutionRoles $roles;
 
     public InstitutionStatus $status;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

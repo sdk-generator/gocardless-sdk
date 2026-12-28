@@ -7,16 +7,16 @@ use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\InstitutionMultiResourceResponse;
 use \GoCardlessSDK\DTOs\Institutions\Get\{Response400, Response401, Response404, Response422, Response500};
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
-use \GoCardlessSDK\Query\ListInstitutionQuery;
+use \GoCardlessSDK\Headers\Institutions\Get as InstitutionsGet;
+use \GoCardlessSDK\Query\Institutions\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class InstitutionsApi extends GoCardlessSDK
 {
     public static function get(
-        ?ListInstitutionQuery $query = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        ?Get $query = null,
+        InstitutionsGet $headers = new InstitutionsGet(),
         ?Connector $connector = null,
     ): InstitutionMultiResourceResponse {
         /** @var InstitutionMultiResourceResponse $result */

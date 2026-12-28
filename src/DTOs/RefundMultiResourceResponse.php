@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\RefundMultiResourceResponseRefunds;
+use \GoCardlessSDK\Collections\RefundArray;
 use \SDKRuntime\Models\DTO;
 
 final class RefundMultiResourceResponse extends DTO
 {
     public RefundPaginationMeta $meta;
 
-    public RefundMultiResourceResponseRefunds $refunds;
+    public RefundArray $refunds;
 }

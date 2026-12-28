@@ -4,9 +4,8 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\RefundStatus;
-use \SDKRuntime\Attributes\{AdditionalProperties, NullableField, Required};
+use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Refund extends DTO
@@ -37,7 +36,4 @@ final class Refund extends DTO
 
     #[Required]
     public RefundStatus $status;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

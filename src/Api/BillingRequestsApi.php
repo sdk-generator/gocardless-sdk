@@ -8,16 +8,17 @@ use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\{BillingRequestMultiResourceResponse, BillingRequestSingleResourceResponse};
 use \GoCardlessSDK\DTOs\BillingRequests\Post;
 use \GoCardlessSDK\DTOs\BillingRequests\ByBillingRequestId\Get\{
-    Response400 as Response4003, Response401 as Response4013, Response404 as Response4043, Response422 as Response4223,
-    Response500 as Response5003
+    Response400 as GetResponse400, Response401 as GetResponse401, Response404 as GetResponse404, Response422 as
+    GetResponse422, Response500 as GetResponse500
 };
 use \GoCardlessSDK\DTOs\BillingRequests\Get\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\DTOs\BillingRequests\Post\{
-    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
-    Response500 as Response5002
+    Response400 as PostResponse400, Response401 as PostResponse401, Response404 as PostResponse404, Response422 as
+    PostResponse422, Response500 as PostResponse500
 };
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
-use \GoCardlessSDK\Query\ListBillingRequestQuery;
+use \GoCardlessSDK\Headers\BillingRequests\{Get as BillingRequestsGet, Post as BillingRequestsPost};
+use \GoCardlessSDK\Headers\BillingRequests\ByBillingRequestId\Get as ByBillingRequestIdGet;
+use \GoCardlessSDK\Query\BillingRequests\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -25,8 +26,8 @@ use \SDKRuntime\Request\UriParams;
 final class BillingRequestsApi extends GoCardlessSDK
 {
     public static function get(
-        ?ListBillingRequestQuery $query = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        ?Get $query = null,
+        BillingRequestsGet $headers = new BillingRequestsGet(),
         ?Connector $connector = null,
     ): BillingRequestMultiResourceResponse {
         /** @var BillingRequestMultiResourceResponse $result */
@@ -48,7 +49,7 @@ final class BillingRequestsApi extends GoCardlessSDK
 
     public static function post(
         Post|null $body = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        BillingRequestsPost $headers = new BillingRequestsPost(),
         ?Connector $connector = null,
     ): BillingRequestSingleResourceResponse {
         /** @var BillingRequestSingleResourceResponse $result */
@@ -63,7 +64,7 @@ final class BillingRequestsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => BillingRequestSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
+            responses: [201 => BillingRequestSingleResourceResponse::class, 400 => PostResponse400::class, 401 => PostResponse401::class, 404 => PostResponse404::class, 422 => PostResponse422::class, 500 => PostResponse500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -71,7 +72,7 @@ final class BillingRequestsApi extends GoCardlessSDK
 
     public static function getByBillingRequestId(
         string $billing_request_id,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        ByBillingRequestIdGet $headers = new ByBillingRequestIdGet(),
         ?Connector $connector = null,
     ): BillingRequestSingleResourceResponse {
         /** @var BillingRequestSingleResourceResponse $result */
@@ -85,7 +86,7 @@ final class BillingRequestsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingRequestSingleResourceResponse::class, 400 => Response4003::class, 401 => Response4013::class, 404 => Response4043::class, 422 => Response4223::class, 500 => Response5003::class],
+            responses: [200 => BillingRequestSingleResourceResponse::class, 400 => GetResponse400::class, 401 => GetResponse401::class, 404 => GetResponse404::class, 422 => GetResponse422::class, 500 => GetResponse500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

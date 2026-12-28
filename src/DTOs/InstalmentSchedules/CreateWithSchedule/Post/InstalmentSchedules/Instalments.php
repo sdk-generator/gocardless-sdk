@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\InstalmentSchedules\CreateWithSchedule\Post\InstalmentSchedules;
 
-use \GoCardlessSDK\Collections\CreateWithScheduleInstalmentSchedulesBodyInstalmentSchedulesInstalmentsAmounts;
+use \GoCardlessSDK\Collections\InstalmentSchedules\CreateWithSchedule\Post\InstalmentSchedules\Instalments\Amounts;
 use \GoCardlessSDK\Enums\SubscriptionIntervalUnit;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
@@ -11,7 +11,7 @@ use \SDKRuntime\Models\DTO;
 final class Instalments extends DTO
 {
     #[Required]
-    public CreateWithScheduleInstalmentSchedulesBodyInstalmentSchedulesInstalmentsAmounts $amounts;
+    public Amounts $amounts;
 
     #[Required]
     public int $interval;

@@ -4,8 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Length, NullableField};
+use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
 
 final class Customer extends DTO
@@ -60,7 +59,4 @@ final class Customer extends DTO
 
     #[Length(max: 12), NullableField]
     public ?string $swedish_identity_number;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

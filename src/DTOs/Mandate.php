@@ -4,11 +4,9 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{
     MandateAuthorisationSource, MandateConsentType, MandateFundsSettlement, MandateMandateType, MandateStatus
 };
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class Mandate extends DTO
@@ -44,7 +42,4 @@ final class Mandate extends DTO
     public MandateStatus $status;
 
     public ?string $verified_at;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\BillingRequestMandateRequestConstraintsPeriodicLimits;
+use \GoCardlessSDK\Collections\BillingRequestMandateRequestConstraints\PeriodicLimits;
 use \SDKRuntime\Models\DTO;
 
 final class BillingRequestMandateRequestConstraints extends DTO
@@ -14,7 +14,7 @@ final class BillingRequestMandateRequestConstraints extends DTO
 
     public string $payment_method;
 
-    public BillingRequestMandateRequestConstraintsPeriodicLimits $periodic_limits;
+    public PeriodicLimits $periodic_limits;
 
     public ?string $start_date;
 }

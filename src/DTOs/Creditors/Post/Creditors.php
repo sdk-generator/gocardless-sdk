@@ -5,10 +5,9 @@ namespace GoCardlessSDK\DTOs\Creditors\Post;
 
 use \stdClass;
 use \GoCardlessSDK\Enums\CreditorCreditorType;
-use \SDKRuntime\Attributes\{NullableField, Required, Schema};
+use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"links":{"additionalProperties":false}}}')]
 final class Creditors extends DTO
 {
     public string $bank_reference_prefix;
@@ -19,6 +18,7 @@ final class Creditors extends DTO
     #[Required, NullableField]
     public ?CreditorCreditorType $creditor_type;
 
+    #[Length(max: 0)]
     public stdClass $links;
 
     #[Required]

@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\OutboundPaymentImportMultiResourceResponseOutboundPaymentImports;
+use \GoCardlessSDK\Collections\OutboundPaymentImportArray;
 use \SDKRuntime\Models\DTO;
 
 final class OutboundPaymentImportMultiResourceResponse extends DTO
 {
     public OutboundPaymentImportPaginationMeta $meta;
 
-    public OutboundPaymentImportMultiResourceResponseOutboundPaymentImports $outbound_payment_imports;
+    public OutboundPaymentImportArray $outbound_payment_imports;
 }

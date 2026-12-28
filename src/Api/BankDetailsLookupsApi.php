@@ -8,7 +8,7 @@ use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\BankDetailsLookupSingleResourceResponse;
 use \GoCardlessSDK\DTOs\BankDetailsLookups\Post;
 use \GoCardlessSDK\DTOs\BankDetailsLookups\Post\{Response400, Response401, Response404, Response422, Response500};
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
+use \GoCardlessSDK\Headers\BankDetailsLookups\Post as BankDetailsLookupsPost;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
@@ -16,7 +16,7 @@ final class BankDetailsLookupsApi extends GoCardlessSDK
 {
     public static function post(
         Post|null $body = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        BankDetailsLookupsPost $headers = new BankDetailsLookupsPost(),
         ?Connector $connector = null,
     ): BankDetailsLookupSingleResourceResponse {
         /** @var BankDetailsLookupSingleResourceResponse $result */

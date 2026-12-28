@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\EventMultiResourceResponseEvents;
+use \GoCardlessSDK\Collections\EventArray;
 use \SDKRuntime\Models\DTO;
 
 final class EventMultiResourceResponse extends DTO
 {
-    public EventMultiResourceResponseEvents $events;
+    public EventArray $events;
 
     public EventLinked $linked;
 

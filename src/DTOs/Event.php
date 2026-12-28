@@ -4,9 +4,8 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\{EventCustomerNotifications, ValueMap};
+use \GoCardlessSDK\Collections\EventCustomerNotifications;
 use \GoCardlessSDK\Enums\EventResourceType;
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class Event extends DTO
@@ -30,7 +29,4 @@ final class Event extends DTO
     public EventResourceType $resource_type;
 
     public EventSource $source;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

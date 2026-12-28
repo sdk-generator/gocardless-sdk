@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\{PayoutItemTaxes, ValueMap};
+use \GoCardlessSDK\Collections\PayoutItemTaxes;
 use \GoCardlessSDK\Enums\PayoutItemType;
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class PayoutItem extends DTO
@@ -21,7 +21,4 @@ final class PayoutItem extends DTO
 
     #[Required]
     public PayoutItemType $type;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

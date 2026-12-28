@@ -8,7 +8,7 @@ use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\BillingRequestFlowSingleResourceResponse;
 use \GoCardlessSDK\DTOs\BillingRequestFlows\Post;
 use \GoCardlessSDK\DTOs\BillingRequestFlows\Post\{Response400, Response401, Response404, Response422, Response500};
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
+use \GoCardlessSDK\Headers\BillingRequestFlows\Post as BillingRequestFlowsPost;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
@@ -16,7 +16,7 @@ final class BillingRequestFlowsApi extends GoCardlessSDK
 {
     public static function post(
         Post|null $body = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        BillingRequestFlowsPost $headers = new BillingRequestFlowsPost(),
         ?Connector $connector = null,
     ): BillingRequestFlowSingleResourceResponse {
         /** @var BillingRequestFlowSingleResourceResponse $result */

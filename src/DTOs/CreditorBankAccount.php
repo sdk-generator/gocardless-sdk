@@ -4,9 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{CreditorBankAccountAccountType, CreditorBankAccountVerificationStatus};
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class CreditorBankAccount extends DTO
@@ -34,7 +32,4 @@ final class CreditorBankAccount extends DTO
     public stdClass $metadata;
 
     public CreditorBankAccountVerificationStatus $verification_status;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

@@ -9,16 +9,16 @@ use \GoCardlessSDK\DTOs\OutboundPaymentImportEntryMultiResourceResponse;
 use \GoCardlessSDK\DTOs\OutboundPaymentImportEntries\Get\{
     Response400, Response401, Response404, Response422, Response500
 };
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
-use \GoCardlessSDK\Query\ListOutboundPaymentImportEntryQuery;
+use \GoCardlessSDK\Headers\OutboundPaymentImportEntries\Get as OutboundPaymentImportEntriesGet;
+use \GoCardlessSDK\Query\OutboundPaymentImportEntries\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class OutboundPaymentImportEntriesApi extends GoCardlessSDK
 {
     public static function get(
-        ListOutboundPaymentImportEntryQuery $query,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        Get $query,
+        OutboundPaymentImportEntriesGet $headers = new OutboundPaymentImportEntriesGet(),
         ?Connector $connector = null,
     ): OutboundPaymentImportEntryMultiResourceResponse {
         /** @var OutboundPaymentImportEntryMultiResourceResponse $result */

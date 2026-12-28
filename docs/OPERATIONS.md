@@ -2,7 +2,7 @@
 
 ## Enum imports
 
-For the Runtime 4 preview, import the enum declared on the field. Inline enum names include their parent. For example, [`EventSourceType`](../src/Enums/EventSourceType.php) is imported as follows.
+For the Runtime 4 preview, import the enum declared on the field. Identical choices for the same field can share a type across parents. For example, [`EventSourceType`](../src/Enums/EventSourceType.php) is imported as follows.
 
 ```php
 use \GoCardlessSDK\Enums\EventSourceType;
@@ -31,18 +31,18 @@ $matches = isset($record->currency) && $record->currency === PayoutCurrency::AUD
 Configure `$connector` with `http_errors: true` and the `bearerAuth` scheme as in the [offline test](../Tests/DateOfBirthContractTest.php). Use the customer ID in the path and the API version in the headers.
 
 ```php
-use \GoCardlessSDK\Api\CustomersDateOfBirthApi;
+use \GoCardlessSDK\Api\Customers\ByCustomerId\DateOfBirthApi;
 use \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post;
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
+use \GoCardlessSDK\Headers\Customers\ByCustomerId\DateOfBirth\Post as DateOfBirthHeaders;
 
 $body = Post::hydrate((object) [
     'customers' => (object) ['date_of_birth' => '1990-01-01'],
 ]);
 
-$result = CustomersDateOfBirthApi::postByCustomerId(
+$result = DateOfBirthApi::postByCustomerId(
     $customerId,
     $body,
-    headers: new GoCardlessVersionHeaders(['GoCardless-Version' => '2015-07-06']),
+    headers: new DateOfBirthHeaders(['GoCardless-Version' => '2015-07-06']),
     connector: $connector,
 );
 ```

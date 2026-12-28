@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\BlockMultiResourceResponseBlocks;
+use \GoCardlessSDK\Collections\BlockArray;
 use \SDKRuntime\Models\DTO;
 
 final class BlockMultiResourceResponse extends DTO
 {
-    public BlockMultiResourceResponseBlocks $blocks;
+    public BlockArray $blocks;
 
     public BlockPaginationMeta $meta;
 }

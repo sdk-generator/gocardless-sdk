@@ -4,38 +4,37 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \GoCardlessSDK\Collections\{
-    EventLinkedBillingRequests, EventLinkedCreditors, EventLinkedCustomers, EventLinkedInstalmentSchedules,
-    EventLinkedMandates, EventLinkedOutboundPayments, EventLinkedPayerAuthorisations,
-    EventLinkedPaymentAccountTransactions, EventLinkedPayments, EventLinkedPayouts, EventLinkedRefunds,
-    EventLinkedSchemeIdentifiers, EventLinkedSubscriptions
+    BillingRequestArray, CreditorArray, CustomerArray, InstalmentScheduleArray, MandateArray, OutboundPaymentArray,
+    PayerAuthorisationArray, PaymentAccountTransactionArray, PaymentArray, PayoutArray, RefundArray,
+    SchemeIdentifierArray, SubscriptionArray
 };
 use \SDKRuntime\Models\DTO;
 
 final class EventLinked extends DTO
 {
-    public EventLinkedBillingRequests $billing_requests;
+    public BillingRequestArray $billing_requests;
 
-    public EventLinkedCreditors $creditors;
+    public CreditorArray $creditors;
 
-    public EventLinkedCustomers $customers;
+    public CustomerArray $customers;
 
-    public EventLinkedInstalmentSchedules $instalment_schedules;
+    public InstalmentScheduleArray $instalment_schedules;
 
-    public EventLinkedMandates $mandates;
+    public MandateArray $mandates;
 
-    public EventLinkedOutboundPayments $outbound_payments;
+    public OutboundPaymentArray $outbound_payments;
 
-    public EventLinkedPayerAuthorisations $payer_authorisations;
+    public PayerAuthorisationArray $payer_authorisations;
 
-    public EventLinkedPaymentAccountTransactions $payment_account_transactions;
+    public PaymentAccountTransactionArray $payment_account_transactions;
 
-    public EventLinkedPayments $payments;
+    public PaymentArray $payments;
 
-    public EventLinkedPayouts $payouts;
+    public PayoutArray $payouts;
 
-    public EventLinkedRefunds $refunds;
+    public RefundArray $refunds;
 
-    public EventLinkedSchemeIdentifiers $scheme_identifiers;
+    public SchemeIdentifierArray $scheme_identifiers;
 
-    public EventLinkedSubscriptions $subscriptions;
+    public SubscriptionArray $subscriptions;
 }

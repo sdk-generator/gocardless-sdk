@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace SdkTests;
 
-use \GoCardlessSDK\Api\CustomersDateOfBirthApi;
+use \GoCardlessSDK\Api\Customers\ByCustomerId\DateOfBirthApi;
 use \GoCardlessSDK\DTOs\CustomerSingleResourceResponse;
 use \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post;
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
+use \GoCardlessSDK\Headers\Customers\ByCustomerId\DateOfBirth\Post as DateOfBirthHeaders;
 use \GuzzleHttp\Psr7\Response;
 use \PHPUnit\Framework\Attributes\DataProvider;
 use \PHPUnit\Framework\TestCase;
@@ -63,10 +63,10 @@ final class DateOfBirthContractTest extends TestCase
         );
         $body = Post::hydrate((object) ['customers' => (object) ['date_of_birth' => '1990-01-01']]);
 
-        return CustomersDateOfBirthApi::postByCustomerId(
+        return DateOfBirthApi::postByCustomerId(
             'CU_TEST',
             $body,
-            headers: new GoCardlessVersionHeaders(['GoCardless-Version' => '2015-07-06']),
+            headers: new DateOfBirthHeaders(['GoCardless-Version' => '2015-07-06']),
             connector: $connector,
         );
     }

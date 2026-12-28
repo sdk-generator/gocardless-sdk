@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\CurrencyExchangeRateMultiResourceResponseCurrencyExchangeRates;
+use \GoCardlessSDK\Collections\CurrencyExchangeRateArray;
 use \SDKRuntime\Models\DTO;
 
 final class CurrencyExchangeRateMultiResourceResponse extends DTO
 {
-    public CurrencyExchangeRateMultiResourceResponseCurrencyExchangeRates $currency_exchange_rates;
+    public CurrencyExchangeRateArray $currency_exchange_rates;
 
     public CurrencyExchangeRatePaginationMeta $meta;
 }

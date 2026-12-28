@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\InstitutionMultiResourceResponseInstitutions;
+use \GoCardlessSDK\Collections\InstitutionArray;
 use \SDKRuntime\Models\DTO;
 
 final class InstitutionMultiResourceResponse extends DTO
 {
-    public InstitutionMultiResourceResponseInstitutions $institutions;
+    public InstitutionArray $institutions;
 
     public InstitutionPaginationMeta $meta;
 }

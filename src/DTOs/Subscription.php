@@ -4,9 +4,8 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\{SubscriptionUpcomingPayments, ValueMap};
+use \GoCardlessSDK\Collections\SubscriptionUpcomingPayments;
 use \GoCardlessSDK\Enums\{SubscriptionIntervalUnit, SubscriptionMonth, SubscriptionStatus};
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class Subscription extends DTO
@@ -52,7 +51,4 @@ final class Subscription extends DTO
     public SubscriptionStatus $status;
 
     public SubscriptionUpcomingPayments $upcoming_payments;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

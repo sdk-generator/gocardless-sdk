@@ -4,9 +4,8 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{PayoutCurrency, PayoutPayoutType, PayoutStatus};
-use \SDKRuntime\Attributes\{AdditionalProperties, NullableField, Required};
+use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Payout extends DTO
@@ -49,7 +48,4 @@ final class Payout extends DTO
 
     #[Required, NullableField]
     public ?string $tax_currency;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

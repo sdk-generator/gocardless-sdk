@@ -7,16 +7,16 @@ use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\NegativeBalanceLimitMultiResourceResponse;
 use \GoCardlessSDK\DTOs\NegativeBalanceLimits\Get\{Response400, Response401, Response404, Response422, Response500};
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
-use \GoCardlessSDK\Query\ListNegativeBalanceLimitQuery;
+use \GoCardlessSDK\Headers\NegativeBalanceLimits\Get as NegativeBalanceLimitsGet;
+use \GoCardlessSDK\Query\NegativeBalanceLimits\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class NegativeBalanceLimitsApi extends GoCardlessSDK
 {
     public static function get(
-        ?ListNegativeBalanceLimitQuery $query = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        ?Get $query = null,
+        NegativeBalanceLimitsGet $headers = new NegativeBalanceLimitsGet(),
         ?Connector $connector = null,
     ): NegativeBalanceLimitMultiResourceResponse {
         /** @var NegativeBalanceLimitMultiResourceResponse $result */

@@ -4,8 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Length, NullableField, Required};
+use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class BillingRequestTemplate extends DTO
@@ -63,7 +62,4 @@ final class BillingRequestTemplate extends DTO
 
     #[Required]
     public string $updated_at;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

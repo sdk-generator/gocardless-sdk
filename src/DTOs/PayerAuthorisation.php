@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\{PayerAuthorisationIncompleteFields, ValueMap};
+use \GoCardlessSDK\Collections\PayerAuthorisationIncompleteFields;
 use \GoCardlessSDK\Enums\PayerAuthorisationStatus;
-use \SDKRuntime\Attributes\{AdditionalProperties, NullableField, Required};
+use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class PayerAuthorisation extends DTO
@@ -33,7 +33,4 @@ final class PayerAuthorisation extends DTO
 
     #[Required]
     public PayerAuthorisationStatus $status;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

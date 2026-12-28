@@ -7,16 +7,16 @@ use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\CurrencyExchangeRateMultiResourceResponse;
 use \GoCardlessSDK\DTOs\CurrencyExchangeRates\Get\{Response400, Response401, Response404, Response422, Response500};
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
-use \GoCardlessSDK\Query\ListCurrencyExchangeRateQuery;
+use \GoCardlessSDK\Headers\CurrencyExchangeRates\Get as CurrencyExchangeRatesGet;
+use \GoCardlessSDK\Query\CurrencyExchangeRates\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class CurrencyExchangeRatesApi extends GoCardlessSDK
 {
     public static function get(
-        ?ListCurrencyExchangeRateQuery $query = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        ?Get $query = null,
+        CurrencyExchangeRatesGet $headers = new CurrencyExchangeRatesGet(),
         ?Connector $connector = null,
     ): CurrencyExchangeRateMultiResourceResponse {
         /** @var CurrencyExchangeRateMultiResourceResponse $result */

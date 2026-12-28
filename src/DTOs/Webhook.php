@@ -4,8 +4,6 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class Webhook extends DTO
@@ -35,7 +33,4 @@ final class Webhook extends DTO
     public bool $successful;
 
     public string $url;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

@@ -9,7 +9,7 @@ use \GoCardlessSDK\DTOs\PaymentAccountTransactionSingleResourceResponse;
 use \GoCardlessSDK\DTOs\PaymentAccountTransactions\ByPaymentAccountTransactionId\Get\{
     Response400, Response401, Response404, Response422, Response500
 };
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
+use \GoCardlessSDK\Headers\PaymentAccountTransactions\ByPaymentAccountTransactionId\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -18,7 +18,7 @@ final class PaymentAccountTransactionsApi extends GoCardlessSDK
 {
     public static function getByPaymentAccountTransactionId(
         string $payment_account_transaction_id,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        Get $headers = new Get(),
         ?Connector $connector = null,
     ): PaymentAccountTransactionSingleResourceResponse {
         /** @var PaymentAccountTransactionSingleResourceResponse $result */

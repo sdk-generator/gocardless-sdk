@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\CustomerMultiResourceResponseCustomers;
+use \GoCardlessSDK\Collections\CustomerArray;
 use \SDKRuntime\Models\DTO;
 
 final class CustomerMultiResourceResponse extends DTO
 {
-    public CustomerMultiResourceResponseCustomers $customers;
+    public CustomerArray $customers;
 
     public CustomerPaginationMeta $meta;
 }

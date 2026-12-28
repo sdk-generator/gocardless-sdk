@@ -9,7 +9,7 @@ use \GoCardlessSDK\DTOs\TransferredMandateSingleResourceResponse;
 use \GoCardlessSDK\DTOs\TransferredMandates\ByMandateId\Get\{
     Response400, Response401, Response404, Response422, Response500
 };
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
+use \GoCardlessSDK\Headers\TransferredMandates\ByMandateId\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -18,7 +18,7 @@ final class TransferredMandatesApi extends GoCardlessSDK
 {
     public static function getByMandateId(
         string $mandate_id,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        Get $headers = new Get(),
         ?Connector $connector = null,
     ): TransferredMandateSingleResourceResponse {
         /** @var TransferredMandateSingleResourceResponse $result */

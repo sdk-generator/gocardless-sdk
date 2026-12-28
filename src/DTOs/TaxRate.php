@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\ValueMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, NullableField, Required};
+use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class TaxRate extends DTO
@@ -26,7 +25,4 @@ final class TaxRate extends DTO
 
     #[Required]
     public string $type;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

@@ -8,8 +8,8 @@ use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\FundsAvailability\ByMandateId\Get\{
     Response200, Response400, Response401, Response404, Response422, Response500
 };
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
-use \GoCardlessSDK\Query\GetFundsAvailabilityQuery;
+use \GoCardlessSDK\Headers\FundsAvailability\ByMandateId\Get as ByMandateIdGet;
+use \GoCardlessSDK\Query\FundsAvailability\ByMandateId\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -18,8 +18,8 @@ final class FundsAvailabilityApi extends GoCardlessSDK
 {
     public static function getByMandateId(
         string $mandate_id,
-        ?GetFundsAvailabilityQuery $query = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        ?Get $query = null,
+        ByMandateIdGet $headers = new ByMandateIdGet(),
         ?Connector $connector = null,
     ): Response200 {
         /** @var Response200 $result */

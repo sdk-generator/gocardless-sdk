@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs\InstalmentSchedules\CreateWithDates\Post;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\CreateWithDatesInstalmentSchedulesBodyInstalmentSchedulesInstalments;
+use \GoCardlessSDK\Collections\InstalmentSchedules\CreateWithDates\Post\InstalmentSchedules\Instalments;
 use \GoCardlessSDK\DTOs\InstalmentSchedules\CreateWithDates\Post\InstalmentSchedules\Links;
 use \GoCardlessSDK\Enums\InstalmentScheduleCurrency;
 use \SDKRuntime\Attributes\{Length, Required};
@@ -18,7 +18,7 @@ final class InstalmentSchedules extends DTO
     public InstalmentScheduleCurrency $currency;
 
     #[Required]
-    public CreateWithDatesInstalmentSchedulesBodyInstalmentSchedulesInstalments $instalments;
+    public Instalments $instalments;
 
     #[Required]
     public Links $links;

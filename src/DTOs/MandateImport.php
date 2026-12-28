@@ -3,9 +3,8 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{MandateImportScheme, MandateImportStatus};
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class MandateImport extends DTO
@@ -24,7 +23,4 @@ final class MandateImport extends DTO
 
     #[Required]
     public MandateImportStatus $status;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

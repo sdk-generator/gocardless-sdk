@@ -3,9 +3,8 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{SchemeIdentifierCurrency, SchemeIdentifierScheme, SchemeIdentifierStatus};
-use \SDKRuntime\Attributes\{AdditionalProperties, NullableField, Required};
+use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class SchemeIdentifier extends DTO
@@ -63,7 +62,4 @@ final class SchemeIdentifier extends DTO
 
     #[Required]
     public SchemeIdentifierStatus $status;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

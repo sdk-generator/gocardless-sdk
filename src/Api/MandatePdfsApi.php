@@ -8,7 +8,7 @@ use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\MandatePdfSingleResourceResponse;
 use \GoCardlessSDK\DTOs\MandatePdfs\Post;
 use \GoCardlessSDK\DTOs\MandatePdfs\Post\{Response400, Response401, Response404, Response422, Response500};
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
+use \GoCardlessSDK\Headers\MandatePdfs\Post as MandatePdfsPost;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
@@ -16,7 +16,7 @@ final class MandatePdfsApi extends GoCardlessSDK
 {
     public static function post(
         Post|null $body = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        MandatePdfsPost $headers = new MandatePdfsPost(),
         ?Connector $connector = null,
     ): MandatePdfSingleResourceResponse {
         /** @var MandatePdfSingleResourceResponse $result */

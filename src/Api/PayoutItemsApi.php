@@ -7,16 +7,16 @@ use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\PayoutItemMultiResourceResponse;
 use \GoCardlessSDK\DTOs\PayoutItems\Get\{Response400, Response401, Response404, Response422, Response500};
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
-use \GoCardlessSDK\Query\ListPayoutItemQuery;
+use \GoCardlessSDK\Headers\PayoutItems\Get as PayoutItemsGet;
+use \GoCardlessSDK\Query\PayoutItems\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class PayoutItemsApi extends GoCardlessSDK
 {
     public static function get(
-        ListPayoutItemQuery $query,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        Get $query,
+        PayoutItemsGet $headers = new PayoutItemsGet(),
         ?Connector $connector = null,
     ): PayoutItemMultiResourceResponse {
         /** @var PayoutItemMultiResourceResponse $result */

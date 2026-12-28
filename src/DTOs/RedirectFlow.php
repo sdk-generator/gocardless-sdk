@@ -4,9 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\RedirectFlowScheme;
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class RedirectFlow extends DTO
@@ -32,7 +30,4 @@ final class RedirectFlow extends DTO
     public string $session_token;
 
     public string $success_redirect_url;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

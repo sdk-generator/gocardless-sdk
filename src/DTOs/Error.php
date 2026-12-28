@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\ErrorErrors;
+use \GoCardlessSDK\Collections\Error\Errors;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -14,7 +14,7 @@ final class Error extends DTO
     public string $documentation_url;
 
     #[Required]
-    public ErrorErrors $errors;
+    public Errors $errors;
 
     #[Required]
     public string $message;

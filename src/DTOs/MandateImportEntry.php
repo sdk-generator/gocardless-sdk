@@ -4,8 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Length, NullableField, Required};
+use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class MandateImportEntry extends DTO
@@ -21,7 +20,4 @@ final class MandateImportEntry extends DTO
 
     #[Required, Length(max: 255), NullableField]
     public ?string $record_identifier;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

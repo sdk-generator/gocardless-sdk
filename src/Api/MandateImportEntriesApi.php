@@ -9,19 +9,19 @@ use \GoCardlessSDK\DTOs\{MandateImportEntryMultiResourceResponse, MandateImportE
 use \GoCardlessSDK\DTOs\MandateImportEntries\Post;
 use \GoCardlessSDK\DTOs\MandateImportEntries\Get\{Response400, Response401, Response404, Response422, Response500};
 use \GoCardlessSDK\DTOs\MandateImportEntries\Post\{
-    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
-    Response500 as Response5002
+    Response400 as PostResponse400, Response401 as PostResponse401, Response404 as PostResponse404, Response422 as
+    PostResponse422, Response500 as PostResponse500
 };
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
-use \GoCardlessSDK\Query\ListMandateImportEntryQuery;
+use \GoCardlessSDK\Headers\MandateImportEntries\{Get as MandateImportEntriesGet, Post as MandateImportEntriesPost};
+use \GoCardlessSDK\Query\MandateImportEntries\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class MandateImportEntriesApi extends GoCardlessSDK
 {
     public static function get(
-        ListMandateImportEntryQuery $query,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        Get $query,
+        MandateImportEntriesGet $headers = new MandateImportEntriesGet(),
         ?Connector $connector = null,
     ): MandateImportEntryMultiResourceResponse {
         /** @var MandateImportEntryMultiResourceResponse $result */
@@ -43,7 +43,7 @@ final class MandateImportEntriesApi extends GoCardlessSDK
 
     public static function post(
         Post|null $body = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        MandateImportEntriesPost $headers = new MandateImportEntriesPost(),
         ?Connector $connector = null,
     ): MandateImportEntrySingleResourceResponse {
         /** @var MandateImportEntrySingleResourceResponse $result */
@@ -58,7 +58,7 @@ final class MandateImportEntriesApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => MandateImportEntrySingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
+            responses: [201 => MandateImportEntrySingleResourceResponse::class, 400 => PostResponse400::class, 401 => PostResponse401::class, 404 => PostResponse404::class, 422 => PostResponse422::class, 500 => PostResponse500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

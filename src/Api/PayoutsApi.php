@@ -8,16 +8,17 @@ use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\{PayoutMultiResourceResponse, PayoutSingleResourceResponse};
 use \GoCardlessSDK\DTOs\Payouts\ByPayoutId\Put;
 use \GoCardlessSDK\DTOs\Payouts\ByPayoutId\Get\{
-    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
-    Response500 as Response5002
+    Response400 as GetResponse400, Response401 as GetResponse401, Response404 as GetResponse404, Response422 as
+    GetResponse422, Response500 as GetResponse500
 };
 use \GoCardlessSDK\DTOs\Payouts\ByPayoutId\Put\{
-    Response400 as Response4003, Response401 as Response4013, Response404 as Response4043, Response422 as Response4223,
-    Response500 as Response5003
+    Response400 as PutResponse400, Response401 as PutResponse401, Response404 as PutResponse404, Response422 as
+    PutResponse422, Response500 as PutResponse500
 };
 use \GoCardlessSDK\DTOs\Payouts\Get\{Response400, Response401, Response404, Response422, Response500};
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
-use \GoCardlessSDK\Query\ListPayoutQuery;
+use \GoCardlessSDK\Headers\Payouts\Get as PayoutsGet;
+use \GoCardlessSDK\Headers\Payouts\ByPayoutId\{Get as ByPayoutIdGet, Put as ByPayoutIdPut};
+use \GoCardlessSDK\Query\Payouts\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -25,8 +26,8 @@ use \SDKRuntime\Request\UriParams;
 final class PayoutsApi extends GoCardlessSDK
 {
     public static function get(
-        ?ListPayoutQuery $query = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        ?Get $query = null,
+        PayoutsGet $headers = new PayoutsGet(),
         ?Connector $connector = null,
     ): PayoutMultiResourceResponse {
         /** @var PayoutMultiResourceResponse $result */
@@ -48,7 +49,7 @@ final class PayoutsApi extends GoCardlessSDK
 
     public static function getByPayoutId(
         string $payout_id,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        ByPayoutIdGet $headers = new ByPayoutIdGet(),
         ?Connector $connector = null,
     ): PayoutSingleResourceResponse {
         /** @var PayoutSingleResourceResponse $result */
@@ -62,7 +63,7 @@ final class PayoutsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => PayoutSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
+            responses: [200 => PayoutSingleResourceResponse::class, 400 => GetResponse400::class, 401 => GetResponse401::class, 404 => GetResponse404::class, 422 => GetResponse422::class, 500 => GetResponse500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -71,7 +72,7 @@ final class PayoutsApi extends GoCardlessSDK
     public static function putByPayoutId(
         string $payout_id,
         Put|null $body = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        ByPayoutIdPut $headers = new ByPayoutIdPut(),
         ?Connector $connector = null,
     ): PayoutSingleResourceResponse {
         /** @var PayoutSingleResourceResponse $result */
@@ -87,7 +88,7 @@ final class PayoutsApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => PayoutSingleResourceResponse::class, 400 => Response4003::class, 401 => Response4013::class, 404 => Response4043::class, 422 => Response4223::class, 500 => Response5003::class],
+            responses: [200 => PayoutSingleResourceResponse::class, 400 => PutResponse400::class, 401 => PutResponse401::class, 404 => PutResponse404::class, 422 => PutResponse422::class, 500 => PutResponse500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

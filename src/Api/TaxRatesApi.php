@@ -7,12 +7,13 @@ use \UnexpectedValueException;
 use \GoCardlessSDK\GoCardlessSDK;
 use \GoCardlessSDK\DTOs\{TaxRateMultiResourceResponse, TaxRateSingleResourceResponse};
 use \GoCardlessSDK\DTOs\TaxRates\ByTaxRateId\Get\{
-    Response400 as Response4002, Response401 as Response4012, Response404 as Response4042, Response422 as Response4222,
-    Response500 as Response5002
+    Response400 as GetResponse400, Response401 as GetResponse401, Response404 as GetResponse404, Response422 as
+    GetResponse422, Response500 as GetResponse500
 };
 use \GoCardlessSDK\DTOs\TaxRates\Get\{Response400, Response401, Response404, Response422, Response500};
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
-use \GoCardlessSDK\Query\ListTaxRateQuery;
+use \GoCardlessSDK\Headers\TaxRates\Get as TaxRatesGet;
+use \GoCardlessSDK\Headers\TaxRates\ByTaxRateId\Get as ByTaxRateIdGet;
+use \GoCardlessSDK\Query\TaxRates\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -20,8 +21,8 @@ use \SDKRuntime\Request\UriParams;
 final class TaxRatesApi extends GoCardlessSDK
 {
     public static function get(
-        ?ListTaxRateQuery $query = null,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        ?Get $query = null,
+        TaxRatesGet $headers = new TaxRatesGet(),
         ?Connector $connector = null,
     ): TaxRateMultiResourceResponse {
         /** @var TaxRateMultiResourceResponse $result */
@@ -43,7 +44,7 @@ final class TaxRatesApi extends GoCardlessSDK
 
     public static function getByTaxRateId(
         string $tax_rate_id,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        ByTaxRateIdGet $headers = new ByTaxRateIdGet(),
         ?Connector $connector = null,
     ): TaxRateSingleResourceResponse {
         /** @var TaxRateSingleResourceResponse $result */
@@ -57,7 +58,7 @@ final class TaxRatesApi extends GoCardlessSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TaxRateSingleResourceResponse::class, 400 => Response4002::class, 401 => Response4012::class, 404 => Response4042::class, 422 => Response4222::class, 500 => Response5002::class],
+            responses: [200 => TaxRateSingleResourceResponse::class, 400 => GetResponse400::class, 401 => GetResponse401::class, 404 => GetResponse404::class, 422 => GetResponse422::class, 500 => GetResponse500::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

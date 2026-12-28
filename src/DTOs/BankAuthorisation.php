@@ -3,9 +3,8 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\BankAuthorisationAuthorisationType;
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class BankAuthorisation extends DTO
@@ -30,7 +29,4 @@ final class BankAuthorisation extends DTO
     public string $redirect_uri;
 
     public ?string $url;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

@@ -3,9 +3,8 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{BankAccountHolderVerificationResult, BankAccountHolderVerificationStatus};
-use \SDKRuntime\Attributes\{AdditionalProperties, Required, Wire};
+use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
 
 final class BankAccountHolderVerification extends DTO
@@ -22,7 +21,4 @@ final class BankAccountHolderVerification extends DTO
 
     #[Wire('type')]
     public const string TYPE = 'confirmation_of_payee';
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

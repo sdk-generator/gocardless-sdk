@@ -4,9 +4,7 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{CustomerBankAccountAccountType, CustomerBankAccountPayerNameVerificationResult};
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class CustomerBankAccount extends DTO
@@ -38,7 +36,4 @@ final class CustomerBankAccount extends DTO
     public CustomerBankAccountPayerNameVerificationResult $payer_name_verification_result;
 
     public bool $trusted_recipient;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

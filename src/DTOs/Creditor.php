@@ -3,9 +3,8 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\{CreditorSchemeIdentifiers, ValueMap};
+use \GoCardlessSDK\Collections\CreditorSchemeIdentifiers;
 use \GoCardlessSDK\Enums\{CreditorCreditorType, CreditorFxPayoutCurrency, CreditorVerificationStatus};
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class Creditor extends DTO
@@ -51,7 +50,4 @@ final class Creditor extends DTO
     public CreditorSchemeIdentifiers $scheme_identifiers;
 
     public CreditorVerificationStatus $verification_status;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

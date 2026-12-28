@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{BlockBlockType, BlockReasonType};
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
 
 final class Block extends DTO
@@ -25,7 +23,4 @@ final class Block extends DTO
     public string $resource_reference;
 
     public string $updated_at;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

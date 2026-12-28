@@ -4,9 +4,8 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\ValueMap;
 use \GoCardlessSDK\Enums\{InstalmentScheduleCurrency, InstalmentScheduleStatus};
-use \SDKRuntime\Attributes\{AdditionalProperties, Length};
+use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 
 final class InstalmentSchedule extends DTO
@@ -29,7 +28,4 @@ final class InstalmentSchedule extends DTO
     public InstalmentScheduleStatus $status;
 
     public int $total_amount;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

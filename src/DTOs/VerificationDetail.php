@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-use \GoCardlessSDK\Collections\{ValueMap, VerificationDetailDirectors};
-use \SDKRuntime\Attributes\{AdditionalProperties, NullableField, Required};
+use \GoCardlessSDK\Collections\VerificationDetailDirectors;
+use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class VerificationDetail extends DTO
@@ -44,7 +44,4 @@ final class VerificationDetail extends DTO
 
     #[Required, NullableField]
     public ?string $region;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }

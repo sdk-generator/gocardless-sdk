@@ -9,7 +9,7 @@ use \GoCardlessSDK\DTOs\BankAccountDetailSingleResourceResponse;
 use \GoCardlessSDK\DTOs\BankAccountDetails\ByCustomerBankAccountId\Get\{
     Response400, Response401, Response404, Response422, Response500
 };
-use \GoCardlessSDK\Headers\GoCardlessVersionHeaders;
+use \GoCardlessSDK\Headers\BankAccountDetails\ByCustomerBankAccountId\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -18,7 +18,7 @@ final class BankAccountDetailsApi extends GoCardlessSDK
 {
     public static function getByCustomerBankAccountId(
         string $customer_bank_account_id,
-        GoCardlessVersionHeaders $headers = new GoCardlessVersionHeaders(),
+        Get $headers = new Get(),
         ?Connector $connector = null,
     ): BankAccountDetailSingleResourceResponse {
         /** @var BankAccountDetailSingleResourceResponse $result */

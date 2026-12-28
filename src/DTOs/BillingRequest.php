@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace GoCardlessSDK\DTOs;
 
 use \stdClass;
-use \GoCardlessSDK\Collections\{BillingRequestActions, ValueMap};
+use \GoCardlessSDK\Collections\BillingRequestActions;
 use \GoCardlessSDK\Enums\{BillingRequestPaymentContextCode, BillingRequestPurposeCode, BillingRequestStatus};
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class BillingRequest extends DTO
@@ -45,7 +45,4 @@ final class BillingRequest extends DTO
     public BillingRequestStatus $status;
 
     public ?BillingRequestSubscriptionRequest $subscription_request;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }
