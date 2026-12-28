@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use GoCardlessSDK\Configuration;
-use GoCardlessSDK\GoCardlessAPISDK;
-use GoCardlessSDK\Headers\Payouts\Get as PayoutsHeaders;
-use GoCardlessSDK\Params\Query\Payouts\Get as PayoutsQuery;
-use GoCardlessSDK\Payouts;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
+use \GoCardlessSDK\Api\PayoutsApi;
+use \GoCardlessSDK\Headers\Payouts\Get as PayoutHeaders;
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKRuntime\Connector;
 
-$configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials(['bearerAuth' => getenv('GOCARDLESS_ACCESS_TOKEN') ?: '']);
-GoCardlessAPISDK::configure($configuration);
+$token = getenv('GOCARDLESS_ACCESS_TOKEN') ?: throw new RuntimeException('Set GOCARDLESS_ACCESS_TOKEN.');
+$connector = new Connector(
+    'https://api-sandbox.gocardless.com',
+    http_errors: true,
+    security: new Security(['bearerAuth' => new Bearer($token)]),
+);
 
-// `GoCardless-Version` is a required header of every call.
-$payouts = Payouts::get(headers: new PayoutsHeaders(GoCardlessVersion: '2015-07-06'), query: new PayoutsQuery(limit: 25));
-
-echo json_encode($payouts), "\n";
+$headers = new PayoutHeaders(['GoCardless-Version' => '2015-07-06']);
+$page = PayoutsApi::get(headers: $headers, connector: $connector);
+echo count($page->payouts), " payouts on this page\n";

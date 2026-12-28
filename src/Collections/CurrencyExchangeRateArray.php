@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\GoCardlessSDK\DTOs\CurrencyExchangeRate> */
-final class CurrencyExchangeRateArray extends \TypedArray\TypedArray
+use \GoCardlessSDK\DTOs\CurrencyExchangeRate;
+use \TypedArray\TypedCollection;
+
+final class CurrencyExchangeRateArray extends TypedCollection
 {
-    protected string $expected_type = \GoCardlessSDK\DTOs\CurrencyExchangeRate::class;
+    protected CurrencyExchangeRate $type;
 }

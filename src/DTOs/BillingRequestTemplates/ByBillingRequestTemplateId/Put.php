@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\BillingRequestTemplates\ByBillingRequestTemplateId;
 
-final class Put extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\BillingRequestTemplates\ByBillingRequestTemplateId\Put\BillingRequestTemplates;
+use \SDKRuntime\Models\DTO;
+
+final class Put extends DTO
 {
-    public \GoCardlessSDK\DTOs\BillingRequestTemplates\ByBillingRequestTemplateId\Put\BillingTemplatesDTO $billing_request_templates;
+    public BillingRequestTemplates $billing_request_templates;
 }

@@ -1,19 +1,20 @@
 <?php
+
 declare(strict_types=1);
 
 namespace SdkTests;
 
-use GoCardlessSDK\Configuration;
-use GoCardlessSDK\Customers\ByCustomerId\DateOfBirth;
-use GoCardlessSDK\GoCardlessAPISDK;
-use GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post as DateOfBirthBody;
-use GoCardlessSDK\Headers\Customers\ByCustomerId\DateOfBirth\Post as DateOfBirthHeaders;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
-use SDKGenerator\Runtime\ApiException;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
-use SDKGenerator\Runtime\Transport\HttpResponse;
-use SDKGenerator\Runtime\Transport\TransportInterface;
+use \GoCardlessSDK\Api\Customers\ByCustomerId\DateOfBirthApi;
+use \GoCardlessSDK\DTOs\CustomerSingleResourceResponse;
+use \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post;
+use \GoCardlessSDK\Headers\Customers\ByCustomerId\DateOfBirth\Post as DateOfBirthHeaders;
+use \GuzzleHttp\Psr7\Response;
+use \PHPUnit\Framework\Attributes\DataProvider;
+use \PHPUnit\Framework\TestCase;
+use \Psr\Http\Message\RequestInterface;
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKClient\Transport\Transport;
+use \SDKRuntime\{ApiException, Connector};
 
 final class DateOfBirthContractTest extends TestCase
 {
@@ -27,45 +28,46 @@ final class DateOfBirthContractTest extends TestCase
     #[DataProvider('successStatuses')]
     public function testDecodesCustomerOnEachDocumentedSuccess(int $status): void
     {
-        $body = $this->configureOffline($status);
-        self::assertSame('CU_TEST', DateOfBirth::post('CU_TEST', $body, headers: new DateOfBirthHeaders(GoCardlessVersion: '2015-07-06'))->customers->id);
+        self::assertSame('CU_TEST', $this->submit($status)->customers->id);
     }
 
     public function testDoesNotAcceptAnUndocumentedSuccessCode(): void
     {
-        $body = $this->configureOffline(202);
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(202);
-        DateOfBirth::post('CU_TEST', $body, headers: new DateOfBirthHeaders(GoCardlessVersion: '2015-07-06'));
+        $this->submit(202);
     }
 
-    private function configureOffline(int $status): DateOfBirthBody
+    private function submit(int $status): CustomerSingleResourceResponse
     {
-        $configuration = new Configuration();
-        $configuration->baseUrl = 'https://gocardless-sdk.invalid';
-        $configuration->securityCredentials = new SecurityCredentials(['bearerAuth' => 'dummy-test-only']);
-        $configuration->transport = new class ($status) implements TransportInterface {
-            public function __construct(private readonly int $status) {}
-
-            public function send(string $method, string $url, array $headers, ?string $body): HttpResponse
-            {
-                TestCase::assertSame('POST', $method);
-                TestCase::assertSame('https://gocardless-sdk.invalid/customers/CU_TEST/date_of_birth', $url);
-                TestCase::assertSame('2015-07-06', $headers['GoCardless-Version'] ?? null);
-                TestCase::assertSame(
-                    ['customers' => ['date_of_birth' => '1990-01-01']],
-                    json_decode($body ?? '', true, 512, JSON_THROW_ON_ERROR),
+        $transport = $this->createMock(Transport::class);
+        $transport->expects($this->once())->method('send')
+            ->willReturnCallback(static function (RequestInterface $request) use ($status): Response {
+                self::assertSame('POST', $request->getMethod());
+                self::assertSame('https://gocardless-sdk.invalid/customers/CU_TEST/date_of_birth', (string) $request->getUri());
+                self::assertSame('2015-07-06', $request->getHeaderLine('GoCardless-Version'));
+                self::assertSame('Bearer dummy-test-only', $request->getHeaderLine('Authorization'));
+                self::assertJsonStringEqualsJsonString(
+                    '{"customers":{"date_of_birth":"1990-01-01"}}',
+                    (string) $request->getBody(),
                 );
 
-                return new HttpResponse(
-                    $this->status,
-                    '{"customers":{"id":"CU_TEST"}}',
-                    ['Content-Type' => 'application/json'],
-                );
-            }
-        };
-        GoCardlessAPISDK::configure($configuration);
+                return new Response($status, ['Content-Type' => 'application/json'], '{"customers":{"id":"CU_TEST"}}');
+            });
 
-        return new DateOfBirthBody((object) ['customers' => (object) ['date_of_birth' => '1990-01-01']]);
+        $connector = new Connector(
+            'https://gocardless-sdk.invalid',
+            http_errors: true,
+            transport: $transport,
+            security: new Security(['bearerAuth' => new Bearer('dummy-test-only')]),
+        );
+        $body = Post::hydrate((object) ['customers' => (object) ['date_of_birth' => '1990-01-01']]);
+
+        return DateOfBirthApi::postByCustomerId(
+            'CU_TEST',
+            $body,
+            headers: new DateOfBirthHeaders(['GoCardless-Version' => '2015-07-06']),
+            connector: $connector,
+        );
     }
 }

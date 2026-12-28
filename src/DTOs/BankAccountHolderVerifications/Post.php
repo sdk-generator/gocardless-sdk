@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\BankAccountHolderVerifications;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\BankAccountHolderVerifications\Post\BankAccountHolderVerifications;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\BankAccountHolderVerifications\Post\HolderVerificationsDTO $bank_account_holder_verifications;
+    public BankAccountHolderVerifications $bank_account_holder_verifications;
 }

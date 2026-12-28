@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\Blocks;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\Blocks\Post\Blocks;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\Blocks\Post\BlocksBlocksDTO $blocks;
+    public Blocks $blocks;
 }

@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\CustomerBankAccounts;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\CustomerBankAccounts\Post\CustomerBankAccounts;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\CustomerBankAccounts\Post\BankAccountsDTO $customer_bank_accounts;
+    public CustomerBankAccounts $customer_bank_accounts;
 }

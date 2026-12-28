@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\GoCardlessSDK\DTOs\VerificationDetail> */
-final class VerificationDetailArray extends \TypedArray\TypedArray
+use \GoCardlessSDK\DTOs\VerificationDetail;
+use \TypedArray\TypedCollection;
+
+final class VerificationDetailArray extends TypedCollection
 {
-    protected string $expected_type = \GoCardlessSDK\DTOs\VerificationDetail::class;
+    protected VerificationDetail $type;
 }

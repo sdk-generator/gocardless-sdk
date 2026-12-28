@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\GoCardlessSDK\DTOs\NegativeBalanceLimit> */
-final class NegativeBalanceLimitArray extends \TypedArray\TypedArray
+use \GoCardlessSDK\DTOs\NegativeBalanceLimit;
+use \TypedArray\TypedCollection;
+
+final class NegativeBalanceLimitArray extends TypedCollection
 {
-    protected string $expected_type = \GoCardlessSDK\DTOs\NegativeBalanceLimit::class;
+    protected NegativeBalanceLimit $type;
 }

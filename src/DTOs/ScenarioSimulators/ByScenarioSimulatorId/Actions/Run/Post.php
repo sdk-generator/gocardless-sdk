@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run\Post\ScenarioSimulators;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\ScenarioSimulators\ByScenarioSimulatorId\Actions\Run\Post\ScenarioSimulatorsDTO $scenario_simulators;
+    public ScenarioSimulators $scenario_simulators;
 }

@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\GoCardlessSDK\DTOs\Institution> */
-final class InstitutionArray extends \TypedArray\TypedArray
+use \GoCardlessSDK\DTOs\Institution;
+use \TypedArray\TypedCollection;
+
+final class InstitutionArray extends TypedCollection
 {
-    protected string $expected_type = \GoCardlessSDK\DTOs\Institution::class;
+    protected Institution $type;
 }

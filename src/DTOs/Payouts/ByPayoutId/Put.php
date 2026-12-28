@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\Payouts\ByPayoutId;
 
-final class Put extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\Payouts\ByPayoutId\Put\Payouts;
+use \SDKRuntime\Models\DTO;
+
+final class Put extends DTO
 {
-    public \GoCardlessSDK\DTOs\Payouts\ByPayoutId\Put\ByPayoutIdPayoutsDTO $payouts;
+    public Payouts $payouts;
 }

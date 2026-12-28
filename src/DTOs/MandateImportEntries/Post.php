@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\MandateImportEntries;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\MandateImportEntries\Post\MandateImportEntries;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\MandateImportEntries\Post\ImportEntriesDTO $mandate_import_entries;
+    public MandateImportEntries $mandate_import_entries;
 }

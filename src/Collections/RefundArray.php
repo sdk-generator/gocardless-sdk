@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\GoCardlessSDK\DTOs\Refund> */
-final class RefundArray extends \TypedArray\TypedArray
+use \GoCardlessSDK\DTOs\Refund;
+use \TypedArray\TypedCollection;
+
+final class RefundArray extends TypedCollection
 {
-    protected string $expected_type = \GoCardlessSDK\DTOs\Refund::class;
+    protected Refund $type;
 }

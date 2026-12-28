@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\RedirectFlows;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\RedirectFlows\Post\RedirectFlows;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\RedirectFlows\Post\RedirectFlowsDTO $redirect_flows;
+    public RedirectFlows $redirect_flows;
 }

@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId;
 
-final class Put extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Put\Subscriptions;
+use \SDKRuntime\Models\DTO;
+
+final class Put extends DTO
 {
-    public \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Put\BySubscriptionIdSubscriptionsDTO $subscriptions;
+    public Subscriptions $subscriptions;
 }

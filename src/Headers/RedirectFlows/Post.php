@@ -1,21 +1,13 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\Headers\RedirectFlows;
 
-final class Post extends \SDKGenerator\Runtime\Headers
+use \SDKRuntime\Attributes\{Required, Wire};
+use \SDKRuntime\Request\Headers;
+
+final class Post extends Headers
 {
-    public const array REQUIRED_FIELDS = [
-        'GoCardlessVersion',
-    ];
-
-    #[\SDKGenerator\Runtime\Wire('GoCardless-Version')]
+    #[Wire('GoCardless-Version'), Required]
     public string $GoCardlessVersion;
-
-    public function __construct(string $GoCardlessVersion)
-    {
-        $this->GoCardlessVersion = $GoCardlessVersion;
-        $this->validateLevel('request');
-    }
 }

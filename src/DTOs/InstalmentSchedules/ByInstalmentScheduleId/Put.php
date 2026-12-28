@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId;
 
-final class Put extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Put\InstalmentSchedules;
+use \SDKRuntime\Models\DTO;
+
+final class Put extends DTO
 {
-    public \GoCardlessSDK\DTOs\InstalmentSchedules\ByInstalmentScheduleId\Put\InstalmentSchedulesDTO $instalment_schedules;
+    public InstalmentSchedules $instalment_schedules;
 }

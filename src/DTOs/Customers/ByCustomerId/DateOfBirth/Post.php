@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post\Customers;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\Customers\ByCustomerId\DateOfBirth\Post\DateOfBirthCustomersDTO $customers;
+    public Customers $customers;
 }

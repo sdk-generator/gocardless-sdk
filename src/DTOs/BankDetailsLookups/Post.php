@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\BankDetailsLookups;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\BankDetailsLookups\Post\BankDetailsLookups;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\BankDetailsLookups\Post\DetailsLookupsDTO $bank_details_lookups;
+    public BankDetailsLookups $bank_details_lookups;
 }

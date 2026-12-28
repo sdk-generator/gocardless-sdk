@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\OutboundPaymentImports;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\OutboundPaymentImports\Post\OutboundPaymentImports;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\OutboundPaymentImports\Post\PaymentImportsDTO $outbound_payment_imports;
+    public OutboundPaymentImports $outbound_payment_imports;
 }

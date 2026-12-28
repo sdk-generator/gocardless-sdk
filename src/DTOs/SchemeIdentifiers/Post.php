@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\SchemeIdentifiers;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\SchemeIdentifiers\Post\SchemeIdentifiers;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\SchemeIdentifiers\Post\SchemeIdentifiersDTO $scheme_identifiers;
+    public SchemeIdentifiers $scheme_identifiers;
 }

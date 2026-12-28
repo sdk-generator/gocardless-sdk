@@ -7,54 +7,63 @@
 
 **GoCardless direct debit, instant bank payments and billing requests as typed PHP.**
 
-Customers, mandates, payments, subscriptions, billing requests, payouts and refunds across GoCardless's whole public API, generated from the OpenAPI document GoCardless publishes.
+Customers, mandates, payments, subscriptions, billing requests, payouts and refunds from the GoCardless OpenAPI document included in this package.
 
 > Unofficial. Not affiliated with, endorsed by or supported by GoCardless. See [NOTICE.md](NOTICE.md).
 
-## Why this SDK
-
-- 138 operations from the official contract, with typed models for every resource.
-- Query objects such as `metadata` are sent as `metadata[key]=value`; `limit` accepts an integer or a string, as the API does.
-- Errors arrive as typed exceptions you can catch by kind.
-- **Generated from the contract, never edited by hand.** `src/` is produced from `contract/gocardless.json` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
-- **Typed end to end.** 139 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
-- **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
-- **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
-
 ## Install
 
-PHP 8.4 or later. The package uses sdk-runtime 3.x.
+Version `0.7.0` requires PHP 8.4 or later. Composer installs [SDK Runtime 5](https://github.com/sdk-generator/sdk-runtime/tree/v5.0.0), [SDK Client](https://github.com/sdk-generator/sdk-client) and [Typed Array 2](https://github.com/sdk-generator/typed-array) with the SDK.
 
 ```bash
-composer require sdk-generator/gocardless-sdk
+composer require "sdk-generator/gocardless-sdk:^0.7.0"
 ```
 
 ## Quick start
 
+List payouts in the sandbox. Use a sandbox access token and supply the required API version header. Set `GOCARDLESS_ACCESS_TOKEN` in your environment.
+
 ```php
 <?php
-use GoCardlessSDK\Configuration;
-use GoCardlessSDK\GoCardlessAPISDK;
-use GoCardlessSDK\Headers\Payouts\Get as PayoutsHeaders;
-use GoCardlessSDK\Params\Query\Payouts\Get as PayoutsQuery;
-use GoCardlessSDK\Payouts;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
+require __DIR__ . '/vendor/autoload.php';
 
-$configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials(['bearerAuth' => getenv('GOCARDLESS_ACCESS_TOKEN') ?: '']);
-GoCardlessAPISDK::configure($configuration);
+use \GoCardlessSDK\Api\PayoutsApi;
+use \GoCardlessSDK\Headers\Payouts\Get as PayoutHeaders;
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKRuntime\Connector;
 
-// `GoCardless-Version` is a required header of every call.
-$payouts = Payouts::get(headers: new PayoutsHeaders(GoCardlessVersion: '2015-07-06'), query: new PayoutsQuery(limit: 25));
+$token = getenv('GOCARDLESS_ACCESS_TOKEN') ?: throw new RuntimeException('Set GOCARDLESS_ACCESS_TOKEN.');
+$connector = new Connector(
+    'https://api-sandbox.gocardless.com',
+    http_errors: true,
+    security: new Security(['bearerAuth' => new Bearer($token)]),
+);
 
-echo json_encode($payouts), "\n";
+$headers = new PayoutHeaders(['GoCardless-Version' => '2015-07-06']);
+$page = PayoutsApi::get(headers: $headers, connector: $connector);
+echo count($page->payouts), " payouts on this page\n";
 ```
 
-The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md).
+Run [examples/quickstart.php](examples/quickstart.php) from a checkout after `composer install`. Browse the [operation index](docs/OPERATIONS.md#operation-index) for all 139 calls and their signatures.
+
+## Upgrading from 0.6.0
+
+The generated classes and method signatures have changed. The [previous guide](https://github.com/sdk-generator/gocardless-sdk/blob/v0.6.0/README.md) covers the earlier release.
+
+- Import resources from `GoCardlessSDK\Api` and check the [DTO imports](docs/OPERATIONS.md#dto-imports). Named DTOs follow the schema hierarchy. Inline DTOs follow their route.
+- Replace `Configuration` with `SDKRuntime\Connector`. Pass `connector:` to keep accounts separate, or call `\GoCardlessSDK\GoCardlessSDK::connect($connector)` once to set a default for this SDK.
+- PHP checks native types on assignment. The runtime checks request constraints before sending. Extra JSON fields on a response DTO can appear in its next payload. Review them before reusing a response as input.
+- Check the [enum imports](docs/OPERATIONS.md#enum-imports) before updating fields with a fixed set of choices.
+
+The [date of birth example](docs/OPERATIONS.md#operation-example) passes the API version header with a customer DTO. The [contract test](Tests/DateOfBirthContractTest.php) checks HTTP 200 and 201 responses.
+
+## Handling errors
+
+Keep `http_errors: true` on the connector. Catch `SDKRuntime\ApiException` for HTTP errors and failed response decoding. Read the status with `$error->response->getStatusCode()`. When available, `$error->error` contains the decoded error. A request that fails model validation raises `SDKRuntime\Models\ValidationException` before any HTTP call.
 
 ## What it covers
 
-138 operations. The biggest areas:
+139 operations. The table lists the largest areas.
 
 | Area | Operations |
 | --- | --- |
@@ -66,37 +75,18 @@ The same example is in [examples/quickstart.php](examples/quickstart.php). Every
 | `mandates` | 6 |
 | `payments` | 6 |
 | `customer_bank_accounts` | 5 |
-| `customers` | 5 |
+| `customers` | 6 |
 | `payer_authorisations` | 5 |
 | `billing_request_templates` | 4 |
 | `creditor_bank_accounts` | 4 |
 
 …and 32 more areas; the full list is in [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
-## Handling errors
-
-```php
-use SDKGenerator\Runtime\ApiException;
-
-try {
-    // ... any call from the quick start
-} catch (ApiException $e) {
-    echo $e->response->status, "\n";   // the HTTP status
-    echo $e->response->body, "\n";     // the raw body, always kept
-    var_dump($e->error);                // the decoded error model, when the API documents one
-}
-```
-
-## Configuration
-
-`Configuration` is the only place to set anything: `baseUrl`, `securityCredentials`, `headers`, `timeout`, `connectTimeout`, `retryPolicy`, `redirectPolicy`, `middleware`, `httpClient` (any PSR-18 client), `serverVariables`. Use `Client::connect($configuration)` instead of the static facades when you need several independent connections.
-
 ## Good to know
 
 - GoCardless also publishes official libraries; this SDK is generated from its contract and is not affiliated with GoCardless.
-- For the sandbox, set `$configuration->baseUrl = 'https://api-sandbox.gocardless.com';`.
-- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
-- The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
+- For production, use `PayoutsApi::SERVERS[0]['url']` and an access token for that environment.
+- The quick start was checked with a simulated HTTP response. Run it against a test account or development endpoint before using real data.
 
 ## Documentation
 

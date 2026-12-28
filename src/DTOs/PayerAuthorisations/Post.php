@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\PayerAuthorisations;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\PayerAuthorisations\Post\PayerAuthorisations;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\PayerAuthorisations\Post\PayerAuthorisationsDTO $payer_authorisations;
+    public PayerAuthorisations $payer_authorisations;
 }

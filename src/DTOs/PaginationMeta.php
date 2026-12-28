@@ -1,30 +1,17 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs;
 
-/**
- * Cursor pagination information
- */
-final class PaginationMeta extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\PaginationMeta\Cursors;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class PaginationMeta extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'cursors',
-        'limit',
-    ];
+    #[Required]
+    public Cursors $cursors;
 
-    public \GoCardlessSDK\DTOs\PaginationMeta\CursorsDTO $cursors;
-    /**
-     * Example: 50
-     */
+    #[Required]
     public int $limit;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'limit' => is_int($value) ? $this->limit = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

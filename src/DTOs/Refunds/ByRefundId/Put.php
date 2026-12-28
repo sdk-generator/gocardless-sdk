@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\Refunds\ByRefundId;
 
-final class Put extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\Refunds\ByRefundId\Put\Refunds;
+use \SDKRuntime\Models\DTO;
+
+final class Put extends DTO
 {
-    public \GoCardlessSDK\DTOs\Refunds\ByRefundId\Put\ByRefundIdRefundsDTO $refunds;
+    public Refunds $refunds;
 }

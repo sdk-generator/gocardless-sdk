@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\BillingRequests\CreateWithActions;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\BillingRequests\CreateWithActions\Post\BillingRequestWithActions;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\BillingRequests\CreateWithActions\Post\WithActionsDTO $billing_request_with_actions;
+    public BillingRequestWithActions $billing_request_with_actions;
 }

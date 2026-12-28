@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\GoCardlessSDK\DTOs\Webhook> */
-final class WebhookArray extends \TypedArray\TypedArray
+use \GoCardlessSDK\DTOs\Webhook;
+use \TypedArray\TypedCollection;
+
+final class WebhookArray extends TypedCollection
 {
-    protected string $expected_type = \GoCardlessSDK\DTOs\Webhook::class;
+    protected Webhook $type;
 }

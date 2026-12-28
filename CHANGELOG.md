@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0] — 2026-12-28
+
+- **Breaking change.** Regenerate [all 139 operations](docs/OPERATIONS.md#operation-index) with SDK Generator 6.0.0. This release requires SDK Runtime 5, SDK Client 0.2 and Typed Array 2.
+- Replace the previous configuration with `SDKRuntime\Connector` and import resources from `GoCardlessSDK\Api`. See the [quick start](README.md#quick-start) and [upgrade notes](README.md#upgrading-from-060).
+- Reuse matching inline enums and parameter groups. Check [enum imports](docs/OPERATIONS.md#enum-imports) when upgrading.
+- Update [DTO imports](docs/OPERATIONS.md#dto-imports). Named types follow the schema and inline types follow the route.
+- Exercise date of birth submissions with a Runtime 5 connector, a typed version header and a customer DTO. Both HTTP 200 and 201 return a customer. HTTP 202 raises an exception.
+
 ## [0.6.0] — 2026-12-11
 
 Regenerated with `sdk-generator` 4.0.0. The package requires `sdk-runtime` 3.x and `typed-array` 1.5 or later. Review the generated enum and collection names, and use named arguments for grouped path parameters. [Runtime migration](https://github.com/sdk-generator/sdk-runtime/blob/v3.0.0/docs/MIGRATING.md) · [Generated collections](https://github.com/sdk-generator/sdk-generator/blob/v4.0.0/docs/COLLECTIONS.md)

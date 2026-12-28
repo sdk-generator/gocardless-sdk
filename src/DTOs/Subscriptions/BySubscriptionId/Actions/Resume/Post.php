@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Actions\Resume;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Actions\Resume\Post\Subscriptions;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \GoCardlessSDK\DTOs\Subscriptions\BySubscriptionId\Actions\Resume\Post\ResumeSubscriptionsDTO $subscriptions;
+    public Subscriptions $subscriptions;
 }
